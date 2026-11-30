@@ -543,9 +543,7 @@
     ],
     [
       "L1 regularization and proximal step",
-      "Minimize (w-z)²/2+λ",
-      "w",
-      " using subgradient conditions for positive, negative and zero w. The result is soft thresholding.",
+      "Minimize (w-z)²/2+λ|w| using subgradient conditions for positive, negative and zero w. The result is soft thresholding.",
       "Find the proximal value for z=-2,λ=0.5.",
       "-1.5.",
       "Sparse models."
@@ -629,9 +627,7 @@
     ],
     [
       "Cross entropy",
-      "Cross entropy averages -log q under distribution p. It equals entropy of p plus KL(p",
-      "",
-      "q) when the quantities are finite.",
+      "Cross entropy averages -log q under distribution p. It equals entropy of p plus KL(p||q) when the quantities are finite.",
       "What if p=q?",
       "Cross entropy equals entropy.",
       "Classification losses."
