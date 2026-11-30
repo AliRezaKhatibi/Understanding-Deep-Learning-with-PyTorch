@@ -1,0 +1,668 @@
+{
+  "core": [
+    [
+      "Tensors and shapes",
+      "An affine layer contracts the input feature dimension and broadcasts its bias across examples. With X of shape (4,3) and W of shape (3,2), XW+b has shape (4,2). Each element is a dot product plus a bias.",
+      "Count the parameters of a 3-to-2 affine layer.",
+      "There are 3×2 weights and 2 biases, totaling 8.",
+      "PyTorch Linear stores weights as (out_features,in_features); this experiment uses the transpose convention."
+    ],
+    [
+      "Derivatives and autograd",
+      "For f(x)=x³+2x, differentiating term by term gives f'(x)=3x²+2. At x=2 this is 14. Reverse-mode automatic differentiation propagates local sensitivities along a computation graph.",
+      "Compute the second derivative at x=2.",
+      "f''(x)=6x, so the answer is 12. Use create_graph=True to differentiate the first gradient.",
+      "Gradients accumulate when backward is called repeatedly."
+    ],
+    [
+      "Linear regression",
+      "For prediction wx+b, MSE is the average squared residual. Its weight derivative is 2 mean((wx+b-y)x), and its bias derivative is 2 mean(wx+b-y). The experiment uses slope 3 and intercept 1 plus noise.",
+      "What happens when noise increases?",
+      "The irreducible expected squared error increases if independent zero-mean noise variance increases.",
+      "Training loss is not an estimate of test performance."
+    ],
+    [
+      "Binary classification",
+      "A binary logit z maps to probability sigmoid(z). Bernoulli negative log likelihood has logit derivative sigmoid(z)-y. Use BCEWithLogitsLoss for stable training.",
+      "Find the logit threshold corresponding to probability 0.8.",
+      "log(0.8/0.2)=log(4), approximately 1.386.",
+      "Choose thresholds on validation data, not the test set."
+    ],
+    [
+      "Activation functions",
+      "Composing affine maps alone yields another affine map. ReLU, sigmoid, tanh and GELU introduce nonlinear representations. Sigmoid derivative p(1-p) is bounded by 1/4 and tends to zero in its tails.",
+      "Compare ReLU and LeakyReLU derivatives for negative input.",
+      "ReLU has derivative zero; LeakyReLU has its specified positive slope, for example 0.1.",
+      "ReLU is not differentiable at zero; software selects a convention."
+    ],
+    [
+      "Shallow neural networks",
+      "A hidden nonlinear layer combines learned features. XOR labels opposite corners alike; no single affine decision boundary separates the two classes. Nonlinear hidden units can form multiple regions.",
+      "Remove the hidden layer in the XOR experiment.",
+      "The affine classifier cannot correctly classify all four corners simultaneously.",
+      "Four training samples illustrate capacity, not generalization."
+    ],
+    [
+      "Deep networks",
+      "A deep network composes multiple transformations. A dense layer from m to n has mn+n trainable parameters. Depth can produce hierarchical representations but does not ensure effective optimization.",
+      "Count parameters for widths 2,16,16,1.",
+      "48+272+17=337 parameters.",
+      "Compare depth at matched parameter or compute budgets."
+    ],
+    [
+      "Loss functions",
+      "MSE penalizes residuals quadratically, while MAE penalizes them linearly. Categorical cross entropy equals logsumexp(logits) minus the target logit. Huber loss combines quadratic and linear regimes.",
+      "Compare MSE and MAE for residuals 0.1,0.2,0.3,0.4,10.",
+      "MSE=20.06 and MAE=2.2; squared loss is more sensitive to the outlier.",
+      "CrossEntropyLoss normally expects raw logits and class indices."
+    ],
+    [
+      "Gradient descent",
+      "For L(w)=w², the gradient is 2w and the update is w_next=(1-2η)w. The magnitude decreases precisely when 0<η<1; η=0.5 reaches zero immediately.",
+      "Explain η=1 and η=1.1.",
+      "At 1 the sign alternates without decay. At 1.1 the magnitude grows by a factor of 1.2.",
+      "Stable step sizes depend on curvature."
+    ],
+    [
+      "Backpropagation",
+      "Backpropagation reuses intermediate derivatives. For y=wx and L=(y-t)², the chain rule gives dL/dw=2(y-t)x. With w=2,x=3,t=1 the gradient is 30.",
+      "Add a bias initialized to zero and find its derivative.",
+      "The bias derivative is 2(y-t)=10; the weight derivative remains 30.",
+      "Detaching an intermediate can break gradient propagation."
+    ],
+    [
+      "SGD, momentum and Adam",
+      "SGD follows a gradient estimate; momentum accumulates direction; Adam rescales bias-corrected first moments with second moments. The Hessian of a²+20b² is diag(2,40), with condition number 20.",
+      "Does a single optimizer comparison establish universal superiority?",
+      "No. Compare tuned methods across objectives, seeds and equal budgets.",
+      "Training convergence does not guarantee better generalization."
+    ],
+    [
+      "Initialization and gradient flow",
+      "Under independent zero-mean assumptions, fan-in scaling controls the second moment of preactivations. ReLU retains approximately half the second moment of symmetric inputs; variance near 2/fan_in compensates for this.",
+      "Compare Kaiming initialization with excessively small weights.",
+      "Kaiming scaling can improve signal propagation; individual norms still vary.",
+      "The assumptions are approximations, not guarantees."
+    ],
+    [
+      "Generalization and learning curves",
+      "Training curves describe fitted data; validation curves describe held-out observations. A large gap may indicate overfitting, noise mismatch or distribution shift.",
+      "Why must the final test set remain untouched?",
+      "Using it for model selection adapts the model to test observations and biases the performance estimate.",
+      "The toy training targets are noisy while validation targets are noiseless."
+    ],
+    [
+      "Regularization",
+      "L2 adds a squared-weight penalty. Inverted dropout uses a Bernoulli mask with keep probability q and output xm/q. Because E[m]=q, expected output equals x.",
+      "Explain dropout at q=0.5 in train and eval modes.",
+      "Training survivors are doubled and roughly half are zero; eval is identity.",
+      "Disable dropout for ordinary deterministic inference."
+    ],
+    [
+      "Convolutions",
+      "Spatial filters share weights across positions. PyTorch Conv2d implements cross-correlation; a vertical step activates a horizontal-difference kernel near the edge.",
+      "Transpose the edge filter and predict the interior response.",
+      "The transposed filter detects horizontal transitions, so the vertical step has near-zero interior response.",
+      "Zero padding can cause boundary responses."
+    ],
+    [
+      "Residual networks",
+      "A residual block computes y=x+F(x). Differentiation gives J=I+J_F, exposing an identity gradient contribution even if the residual Jacobian is small.",
+      "What if channel dimensions differ?",
+      "Use a suitable projection or other alignment before addition.",
+      "Identity contributions can still cancel residual gradients."
+    ],
+    [
+      "Sequence models",
+      "A GRU updates a hidden state in temporal order. For input (8,12,3) and hidden size 16, a single unidirectional batch-first GRU returns (8,12,16) and final state (1,8,16).",
+      "Reverse the time axis and compare outputs.",
+      "Outputs usually change because the recurrence depends on order.",
+      "Split temporal data by sequence or time to prevent leakage."
+    ],
+    [
+      "Scaled dot-product attention",
+      "Queries and keys yield scaled dot products; row softmax normalizes weights, which multiply values. Q(4,8), K(6,8), V(6,5) produce weights (4,6) and output (4,5).",
+      "How is a causal mask constructed?",
+      "Mask entries above the diagonal with negative infinity before softmax.",
+      "A fully masked row can produce undefined softmax values."
+    ],
+    [
+      "Autoencoders",
+      "An encoder and decoder minimize reconstruction error through a latent representation. A linear 4→2→4 autoencoder can represent a rank-two linear subspace.",
+      "Reduce the bottleneck to one for truly rank-two data.",
+      "A rank-one linear representation cannot exactly reconstruct both independent directions.",
+      "Low reconstruction error does not establish semantic usefulness."
+    ],
+    [
+      "Evaluation and reproducibility",
+      "A confusion matrix counts true and predicted classes. With TP=3, FP=1, FN=1, TN=2, precision and recall are both 0.75.",
+      "Compute F1, specificity and accuracy.",
+      "F1=0.75, specificity=2/3, accuracy=5/7.",
+      "Handle zero denominators explicitly and report independent test results."
+    ]
+  ],
+  "math": [
+    [
+      "Vectors and linear combinations",
+      "A linear combination αa+βb is formed componentwise. Distributivity proves linearity in the coefficients. For a=(1,2), b=(3,-1), 2a-b=(-1,5).",
+      "Compute 3a+2b.",
+      "(9,4).",
+      "Feature combinations and affine layers."
+    ],
+    [
+      "Dot product and angles",
+      "The Euclidean inner product equals the product of norms times the cosine of the angle, by expanding squared distance and applying the cosine rule.",
+      "Find the angle between (1,2) and (2,-1).",
+      "The dot product is zero; the angle is 90 degrees.",
+      "Cosine similarity and attention."
+    ],
+    [
+      "Vector norms",
+      "The p-norm summarizes magnitude for p≥1; p=1 sums absolute values, p=2 is Euclidean length, and infinity norm is the maximum absolute entry.",
+      "Find these three norms of (-2,2,1).",
+      "5, 3 and 2.",
+      "Gradient clipping and regularization."
+    ],
+    [
+      "Matrix multiplication",
+      "The (i,j) entry of AB is the dot product of row i of A and column j of B. The contracted dimensions must agree; multiplication is generally noncommutative.",
+      "Multiply [[1,2],[0,1]] by [[2,0],[1,3]].",
+      "[[4,6],[1,3]].",
+      "Dense neural layers and attention."
+    ],
+    [
+      "Linear transformations",
+      "Matrix maps preserve linear combinations by distributivity. An affine map with nonzero bias does not preserve the origin.",
+      "Is f(x)=Ax+b linear if b≠0?",
+      "No, f(0)=b rather than zero.",
+      "Affine layers versus linear operators."
+    ],
+    [
+      "Rank and null spaces",
+      "Extend a basis of the kernel to a basis of the domain. Images of the added basis vectors form a basis of the image; rank plus nullity equals domain dimension.",
+      "Find nullity for a 2×3 rank-one matrix.",
+      "3-1=2.",
+      "Low-rank weights and bottlenecks."
+    ],
+    [
+      "Linear systems",
+      "An invertible square matrix yields a unique solution to Ax=b. Direct numerical solvers avoid explicitly constructing the inverse.",
+      "Solve 2x+y=5 and x-y=1.",
+      "Adding equations yields x=2 and y=1.",
+      "Least squares and second-order methods."
+    ],
+    [
+      "Eigenvalues and eigenvectors",
+      "A nonzero eigenvector satisfies Av=λv. Thus A-λI is singular; for symmetric matrices eigenvectors can form an orthonormal basis.",
+      "Find the eigenvalues of [[4,1],[1,4]].",
+      "3 and 5, with eigenvectors (1,-1) and (1,1).",
+      "Curvature and covariance."
+    ],
+    [
+      "Orthogonality and projections",
+      "Set p=cu and require (x-p)·u=0. Solving gives c=(x·u)/(u·u) for nonzero u.",
+      "Project (3,4) onto the horizontal axis.",
+      "(3,0).",
+      "Projection onto learned subspaces."
+    ],
+    [
+      "Singular value decomposition",
+      "AᵀA is positive semidefinite; its orthonormal eigenvectors are right singular vectors and square roots of eigenvalues are singular values. SVD reconstructs A from orthogonal factors.",
+      "How do you construct a rank-one approximation?",
+      "Keep the largest singular value and its associated left and right singular vectors.",
+      "Model compression and PCA."
+    ],
+    [
+      "Least squares",
+      "Differentiate squared residual norm to obtain 2Aᵀ(Ax-b). The normal equations characterize minimizers; QR and SVD avoid squaring the condition number.",
+      "Why avoid explicitly solving normal equations for ill-conditioned matrices?",
+      "Their spectral condition number is squared when A has full column rank.",
+      "Regression and linear baselines."
+    ],
+    [
+      "Principal component analysis",
+      "Maximize vᵀCv subject to unit norm. Lagrange multipliers give Cv=λv; the largest eigenvalue maximizes explained variance.",
+      "Why center data before PCA?",
+      "The covariance then measures variation around the mean rather than the origin.",
+      "Dimensionality reduction and representation analysis."
+    ],
+    [
+      "Limits",
+      "For small positive h, sin(h)≤h≤tan(h) implies cos(h)≤sin(h)/h≤1. The squeeze theorem and symmetry give the two-sided limit 1.",
+      "Find lim (1-cos h)/h as h→0.",
+      "Zero, using the conjugate and the sine limit.",
+      "Continuity of activation and loss functions."
+    ],
+    [
+      "Derivative from first principles",
+      "Expand (x+h)²-x²=2xh+h². Divide by h and take h→0 to obtain 2x.",
+      "Differentiate x³ from the definition.",
+      "Expansion gives 3x²+3xh+h² before taking the limit, hence 3x².",
+      "Gradient calculations."
+    ],
+    [
+      "Product rule",
+      "Add and subtract u(x+h)v(x) in the difference quotient of uv. Separate the two terms and use differentiability and continuity.",
+      "Differentiate x exp(x).",
+      "(1+x)exp(x).",
+      "Products of gates and activations."
+    ],
+    [
+      "Chain rule",
+      "Compose the first-order local approximations of two differentiable functions. The derivative of the outer function at the inner output multiplies the inner derivative.",
+      "Differentiate sin(x²).",
+      "2x cos(x²).",
+      "Backpropagation."
+    ],
+    [
+      "Exponential and logarithm",
+      "The derivative of exp(x) equals itself. Differentiating the inverse relation exp(log x)=x gives the derivative 1/x for positive x.",
+      "Differentiate log(2x) for x>0.",
+      "1/x.",
+      "Likelihood and log-domain numerical computations."
+    ],
+    [
+      "Higher derivatives",
+      "The second derivative measures change of slope and describes local curvature; differentiate x³ twice to get 6x.",
+      "Find the third derivative of x³.",
+      "6.",
+      "Hessians and curvature."
+    ],
+    [
+      "Taylor approximations",
+      "Match derivatives at the expansion point to obtain polynomial coefficients. For exp(x) at zero, coefficients are 1/k!. The remainder controls approximation error.",
+      "Find the second-order Taylor polynomial of cos x at zero.",
+      "1-x²/2.",
+      "Local models and second-order optimization."
+    ],
+    [
+      "Critical points",
+      "An interior differentiable local extremum must have derivative zero, but that alone is insufficient. Examine signs or higher derivatives.",
+      "Classify critical points of x⁴-2x².",
+      "±1 are minima; zero is a local maximum.",
+      "Loss landscapes."
+    ],
+    [
+      "Definite integrals",
+      "The fundamental theorem relates a definite integral of a continuous function to an antiderivative. Integrating x² on [0,1] gives 1/3.",
+      "Integrate x³ on [0,2].",
+      "[x⁴/4] gives 4.",
+      "Expected losses and probability densities."
+    ],
+    [
+      "Sigmoid and saturation",
+      "Differentiate (1+exp(-x))⁻¹ to obtain sigmoid(x)(1-sigmoid(x)). This approaches zero in both tails.",
+      "What is the largest sigmoid derivative?",
+      "1/4 at x=0.",
+      "Vanishing gradients."
+    ],
+    [
+      "Partial derivatives",
+      "Hold other coordinates fixed while differentiating one coordinate. For f=x²y, the gradient is (2xy,x²).",
+      "Find the y partial derivative.",
+      "x².",
+      "Parameter gradients."
+    ],
+    [
+      "Gradient and steepest ascent",
+      "The directional derivative along a unit vector u is ∇f·u. Cauchy-Schwarz bounds it by the gradient norm, attained in the gradient direction.",
+      "Find the unit steepest descent direction for gradient (3,4).",
+      "(-3/5,-4/5).",
+      "Gradient descent."
+    ],
+    [
+      "Jacobian",
+      "The Jacobian stacks output derivatives with respect to input coordinates. It maps small input perturbations to first-order output changes.",
+      "Find the Jacobian of (x+y,x-y).",
+      "[[1,1],[1,-1]].",
+      "Vector-Jacobian products."
+    ],
+    [
+      "Hessian",
+      "The Hessian contains second partial derivatives; equality of mixed partials holds under continuous second derivatives. Its spectrum determines local quadratic curvature.",
+      "Find the Hessian of x²+y².",
+      "2I.",
+      "Second-order optimization."
+    ],
+    [
+      "Multivariate chain rule",
+      "Compose linear approximations of differentiable vector functions to obtain J_f J_g. Dimensions must match the intermediate representation.",
+      "For f(z)=sum(z) and z=Ax, find the input gradient.",
+      "Aᵀ1.",
+      "Layerwise backpropagation."
+    ],
+    [
+      "Quadratic forms",
+      "Differentiate xᵀAx componentwise. Each coordinate contributes through both occurrences of x, giving (A+Aᵀ)x.",
+      "Simplify the gradient for symmetric A.",
+      "2Ax.",
+      "Quadratic losses and regularization."
+    ],
+    [
+      "Lagrange multipliers",
+      "At a constrained local extremum with nonzero constraint gradient, feasible tangent directions have zero first-order objective change. Thus gradients are parallel.",
+      "Maximize x+y on the unit circle.",
+      "√2 at (1/√2,1/√2).",
+      "Constrained optimization."
+    ],
+    [
+      "Second-order local geometry",
+      "Apply scalar Taylor expansion to t↦f(x+td); the first and second derivatives are gᵀd and dᵀHd. Opposite curvature signs indicate a saddle at a stationary point.",
+      "Classify a stationary point with indefinite Hessian.",
+      "A saddle point.",
+      "Nonconvex loss landscapes."
+    ],
+    [
+      "Events and probability",
+      "Adding probabilities of two events counts their intersection twice. Subtract the intersection to obtain the union probability.",
+      "For a fair die, find P(even or greater than 4).",
+      "Outcomes 2,4,5,6: 4/6.",
+      "Dataset event probabilities."
+    ],
+    [
+      "Conditional probability",
+      "Restrict the sample space to B and renormalize its mass. The definition requires P(B)>0.",
+      "Find P(even given die roll >4).",
+      "1/2.",
+      "Conditional prediction."
+    ],
+    [
+      "Bayes theorem",
+      "Express the joint probability as P(A given B)P(B) and P(B given A)P(A), then equate and divide by P(B).",
+      "With prior 0.1, likelihoods 0.9 and 0.05, find the posterior.",
+      "0.09/(0.09+0.045)=2/3.",
+      "Probabilistic classification."
+    ],
+    [
+      "Independence",
+      "Independent events have joint probability equal to the product of marginals. Independence is stronger than zero correlation in general.",
+      "Find the probability of two heads in independent fair tosses.",
+      "1/4.",
+      "Sampling assumptions."
+    ],
+    [
+      "Random variables and expectation",
+      "Expectation is a probability-weighted average; linearity follows by distributing the sum or integral.",
+      "Find the expected value of a fair die.",
+      "(1+2+3+4+5+6)/6=3.5.",
+      "Expected risk."
+    ],
+    [
+      "Variance",
+      "Expand E[(X-μ)²] to obtain E[X²]-μ². Variance is nonnegative and scales quadratically under scalar multiplication.",
+      "Find the variance of Bernoulli(p).",
+      "p-p²=p(1-p).",
+      "Gradient noise and uncertainty."
+    ],
+    [
+      "Bernoulli and binomial",
+      "For n independent Bernoulli trials, each sequence with k successes has probability p^k(1-p)^(n-k). Count sequences with the binomial coefficient.",
+      "Find the mean for n=8,p=0.3.",
+      "np=2.4.",
+      "Binary targets and count models."
+    ],
+    [
+      "Gaussian distribution",
+      "The transformation Z=(X-μ)/σ standardizes a normal variable. The normal density integrates to one, and affine scaling multiplies variance by the squared scale.",
+      "Find Var(3Z+2) for standard normal Z.",
+      "9.",
+      "Noise models and latent priors."
+    ],
+    [
+      "Joint and marginal distributions",
+      "Sum a joint mass function over the unwanted variable to obtain a marginal. Conditional distributions are obtained by dividing by the appropriate marginal.",
+      "For joint table [[.1,.2],[.3,.4]], find P(Y=0).",
+      ".1+.3=.4.",
+      "Latent variable models."
+    ],
+    [
+      "Law of large numbers and CLT",
+      "For iid variables with finite variance, Var(mean)=σ²/n. The classical CLT gives a standard normal limit for the standardized mean when variance is positive.",
+      "What happens to standard error when n quadruples?",
+      "It halves.",
+      "Minibatch noise and evaluation uncertainty."
+    ],
+    [
+      "Sample mean and variance",
+      "The sample mean is unbiased for iid observations with finite mean. The expected sum of squared deviations about that estimated mean is (n-1)σ².",
+      "Find sample variance of (1,3).",
+      "Mean 2; squared deviations sum to 2, divide by 1.",
+      "Reporting repeated experiments."
+    ],
+    [
+      "Covariance and correlation",
+      "Center the variables and normalize covariance by their standard deviations. Correlation equals the cosine between centered sample vectors.",
+      "Find correlation between x and -2x+1 for nonconstant x.",
+      "-1.",
+      "Feature relationships."
+    ],
+    [
+      "Sampling distributions",
+      "Independence removes cross-covariances from the variance of a sum. Therefore standard error of the mean is σ/√n.",
+      "Compute SE for σ=4 and n=16.",
+      "1.",
+      "Confidence in metric estimates."
+    ],
+    [
+      "Maximum likelihood",
+      "For Bernoulli observations, log likelihood is k log p+(n-k)log(1-p). Its interior derivative vanishes at p=k/n; boundary cases use 0 or 1.",
+      "Find the MLE for 7 successes in 10 trials.",
+      "0.7.",
+      "Negative log likelihood training."
+    ],
+    [
+      "Confidence intervals",
+      "For iid normal data with known σ, the standardized sample mean is standard normal. Invert its central 95% probability to form the interval.",
+      "Find half-width for σ=2,n=100.",
+      "1.96×2/10=0.392.",
+      "Uncertainty reporting."
+    ],
+    [
+      "Hypothesis testing",
+      "A two-sided standard-normal test uses the probability of values with absolute magnitude at least that observed under the null. It does not give the probability the null is true.",
+      "Interpret p=0.05.",
+      "Under the null and test assumptions, the probability of a result at least as extreme is 5%.",
+      "Controlled model comparisons."
+    ],
+    [
+      "Bootstrap uncertainty",
+      "Resampling with replacement from the empirical distribution approximates sampling variability for appropriate statistics and iid data.",
+      "Why is ordinary bootstrap unsuitable for dependent time series?",
+      "It destroys temporal dependence; a suitable block bootstrap may preserve it.",
+      "Metric confidence intervals."
+    ],
+    [
+      "Bias–variance decomposition",
+      "Add and subtract the mean prediction inside squared error. The cross term has expectation zero, leaving squared bias plus variance for a fixed target.",
+      "What if the estimator is unbiased?",
+      "MSE relative to the fixed target equals variance.",
+      "Generalization analysis."
+    ],
+    [
+      "Convexity",
+      "A convex function lies below its chords. For f(x)=x², the chord gap is t(1-t)(x-y)²≥0 for t in [0,1].",
+      "Is -x² convex?",
+      "No; it is concave.",
+      "Optimization guarantees for convex models."
+    ],
+    [
+      "Gradient descent convergence",
+      "For x², the next iterate is (1-2η)x. Repeated multiplication converges to zero for 0<η<1.",
+      "What happens at η=0.5?",
+      "One step reaches zero.",
+      "Learning-rate choice."
+    ],
+    [
+      "Conditioning and curvature",
+      "For a positive definite Hessian, the curvature condition number is its largest eigenvalue divided by the smallest. High curvature limits stable steps while low curvature can slow progress.",
+      "Find condition number of diag(2,20).",
+      "10.",
+      "Preconditioning and optimizer selection."
+    ],
+    [
+      "Stochastic gradients",
+      "Uniform independent sampling makes a minibatch mean gradient unbiased for the full empirical gradient. Under finite variance, averaging B independent gradients divides variance by B.",
+      "How does doubling independent batch size change variance?",
+      "It halves.",
+      "Minibatch training."
+    ],
+    [
+      "Momentum",
+      "Unroll v_t=βv_(t-1)+g_t to obtain a geometrically weighted history of gradients. The update uses the accumulated direction.",
+      "What happens for β=0?",
+      "Ordinary gradient descent or SGD.",
+      "Optimizer dynamics."
+    ],
+    [
+      "Adam moments",
+      "Starting from zero and using constant g, the exponential moving average m_t=(1-β₁^t)g. Divide by its bias factor to recover g.",
+      "What is corrected second moment for constant gradient 2?",
+      "4.",
+      "Adaptive optimization."
+    ],
+    [
+      "Newton optimization",
+      "Minimize a local quadratic approximation by setting its gradient to zero. In one dimension the Newton update divides the first derivative by the second derivative.",
+      "Why is full Newton costly for deep models?",
+      "A dense Hessian and its linear solve require substantial memory and computation.",
+      "Curvature-aware training."
+    ],
+    [
+      "Backtracking line search",
+      "The Armijo inequality demands sufficient loss reduction relative to a first-order prediction. A sufficiently small descent step satisfies it under differentiability.",
+      "What if the trial step fails?",
+      "Multiply by a factor between zero and one and test again.",
+      "Adaptive step selection."
+    ],
+    [
+      "L2 regularization",
+      "Differentiate (xw-y)²+λw² and set to zero, giving w=xy/(x²+λ) when the denominator is positive.",
+      "How does increasing λ affect magnitude?",
+      "It shrinks the magnitude toward zero in this example.",
+      "Weight penalties."
+    ],
+    [
+      "L1 regularization and proximal step",
+      "Minimize (w-z)²/2+λ",
+      "w",
+      " using subgradient conditions for positive, negative and zero w. The result is soft thresholding.",
+      "Find the proximal value for z=-2,λ=0.5.",
+      "-1.5.",
+      "Sparse models."
+    ],
+    [
+      "Projected gradient",
+      "After a gradient step, project onto the feasible set. For a closed interval, Euclidean projection clips to the endpoints.",
+      "Minimize (x-3)² on [0,1].",
+      "x=1.",
+      "Constrained parameters."
+    ],
+    [
+      "Learning-rate schedules",
+      "A cosine schedule interpolates between its endpoints through a half cosine period. At halfway, the cosine is zero.",
+      "Find the midpoint learning rate.",
+      "The arithmetic mean of the two endpoint rates.",
+      "Training schedules."
+    ],
+    [
+      "Floating-point precision",
+      "Machine epsilon is the gap between 1 and the next representable floating-point value in a specified format. Rounding can erase small increments.",
+      "Does float32 preserve 1+10⁻⁹?",
+      "No, it rounds to 1.",
+      "Mixed precision and stability."
+    ],
+    [
+      "Cancellation",
+      "Subtracting nearly equal numbers loses significant digits. Rationalize sqrt(1+x)-1 to avoid that subtraction.",
+      "Find a stable form of 1-cos(x).",
+      "2sin²(x/2).",
+      "Stable numerical losses."
+    ],
+    [
+      "Finite differences",
+      "Subtract Taylor expansions at x±h. Even powers cancel; the centered derivative approximation has truncation error O(h²) for sufficiently smooth f.",
+      "Why can tiny h worsen accuracy?",
+      "Roundoff is amplified by division by h.",
+      "Gradient checks."
+    ],
+    [
+      "Bisection",
+      "For continuous f with opposite signs at the bracket endpoints, choose the sign-changing half repeatedly. The width halves at each step.",
+      "Find width after ten steps from width one.",
+      "1/1024.",
+      "Root finding and calibration."
+    ],
+    [
+      "Polynomial interpolation",
+      "Lagrange basis polynomials equal one at their own distinct node and zero at all other nodes. Their weighted sum matches given samples.",
+      "How many distinct nodes determine a polynomial of degree at most three?",
+      "Four.",
+      "Approximation methods."
+    ],
+    [
+      "Ill-conditioned systems",
+      "A small singular value amplifies perturbations along its corresponding direction when solving a system. Spectral condition number is σ_max/σ_min.",
+      "Find condition number of diag(1,.001).",
+      "1000.",
+      "Numerically stable regression."
+    ],
+    [
+      "Stable softmax",
+      "Subtracting a common scalar from logits multiplies numerator and denominator by the same factor. Subtract the maximum to avoid large positive exponentials.",
+      "What is the sum of softmax probabilities?",
+      "One, for a well-defined finite input.",
+      "Classification and attention."
+    ],
+    [
+      "Numerical quadrature",
+      "Composite trapezoidal quadrature sums trapezoids across a grid. It is exact for affine functions; under sufficient smoothness its global error is O(h²).",
+      "What happens to leading error when h halves?",
+      "It decreases by about a factor of four in the asymptotic regime.",
+      "Integrals in probability."
+    ],
+    [
+      "Shannon entropy",
+      "Entropy is the expected self-information -log p. With natural logs it is measured in nats; base two gives bits. Zero-probability terms use the continuous extension 0 log 0=0.",
+      "Find fair-coin entropy in bits.",
+      "One bit.",
+      "Uncertainty and predictive distributions."
+    ],
+    [
+      "Cross entropy",
+      "Cross entropy averages -log q under distribution p. It equals entropy of p plus KL(p",
+      "",
+      "q) when the quantities are finite.",
+      "What if p=q?",
+      "Cross entropy equals entropy.",
+      "Classification losses."
+    ],
+    [
+      "KL divergence",
+      "Apply log u≤u-1 to u=q/p and sum with weights p to prove nonnegativity under suitable support assumptions.",
+      "Is KL symmetric?",
+      "No; reversing arguments generally changes its value.",
+      "Variational inference and distillation."
+    ],
+    [
+      "Mutual information",
+      "Mutual information is KL between a joint distribution and the product of its marginals. Expanding logs yields H(X)+H(Y)-H(X,Y) for discrete variables.",
+      "What is mutual information for independent variables?",
+      "Zero.",
+      "Representation learning."
+    ],
+    [
+      "Log-sum-exp",
+      "Factor exp(m) out of a sum of exponentials and take the logarithm, with m equal to the largest input. Remaining exponentials are at most one.",
+      "Give lower and upper bounds for n finite logits.",
+      "max z ≤ LSE(z) ≤ max z + log n.",
+      "Stable normalization and losses."
+    ],
+    [
+      "Information and optimal coding",
+      "For dyadic probabilities, lengths -log₂ p are integers satisfying Kraft equality. Their expected length equals Shannon entropy.",
+      "Find ideal length for probability 1/8.",
+      "3 bits.",
+      "Compression and information bottlenecks."
+    ]
+  ]
+}
