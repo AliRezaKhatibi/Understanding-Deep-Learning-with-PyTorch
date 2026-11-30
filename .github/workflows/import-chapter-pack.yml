@@ -1,0 +1,93 @@
+name: Import verified chapter pack
+on:
+  push:
+    branches: [integration/chapter-pack-v030]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: staging
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: course
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify and extract exact archive
+        working-directory: course
+        run: |
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path, PurePosixPath
+          archive = Path("../staging/.integration/UDL_v0.3.0_chapter_pack.zip")
+          expected = "9e542873c7776b172219e6363a147c21db88eac14741d42b544cdc59e5414369"
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected
+          root = Path.cwd()
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              assert len(members) == 147 and len({m.filename for m in members}) == 147
+              assert z.testzip() is None
+              for m in members:
+                  p = PurePosixPath(m.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not m.is_dir()
+                  assert p.parts[0] in {"03-Book-Chapters", "tests", "scripts", ".github", "INTEGRATION.md", "LOCAL_VALIDATION.json"}
+                  if (root / p).exists():
+                      assert str(p) == "03-Book-Chapters/README.md", f"Unexpected collision: {p}"
+              z.extractall(root)
+              for m in members:
+                  assert (root / m.filename).read_bytes() == z.read(m.filename)
+          nbs = list((root / "03-Book-Chapters").glob("*/*.ipynb"))
+          figs = list((root / "03-Book-Chapters").glob("*/figures/*.png"))
+          assert len(nbs) == len(figs) == 28
+          readme = root / "README.md"
+          s = readme.read_text(encoding="utf-8")
+          old = "**94 notebooks (20 core labs + 74 mathematical foundations labs)**"
+          assert old in s
+          s = s.replace(old, "**122 notebooks (20 core labs + 74 mathematical foundations labs + 28 chapter labs)**")
+          s = s.replace("## Learning path", "## Chapter-by-chapter companion (v0.3.0 development)\n\n[![Chapter roadmap](03-Book-Chapters/chapter-roadmap.svg)](03-Book-Chapters/README.md)\n\n[Explore the 21 chapters](03-Book-Chapters/README.md), 28 original chapter notebooks, measured figures, study guides, exercises and worked answers. This is the first installment of the upcoming v0.3.0 release; the version remains 0.2.1 until the complete release is validated. The bundled INTEGRATION.md and LOCAL_VALIDATION.json document the original pre-import archive and its local validation.\n\n## Learning path")
+          readme.write_text(s, encoding="utf-8")
+          log = root / "CHANGELOG.md"
+          log.write_text(log.read_text(encoding="utf-8").replace("# Changelog", "# Changelog\n\n## Unreleased (v0.3.0 development)\n\n- Imported the verified first chapter-track installment: 21 chapter guides, 28 notebooks and 28 measured figures, plus exercises and solutions.\n- Added chapter inventory checks and Jupyter kernel execution workflow.\n- Preserved the original 94 notebooks and English-only course material."), encoding="utf-8")
+          print("Exact archive verified:", len(members), "files;", len(nbs), "notebooks;", len(figs), "figures")
+          PY
+      - name: Install CPU PyTorch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install course dependencies
+        working-directory: course
+        run: python -m pip install -r requirements.txt numpy
+      - name: Validate repository
+        working-directory: course
+        run: python -m pytest -q
+      - name: Execute all chapter notebooks
+        working-directory: course
+        run: python scripts/run_chapter_notebooks.py
+      - name: Publish verified files to main
+        working-directory: course
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Import verified chapter companion: 21 chapters, 28 labs and measured plots"
+          git push origin HEAD:main
+          git rev-parse HEAD
+      - name: Dispatch regular course and chapter CI on main
+        working-directory: course
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run course-ci.yml --ref main || echo "Course workflow dispatch not available"
+          gh workflow run chapter-ci.yml --ref main || echo "Chapter workflow dispatch not available"
