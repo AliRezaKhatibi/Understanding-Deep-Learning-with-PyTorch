@@ -79,15 +79,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Workflow files require a separate installation-authorized commit.
+          rm .github/workflows/chapter-ci.yml
           git add -A
           git diff --cached --stat
           git commit -m "Import verified chapter companion: 21 chapters, 28 labs and measured plots"
           git push origin HEAD:main
           git rev-parse HEAD
-      - name: Dispatch regular course and chapter CI on main
+      - name: Dispatch regular course CI on main
         working-directory: course
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh workflow run course-ci.yml --ref main || echo "Course workflow dispatch not available"
-          gh workflow run chapter-ci.yml --ref main || echo "Chapter workflow dispatch not available"
