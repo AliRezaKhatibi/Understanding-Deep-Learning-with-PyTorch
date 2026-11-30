@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Added 74 mathematical labs across eight disciplines, with Persian explanations, derivations, plots, exercises and answers.
+- Added eight sets of lessons, exercises and solutions, a graphical roadmap and Colab links.
+- Expanded CI to validate and execute the core and mathematical notebook suites.
+- The original 20 course labs passed CI before this change; new results are tracked in Actions.
+
 ## 0.1.0
 
 - Initial independent learning path, 20 notebook drafts, 8 live guides and 20 recorded-lesson outlines.

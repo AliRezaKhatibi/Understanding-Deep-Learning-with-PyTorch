@@ -8,6 +8,10 @@ permissions:
   contents: read
 jobs:
   validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [core, 01-linear-algebra, 02-calculus, 03-multivariable, 04-probability, 05-statistics, 06-optimization, 07-numerical-analysis, 08-information-theory]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -23,7 +27,7 @@ jobs:
         run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Install course dependencies
         run: python -m pip install -r requirements.txt
-      - name: Validate notebook schemas and scripts
+      - name: Validate inventory and code
         run: python -m pytest -q
-      - name: Execute all notebooks
-        run: python scripts/run_notebooks.py
+      - name: Execute track
+        run: python scripts/run_notebooks.py --track ${{ matrix.track }}

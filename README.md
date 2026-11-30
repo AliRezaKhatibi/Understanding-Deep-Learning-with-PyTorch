@@ -15,7 +15,13 @@
 
 ## About
 
-An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **20 introductory executable notebook drafts**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **94 notebooks (20 core labs + 74 mathematical foundations labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+
+## Mathematics laboratory (v0.2.0)
+
+[![Mathematics roadmap](01-Mathematical-Foundations/math-map.svg)](01-Mathematical-Foundations/README.md)
+
+[Explore all 74 math labs, notes, exercises and solutions](01-Mathematical-Foundations/README.md). This optional university-level reference complements the 20 core course labs.
 
 ## Learning path
 
@@ -45,7 +51,7 @@ python -m pytest -q
 jupyter lab
 ```
 
-Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. Notebook execution has not yet been independently verified; check the CI results once available.
+Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. The 20 original notebooks passed CI. The new mathematics suite is covered by the current CI workflow; check Actions for the result.
 
 ## Repository map
 
