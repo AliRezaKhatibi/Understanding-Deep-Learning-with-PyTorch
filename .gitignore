@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local course artifacts
+data/synthetic/
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
