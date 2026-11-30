@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (v0.3.0 development)
+
+- Imported the verified first chapter-track installment: 21 chapter guides, 28 notebooks and 28 measured figures, plus exercises and solutions.
+- Added chapter inventory checks and Jupyter kernel execution workflow.
+- Preserved the original 94 notebooks and English-only course material.
+
 ## 0.2.1
 
 - Rewritten all 94 notebook narratives, 21 JADE notes, online and offline guides, exercises and solutions in English.

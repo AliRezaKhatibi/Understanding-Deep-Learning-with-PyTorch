@@ -17,7 +17,7 @@
 
 ## About
 
-An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **94 notebooks (20 core labs + 74 mathematical foundations labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **122 notebooks (20 core labs + 74 mathematical foundations labs + 28 chapter labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
 
 ## Mathematics laboratory (v0.2.1)
 
@@ -30,6 +30,12 @@ An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (
 [21 expanded JADE NOTES](07-Jade-Notes/README.md) · [Core exercises](08-Exercises/README.md) · [Worked answers](09-Solutions/README.md)
 
 All current learning materials are written in English. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
+
+## Chapter-by-chapter companion (v0.3.0 development)
+
+[![Chapter roadmap](03-Book-Chapters/chapter-roadmap.svg)](03-Book-Chapters/README.md)
+
+[Explore the 21 chapters](03-Book-Chapters/README.md), 28 original chapter notebooks, measured figures, study guides, exercises and worked answers. This is the first installment of the upcoming v0.3.0 release; the version remains 0.2.1 until the complete release is validated. The bundled INTEGRATION.md and LOCAL_VALIDATION.json document the original pre-import archive and its local validation.
 
 ## Learning path
 

@@ -1,0 +1,152 @@
+{
+  "method": "nbformat schema validation; each code cell compiled and executed in a fresh Python namespace with CPU PyTorch and Agg plotting; not Jupyter kernel CI",
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "chapters": 21,
+  "notebooks": 28,
+  "passed": 28,
+  "failed": 0,
+  "results": [
+    {
+      "notebook": "03-Book-Chapters/01-introduction/01-learning-a-rule-from-observations.ipynb",
+      "status": "PASS",
+      "seconds": 1.151
+    },
+    {
+      "notebook": "03-Book-Chapters/01-introduction/02-rules-versus-learned-decision-boundaries.ipynb",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "notebook": "03-Book-Chapters/02-supervised-learning/01-least-squares-from-normal-equations.ipynb",
+      "status": "PASS",
+      "seconds": 0.101
+    },
+    {
+      "notebook": "03-Book-Chapters/02-supervised-learning/02-multiclass-likelihood-and-validation.ipynb",
+      "status": "PASS",
+      "seconds": 0.168
+    },
+    {
+      "notebook": "03-Book-Chapters/03-shallow-neural-networks/01-constructing-a-piecewise-linear-relu-spline.ipynb",
+      "status": "PASS",
+      "seconds": 0.091
+    },
+    {
+      "notebook": "03-Book-Chapters/03-shallow-neural-networks/02-width-and-function-approximation.ipynb",
+      "status": "PASS",
+      "seconds": 0.375
+    },
+    {
+      "notebook": "03-Book-Chapters/04-deep-neural-networks/01-affine-collapse-and-nonlinear-composition.ipynb",
+      "status": "PASS",
+      "seconds": 0.107
+    },
+    {
+      "notebook": "03-Book-Chapters/04-deep-neural-networks/02-depth-through-repeated-tent-maps.ipynb",
+      "status": "PASS",
+      "seconds": 0.15
+    },
+    {
+      "notebook": "03-Book-Chapters/05-loss-functions/01-gaussian-likelihood-and-robust-residuals.ipynb",
+      "status": "PASS",
+      "seconds": 0.178
+    },
+    {
+      "notebook": "03-Book-Chapters/05-loss-functions/02-stable-categorical-cross-entropy.ipynb",
+      "status": "PASS",
+      "seconds": 0.092
+    },
+    {
+      "notebook": "03-Book-Chapters/06-training-models/01-gradient-descent-on-anisotropic-curvature.ipynb",
+      "status": "PASS",
+      "seconds": 0.404
+    },
+    {
+      "notebook": "03-Book-Chapters/06-training-models/02-minibatch-gradient-variance.ipynb",
+      "status": "PASS",
+      "seconds": 0.182
+    },
+    {
+      "notebook": "03-Book-Chapters/07-gradients-and-initialization/01-manual-backpropagation-through-two-layers.ipynb",
+      "status": "PASS",
+      "seconds": 0.175
+    },
+    {
+      "notebook": "03-Book-Chapters/07-gradients-and-initialization/02-activation-and-gradient-scale-across-depth.ipynb",
+      "status": "PASS",
+      "seconds": 0.168
+    },
+    {
+      "notebook": "03-Book-Chapters/08-measuring-performance/01-thresholds-precision-recall-and-roc.ipynb",
+      "status": "PASS",
+      "seconds": 0.142
+    },
+    {
+      "notebook": "03-Book-Chapters/09-regularization/01-ridge-regression-and-effective-complexity.ipynb",
+      "status": "PASS",
+      "seconds": 0.12
+    },
+    {
+      "notebook": "03-Book-Chapters/10-convolutional-networks/01-spatial-convolution-and-receptive-fields.ipynb",
+      "status": "PASS",
+      "seconds": 0.102
+    },
+    {
+      "notebook": "03-Book-Chapters/11-residual-networks/01-identity-paths-and-gradient-flow.ipynb",
+      "status": "PASS",
+      "seconds": 0.149
+    },
+    {
+      "notebook": "03-Book-Chapters/12-transformers/01-scaled-attention-and-causal-masking.ipynb",
+      "status": "PASS",
+      "seconds": 0.133
+    },
+    {
+      "notebook": "03-Book-Chapters/13-graph-neural-networks/01-normalized-graph-aggregation.ipynb",
+      "status": "PASS",
+      "seconds": 0.136
+    },
+    {
+      "notebook": "03-Book-Chapters/14-unsupervised-learning/01-pca-as-reconstruction-and-representation.ipynb",
+      "status": "PASS",
+      "seconds": 0.146
+    },
+    {
+      "notebook": "03-Book-Chapters/15-generative-adversarial-networks/01-toy-one-dimensional-adversarial-game.ipynb",
+      "status": "PASS",
+      "seconds": 0.623
+    },
+    {
+      "notebook": "03-Book-Chapters/16-normalizing-flows/01-affine-coupling-and-exact-log-density.ipynb",
+      "status": "PASS",
+      "seconds": 0.459
+    },
+    {
+      "notebook": "03-Book-Chapters/17-variational-autoencoders/01-gaussian-latent-vae-on-synthetic-clusters.ipynb",
+      "status": "PASS",
+      "seconds": 0.355
+    },
+    {
+      "notebook": "03-Book-Chapters/18-diffusion-models/01-forward-diffusion-and-noise-prediction.ipynb",
+      "status": "PASS",
+      "seconds": 0.384
+    },
+    {
+      "notebook": "03-Book-Chapters/19-deep-reinforcement-learning/01-bellman-targets-and-q-learning-on-a-tiny-chain.ipynb",
+      "status": "PASS",
+      "seconds": 0.179
+    },
+    {
+      "notebook": "03-Book-Chapters/20-why-does-deep-learning-work/01-implicit-bias-of-gradient-descent-in-an-underdetermined-linear-system.ipynb",
+      "status": "PASS",
+      "seconds": 0.106
+    },
+    {
+      "notebook": "03-Book-Chapters/21-deep-learning-and-ethics/01-group-wise-evaluation-and-threshold-trade-offs.ipynb",
+      "status": "PASS",
+      "seconds": 0.124
+    }
+  ]
+}
