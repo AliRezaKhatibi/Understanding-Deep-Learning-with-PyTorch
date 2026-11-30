@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this independent educational repository if you use its original materials."
+title: Understanding Deep Learning with PyTorch
+authors:
+  - family-names: Khatibi
+    given-names: Alireza
+version: 0.1.0
+repository-code: https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch
+type: software

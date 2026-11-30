@@ -1,0 +1,25 @@
+# JADE NOTES
+
+21 original Persian Markdown micro-notes. PDF typesetting and approved lecture notes are not included yet.
+
+- [Note 1](note-01.md)
+- [Note 2](note-02.md)
+- [Note 3](note-03.md)
+- [Note 4](note-04.md)
+- [Note 5](note-05.md)
+- [Note 6](note-06.md)
+- [Note 7](note-07.md)
+- [Note 8](note-08.md)
+- [Note 9](note-09.md)
+- [Note 10](note-10.md)
+- [Note 11](note-11.md)
+- [Note 12](note-12.md)
+- [Note 13](note-13.md)
+- [Note 14](note-14.md)
+- [Note 15](note-15.md)
+- [Note 16](note-16.md)
+- [Note 17](note-17.md)
+- [Note 18](note-18.md)
+- [Note 19](note-19.md)
+- [Note 20](note-20.md)
+- [Note 21](note-21.md)

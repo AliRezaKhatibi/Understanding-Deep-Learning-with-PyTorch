@@ -1,2 +1,67 @@
-# Understanding-Deep-Learning-with-PyTorch
-A comprehensive deep learning course inspired by Simon J. D. Prince's Understanding Deep Learning, featuring mathematical foundations, PyTorch implementations, interactive notebooks, visual explanations, practical projects, and research experiments.
+<div align="center">
+
+<img src="assets/banner.svg" alt="Understanding Deep Learning with PyTorch" width="100%">
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-0B3B30)](https://python.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Labs-C7A34C)](https://pytorch.org)
+[![Language](https://img.shields.io/badge/Language-FA%20%7C%20EN-155E4E)](README_FA.md)
+[![License](https://img.shields.io/badge/Code-MIT-0B3B30)](LICENSE)
+
+**Mathematics first. Implement from scratch. Investigate with evidence.**
+
+[Start here](00-Getting-Started/README.md) · [فارسی](README_FA.md) · [Notebooks](06-Jupyter-Notebooks/README.md) · [Exercises](08-Exercises/README.md) · [Resources](15-Resources/README.md)
+
+</div>
+
+## About
+
+An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **20 introductory executable notebook drafts**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+
+## Learning path
+
+<img src="assets/roadmap.svg" alt="Eight-week learning roadmap" width="100%">
+
+| Week | Focus | Labs | Live guide |
+|---|---|---|---|
+| 1 | Foundations and supervised learning | [Tensors and shapes](06-Jupyter-Notebooks/01-tensors.ipynb) · [Derivatives and autograd](06-Jupyter-Notebooks/02-autograd.ipynb) · [Linear regression](06-Jupyter-Notebooks/03-linear-regression.ipynb) | [Guide](04-Online-Sessions/week-1.md) |
+| 2 | Classification and activations | [Binary classification](06-Jupyter-Notebooks/04-classification.ipynb) · [Activation functions](06-Jupyter-Notebooks/05-activations.ipynb) | [Guide](04-Online-Sessions/week-2.md) |
+| 3 | Shallow and deep networks | [Shallow neural networks](06-Jupyter-Notebooks/06-shallow-networks.ipynb) · [Deep networks](06-Jupyter-Notebooks/07-deep-networks.ipynb) · [Loss functions](06-Jupyter-Notebooks/08-loss-functions.ipynb) | [Guide](04-Online-Sessions/week-3.md) |
+| 4 | Optimization and backpropagation | [Gradient descent](06-Jupyter-Notebooks/09-gradient-descent.ipynb) · [Backpropagation](06-Jupyter-Notebooks/10-backpropagation.ipynb) · [SGD, momentum and Adam](06-Jupyter-Notebooks/11-optimizers.ipynb) | [Guide](04-Online-Sessions/week-4.md) |
+| 5 | Training and generalization | [Initialization and gradient flow](06-Jupyter-Notebooks/12-initialization.ipynb) · [Generalization and learning curves](06-Jupyter-Notebooks/13-generalization.ipynb) · [Regularization](06-Jupyter-Notebooks/14-regularization.ipynb) | [Guide](04-Online-Sessions/week-5.md) |
+| 6 | Convolution and residual networks | [Convolutions](06-Jupyter-Notebooks/15-convolutions.ipynb) · [Residual networks](06-Jupyter-Notebooks/16-residual-networks.ipynb) | [Guide](04-Online-Sessions/week-6.md) |
+| 7 | Sequences and attention | [Sequence models](06-Jupyter-Notebooks/17-sequences.ipynb) · [Scaled dot-product attention](06-Jupyter-Notebooks/18-attention.ipynb) | [Guide](04-Online-Sessions/week-7.md) |
+| 8 | Representation and evaluation | [Autoencoders](06-Jupyter-Notebooks/19-autoencoders.ipynb) · [Evaluation and reproducibility](06-Jupyter-Notebooks/20-evaluation.ipynb) | [Guide](04-Online-Sessions/week-8.md) |
+
+## Quick start
+
+```bash
+git clone https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch.git
+cd Understanding-Deep-Learning-with-PyTorch
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
+jupyter lab
+```
+
+Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. Notebook execution has not yet been independently verified; check the CI results once available.
+
+## Repository map
+
+- [Math primer](01-Mathematical-Foundations/README.md)
+- [Tensors and autograd](02-PyTorch-Fundamentals/README.md)
+- [Book reading guide](03-Book-Chapters/README.md)
+- [20 lesson outlines](05-Offline-Lessons/README.md)
+- [Persian micro-notes](07-Jade-Notes/README.md)
+- [Selected solutions](09-Solutions/README.md)
+- [Original vector figures](10-Visualizations/README.md)
+- [Reproducible generator](11-Synthetic-Datasets/README.md)
+- [Project briefs](12-Practical-Projects/README.md)
+- [Experiment protocol](13-Research-Lab/README.md)
+- [Rubric](14-Assessments/README.md)
+- [Static learning portal](docs/README.md)
+
+## Attribution
+
+This is not an official repository of the author or publisher. Read the original book at https://udlbook.github.io/udlbook/. Original code is MIT-licensed. No third-party slides, book excerpts, or unpublished course files are redistributed. See [content rights](CONTENT_RIGHTS.md).
