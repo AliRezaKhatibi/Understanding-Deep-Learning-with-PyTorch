@@ -1,121 +1,123 @@
-# Exercises
+# Core course exercises
 
-## 1. Tensors and shapes
+## 01. Tensors and shapes
 
-- Core: دو ستون وزن را متفاوت کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Count the parameters of a 3-to-2 affine layer.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/01-tensors.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 2. Derivatives and autograd
+## 02. Derivatives and autograd
 
-- Core: مشتق دوم را با create_graph محاسبه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Compute the second derivative at x=2.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/02-autograd.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 3. Linear regression
+## 03. Linear regression
 
-- Core: نویز و نرخ یادگیری را تغییر دهید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: What happens when noise increases?
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/03-linear-regression.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 4. Binary classification
+## 04. Binary classification
 
-- Core: آستانه تصمیم را تغییر دهید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Find the logit threshold corresponding to probability 0.8.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/04-classification.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 5. Activation functions
+## 05. Activation functions
 
-- Core: LeakyReLU را اضافه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Compare ReLU and LeakyReLU derivatives for negative input.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/05-activations.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 6. Shallow neural networks
+## 06. Shallow neural networks
 
-- Core: لایه پنهان را حذف و مقایسه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Remove the hidden layer in the XOR experiment.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/06-shallow-networks.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 7. Deep networks
+## 07. Deep networks
 
-- Core: عرض شبکه را تغییر دهید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Count parameters for widths 2,16,16,1.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/07-deep-networks.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 8. Loss functions
+## 08. Loss functions
 
-- Core: Huber loss را اضافه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Compare MSE and MAE for residuals 0.1,0.2,0.3,0.4,10.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/08-loss-functions.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
-## 9. Gradient descent
+## 09. Gradient descent
 
-- Core: شرط همگرایی را اثبات کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Explain η=1 and η=1.1.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/09-gradient-descent.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 10. Backpropagation
 
-- Core: بایاس و یک لایه غیرخطی اضافه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Add a bias initialized to zero and find its derivative.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/10-backpropagation.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 11. SGD, momentum and Adam
 
-- Core: نرخ‌ها را تنظیم کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Does a single optimizer comparison establish universal superiority?
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/11-optimizers.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 12. Initialization and gradient flow
 
-- Core: Kaiming initialization را بررسی کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Compare Kaiming initialization with excessively small weights.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/12-initialization.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 13. Generalization and learning curves
 
-- Core: تعداد نمونه‌ها را تغییر دهید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Why must the final test set remain untouched?
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/13-generalization.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 14. Regularization
 
-- Core: آزمایش weight decay را طراحی کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Explain dropout at q=0.5 in train and eval modes.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/14-regularization.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 15. Convolutions
 
-- Core: فیلتر افقی را بسازید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Transpose the edge filter and predict the interior response.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/15-convolutions.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 16. Residual networks
 
-- Core: حذف skip connection را مقایسه کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: What if channel dimensions differ?
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/16-residual-networks.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 17. Sequence models
 
-- Core: دنباله را معکوس کنید و خروجی را بسنجید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Reverse the time axis and compare outputs.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/17-sequences.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 18. Scaled dot-product attention
 
-- Core: ماسک causal برای self-attention بسازید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: How is a causal mask constructed?
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/18-attention.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 19. Autoencoders
 
-- Core: بعد فضای نهفته را یک قرار دهید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Reduce the bottleneck to one for truly rank-two data.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/19-autoencoders.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
 
 ## 20. Evaluation and reproducibility
 
-- Core: اثر تغییر آستانه را با داده احتمالاتی بررسی کنید.
-- Challenge: vary one assumption and report a plot or numerical comparison.
-- Research: repeat across 3 seeds, document controls and discuss uncertainty.
+- Core: Compute F1, specificity and accuracy.
+- Challenge: vary one parameter in the [lab](../06-Jupyter-Notebooks/20-evaluation.ipynb) and justify the outcome.
+- Research: define a hypothesis, baseline and independent evaluation.
+
+[Worked solutions](../09-Solutions/README.md)

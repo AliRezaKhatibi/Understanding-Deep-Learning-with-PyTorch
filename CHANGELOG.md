@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Rewritten all 94 notebook narratives, 21 JADE notes, online and offline guides, exercises and solutions in English.
+- Expanded study guides with derivations, computational examples and worked solutions; retained tested code cells.
+- Added English-language regression checks.
+
 ## 0.2.0
 
 - Added 74 mathematical labs across eight disciplines, with Persian explanations, derivations, plots, exercises and answers.

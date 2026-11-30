@@ -1,27 +1,23 @@
-# Mathematical Foundations | ریاضیات یادگیری عمیق
+# Mathematical Foundations
 
 ![Mathematical roadmap](math-map.svg)
 
-**74 mathematical notebooks across eight disciplines.** Each has a formula, a concise mathematical derivation, a small executable numerical experiment, a plot, an exercise and an answer. Persian explanations; English Python/PyTorch code. This is an extended optional reference, not 74 mandatory videos.
+74 independent English labs across eight mathematical disciplines, with formulas, worked examples, applications, plots and solutions. This optional university-level reference is separate from the 20 recorded lesson outlines.
 
-| Track | فارسی | Labs | Lessons | Practice | Answers |
-|---|---|---:|---|---|---|
-| [Linear Algebra](01-linear-algebra/README.md) | جبر خطی | 12 | [Notes](01-linear-algebra/NOTES_FA.md) | [Exercises](01-linear-algebra/EXERCISES_FA.md) | [Solutions](01-linear-algebra/SOLUTIONS_FA.md) |
-| [Calculus](02-calculus/README.md) | حساب دیفرانسیل و انتگرال | 10 | [Notes](02-calculus/NOTES_FA.md) | [Exercises](02-calculus/EXERCISES_FA.md) | [Solutions](02-calculus/SOLUTIONS_FA.md) |
-| [Multivariable Calculus](03-multivariable/README.md) | حسابان چندمتغیره | 8 | [Notes](03-multivariable/NOTES_FA.md) | [Exercises](03-multivariable/EXERCISES_FA.md) | [Solutions](03-multivariable/SOLUTIONS_FA.md) |
-| [Probability](04-probability/README.md) | احتمال | 10 | [Notes](04-probability/NOTES_FA.md) | [Exercises](04-probability/EXERCISES_FA.md) | [Solutions](04-probability/SOLUTIONS_FA.md) |
-| [Statistics](05-statistics/README.md) | آمار | 8 | [Notes](05-statistics/NOTES_FA.md) | [Exercises](05-statistics/EXERCISES_FA.md) | [Solutions](05-statistics/SOLUTIONS_FA.md) |
-| [Optimization](06-optimization/README.md) | بهینه‌سازی | 12 | [Notes](06-optimization/NOTES_FA.md) | [Exercises](06-optimization/EXERCISES_FA.md) | [Solutions](06-optimization/SOLUTIONS_FA.md) |
-| [Numerical Analysis](07-numerical-analysis/README.md) | آنالیز عددی | 8 | [Notes](07-numerical-analysis/NOTES_FA.md) | [Exercises](07-numerical-analysis/EXERCISES_FA.md) | [Solutions](07-numerical-analysis/SOLUTIONS_FA.md) |
-| [Information Theory](08-information-theory/README.md) | نظریه اطلاعات | 6 | [Notes](08-information-theory/NOTES_FA.md) | [Exercises](08-information-theory/EXERCISES_FA.md) | [Solutions](08-information-theory/SOLUTIONS_FA.md) |
-| **Total** | | **74** | | | |
+| Track | Labs | Study guide | Practice | Answers |
+|---|---:|---|---|---|
+| [Linear Algebra](01-linear-algebra/README.md) | 12 | [Notes](01-linear-algebra/NOTES.md) | [Exercises](01-linear-algebra/EXERCISES.md) | [Solutions](01-linear-algebra/SOLUTIONS.md) |
+| [Calculus](02-calculus/README.md) | 10 | [Notes](02-calculus/NOTES.md) | [Exercises](02-calculus/EXERCISES.md) | [Solutions](02-calculus/SOLUTIONS.md) |
+| [Multivariable Calculus](03-multivariable/README.md) | 8 | [Notes](03-multivariable/NOTES.md) | [Exercises](03-multivariable/EXERCISES.md) | [Solutions](03-multivariable/SOLUTIONS.md) |
+| [Probability](04-probability/README.md) | 10 | [Notes](04-probability/NOTES.md) | [Exercises](04-probability/EXERCISES.md) | [Solutions](04-probability/SOLUTIONS.md) |
+| [Statistics](05-statistics/README.md) | 8 | [Notes](05-statistics/NOTES.md) | [Exercises](05-statistics/EXERCISES.md) | [Solutions](05-statistics/SOLUTIONS.md) |
+| [Optimization](06-optimization/README.md) | 12 | [Notes](06-optimization/NOTES.md) | [Exercises](06-optimization/EXERCISES.md) | [Solutions](06-optimization/SOLUTIONS.md) |
+| [Numerical Analysis](07-numerical-analysis/README.md) | 8 | [Notes](07-numerical-analysis/NOTES.md) | [Exercises](07-numerical-analysis/EXERCISES.md) | [Solutions](07-numerical-analysis/SOLUTIONS.md) |
+| [Information Theory](08-information-theory/README.md) | 6 | [Notes](08-information-theory/NOTES.md) | [Exercises](08-information-theory/EXERCISES.md) | [Solutions](08-information-theory/SOLUTIONS.md) |
+| Total | 74 | | | |
 
-## مسیر جلسه صفر
+## Suggested prerequisite path
 
-ابتدا vectors, matrix-products, derivative, chain-rule, partials, gradient, random-variables, variance و gd را بخوانید. برای مسیر دانشگاهی، همه بخش‌ها را به ترتیب طی کنید. هر نمودار با کد همان نوت‌بوک ساخته می‌شود. فرض‌های قضایا را از مثال عددی جدا کنید.
-
-## Run locally
-
-From repository root: `python -m pip install -r requirements.txt`, then open notebooks in JupyterLab or use the Colab links in each track. No external datasets required.
+Start with vectors, matrix products, derivatives, the chain rule, partial derivatives, gradients, random variables, variance and gradient descent. Then follow each discipline in order.
 
 [Back to course](../README.md)

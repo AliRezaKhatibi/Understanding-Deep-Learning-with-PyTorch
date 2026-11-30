@@ -1,6 +1,6 @@
 # Week 8: Representation and evaluation
 
-## Timing (120 minutes)
+Proposed 120-minute guide; align with the approved course timetable.
 
 | Block | Minutes |
 |---|---:|
@@ -10,14 +10,26 @@
 | Live coding | 30 |
 | Exercises and Q&A | 20 |
 
-## Labs
+## Labs and learning checks
 
-- [Autoencoders](../06-Jupyter-Notebooks/19-autoencoders.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/19-autoencoders.ipynb)
-- [Evaluation and reproducibility](../06-Jupyter-Notebooks/20-evaluation.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/20-evaluation.ipynb)
+### Autoencoders
 
-## Learning checks
+An encoder and decoder minimize reconstruction error through a latent representation. A linear 4→2→4 autoencoder can represent a rank-two linear subspace.
 
-- فضای نهفته و بازسازی: داده دوبعدی نهفته را در چهار بعد بازسازی کنید. بعد فضای نهفته را یک قرار دهید.
-- ماتریس اغتشاش و تکرارپذیری: معیارها را از شمارش مستقیم محاسبه کنید. اثر تغییر آستانه را با داده احتمالاتی بررسی کنید.
+[Notebook](../06-Jupyter-Notebooks/19-autoencoders.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/19-autoencoders.ipynb)
 
-Exit ticket: explain one observed result, one limitation, and a reproducible next experiment.
+**Question:** Reduce the bottleneck to one for truly rank-two data.
+
+**Answer:** A rank-one linear representation cannot exactly reconstruct both independent directions.
+
+### Evaluation and reproducibility
+
+A confusion matrix counts true and predicted classes. With TP=3, FP=1, FN=1, TN=2, precision and recall are both 0.75.
+
+[Notebook](../06-Jupyter-Notebooks/20-evaluation.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/20-evaluation.ipynb)
+
+**Question:** Compute F1, specificity and accuracy.
+
+**Answer:** F1=0.75, specificity=2/3, accuracy=5/7.
+
+Exit ticket: report an observed result, its limitations, and a follow-up experiment.

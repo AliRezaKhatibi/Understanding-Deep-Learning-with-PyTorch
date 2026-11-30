@@ -1,6 +1,6 @@
 # Week 6: Convolution and residual networks
 
-## Timing (120 minutes)
+Proposed 120-minute guide; align with the approved course timetable.
 
 | Block | Minutes |
 |---|---:|
@@ -10,14 +10,26 @@
 | Live coding | 30 |
 | Exercises and Q&A | 20 |
 
-## Labs
+## Labs and learning checks
 
-- [Convolutions](../06-Jupyter-Notebooks/15-convolutions.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/15-convolutions.ipynb)
-- [Residual networks](../06-Jupyter-Notebooks/16-residual-networks.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/16-residual-networks.ipynb)
+### Convolutions
 
-## Learning checks
+Spatial filters share weights across positions. PyTorch Conv2d implements cross-correlation; a vertical step activates a horizontal-difference kernel near the edge.
 
-- کانولوشن و فیلتر لبه: اثر فیلتر ثابت روی تصویر مصنوعی را مشاهده کنید. فیلتر افقی را بسازید.
-- اتصال میان‌بُر: اتصال residual شکل خروجی را حفظ می‌کند. حذف skip connection را مقایسه کنید.
+[Notebook](../06-Jupyter-Notebooks/15-convolutions.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/15-convolutions.ipynb)
 
-Exit ticket: explain one observed result, one limitation, and a reproducible next experiment.
+**Question:** Transpose the edge filter and predict the interior response.
+
+**Answer:** The transposed filter detects horizontal transitions, so the vertical step has near-zero interior response.
+
+### Residual networks
+
+A residual block computes y=x+F(x). Differentiation gives J=I+J_F, exposing an identity gradient contribution even if the residual Jacobian is small.
+
+[Notebook](../06-Jupyter-Notebooks/16-residual-networks.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/16-residual-networks.ipynb)
+
+**Question:** What if channel dimensions differ?
+
+**Answer:** Use a suitable projection or other alignment before addition.
+
+Exit ticket: report an observed result, its limitations, and a follow-up experiment.

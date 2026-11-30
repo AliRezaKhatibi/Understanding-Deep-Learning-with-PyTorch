@@ -1,6 +1,6 @@
 # Week 7: Sequences and attention
 
-## Timing (120 minutes)
+Proposed 120-minute guide; align with the approved course timetable.
 
 | Block | Minutes |
 |---|---:|
@@ -10,14 +10,26 @@
 | Live coding | 30 |
 | Exercises and Q&A | 20 |
 
-## Labs
+## Labs and learning checks
 
-- [Sequence models](../06-Jupyter-Notebooks/17-sequences.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/17-sequences.ipynb)
-- [Scaled dot-product attention](../06-Jupyter-Notebooks/18-attention.ipynb) | [Open in Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/18-attention.ipynb)
+### Sequence models
 
-## Learning checks
+A GRU updates a hidden state in temporal order. For input (8,12,3) and hidden size 16, a single unidirectional batch-first GRU returns (8,12,16) and final state (1,8,16).
 
-- داده ترتیبی و GRU (تکمیلی): شکل خروجی یک GRU را بررسی کنید. دنباله را معکوس کنید و خروجی را بسنجید.
-- توجه مقیاس‌دار: وزن توجه هر query مجموع یک دارد. ماسک causal برای self-attention بسازید.
+[Notebook](../06-Jupyter-Notebooks/17-sequences.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/17-sequences.ipynb)
 
-Exit ticket: explain one observed result, one limitation, and a reproducible next experiment.
+**Question:** Reverse the time axis and compare outputs.
+
+**Answer:** Outputs usually change because the recurrence depends on order.
+
+### Scaled dot-product attention
+
+Queries and keys yield scaled dot products; row softmax normalizes weights, which multiply values. Q(4,8), K(6,8), V(6,5) produce weights (4,6) and output (4,5).
+
+[Notebook](../06-Jupyter-Notebooks/18-attention.ipynb) · [Colab](https://colab.research.google.com/github/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/blob/main/06-Jupyter-Notebooks/18-attention.ipynb)
+
+**Question:** How is a causal mask constructed?
+
+**Answer:** Mask entries above the diagonal with negative infinity before softmax.
+
+Exit ticket: report an observed result, its limitations, and a follow-up experiment.

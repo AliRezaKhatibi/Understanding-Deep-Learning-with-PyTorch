@@ -4,12 +4,12 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-0B3B30)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Labs-C7A34C)](https://pytorch.org)
-[![Language](https://img.shields.io/badge/Language-FA%20%7C%20EN-155E4E)](README_FA.md)
+[![Language](https://img.shields.io/badge/Language-English-155E4E)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/Code-MIT-0B3B30)](LICENSE)
 
 **Mathematics first. Implement from scratch. Investigate with evidence.**
 
-[Start here](00-Getting-Started/README.md) · [فارسی](README_FA.md) · [Notebooks](06-Jupyter-Notebooks/README.md) · [Exercises](08-Exercises/README.md) · [Resources](15-Resources/README.md)
+[Start here](00-Getting-Started/README.md) · [Notebooks](06-Jupyter-Notebooks/README.md) · [Exercises](08-Exercises/README.md) · [Resources](15-Resources/README.md)
 
 </div>
 
@@ -51,7 +51,7 @@ python -m pytest -q
 jupyter lab
 ```
 
-Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. The 20 original notebooks passed CI. The new mathematics suite is covered by the current CI workflow; check Actions for the result.
+Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. All 94 original notebooks passed CI before the English editorial revision. Check Actions for current execution results.
 
 ## Repository map
 
@@ -59,7 +59,7 @@ Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No d
 - [Tensors and autograd](02-PyTorch-Fundamentals/README.md)
 - [Book reading guide](03-Book-Chapters/README.md)
 - [20 lesson outlines](05-Offline-Lessons/README.md)
-- [Persian micro-notes](07-Jade-Notes/README.md)
+- [English JADE NOTES](07-Jade-Notes/README.md)
 - [Selected solutions](09-Solutions/README.md)
 - [Original vector figures](10-Visualizations/README.md)
 - [Reproducible generator](11-Synthetic-Datasets/README.md)
