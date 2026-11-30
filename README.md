@@ -7,6 +7,8 @@
 [![Language](https://img.shields.io/badge/Language-English-155E4E)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/Code-MIT-0B3B30)](LICENSE)
 
+[![Course CI](https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/actions/workflows/course-ci.yml/badge.svg)](https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/actions/workflows/course-ci.yml)
+
 **Mathematics first. Implement from scratch. Investigate with evidence.**
 
 [Start here](00-Getting-Started/README.md) · [Notebooks](06-Jupyter-Notebooks/README.md) · [Exercises](08-Exercises/README.md) · [Resources](15-Resources/README.md)
@@ -17,11 +19,17 @@
 
 An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **94 notebooks (20 core labs + 74 mathematical foundations labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
 
-## Mathematics laboratory (v0.2.0)
+## Mathematics laboratory (v0.2.1)
 
 [![Mathematics roadmap](01-Mathematical-Foundations/math-map.svg)](01-Mathematical-Foundations/README.md)
 
 [Explore all 74 math labs, notes, exercises and solutions](01-Mathematical-Foundations/README.md). This optional university-level reference complements the 20 core course labs.
+
+## English study guides
+
+[21 expanded JADE NOTES](07-Jade-Notes/README.md) · [Core exercises](08-Exercises/README.md) · [Worked answers](09-Solutions/README.md)
+
+All current learning materials are written in English. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
 
 ## Learning path
 
