@@ -15,3 +15,15 @@ XVARNA course companion. No prior neural-network knowledge is required. This 120
 [Verification labs](labs/README.md) · [Practice checkpoints](practice/README.md) · [Recording guide](recording.md) · [References](resources.md) · [Readiness rubric](readiness.md)
 
 [Full mathematics laboratory](../../01-Mathematical-Foundations/README.md)
+
+## Visual aids
+
+![composition diagram](figures/composition.svg)
+
+![batch diagram](figures/batch.svg)
+
+![chain diagram](figures/chain.svg)
+
+![training diagram](figures/training.svg)
+
+![probability diagram](figures/probability.svg)
