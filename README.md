@@ -17,7 +17,11 @@
 
 ## About
 
-An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **122 notebooks (20 core labs + 74 mathematical foundations labs + 28 chapter labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (MIT Press, 2023), developed for an eight-week PyTorch-first course by Alireza Khatibi. The teaching plan targets 8 live sessions of up to 120 minutes and 20 recorded lessons of 30 minutes. The repository currently contains **132 notebooks (20 core labs + 74 mathematical foundations labs + 28 chapter labs + 10 Chapter Zero labs)**; videos and approved lecture files are not included. The weekly mapping below is a proposed repository learning path, not a verified transcription of the official session schedule.
+
+## Chapter Zero workshop
+
+[Start the 120-minute mathematical review](00-Getting-Started/chapter-zero/README.md): 18 concise review cards, 10 verification notebooks, 10 practice checkpoints and an instructor recording guide. The workshop is supplementary to the full mathematical laboratory.
 
 ## Mathematics laboratory (v0.2.1)
 
