@@ -10,7 +10,11 @@ Each chapter has a standalone HTML file and reproducible source under `chapter-0
 
 ## Chapter 01 — Introduction
 
-The chapter package is prepared for import. The actual HTML and associated source files must be uploaded and verified before this chapter is marked published. Planned destination: `07-Jade-Notes/Interactive-HTML/chapter-01/chapter-01.html`.
+**Session 01 — v1.1.0.** The complete extracted package is available in [chapter-01/](chapter-01/).
+
+[Standalone HTML](chapter-01/chapter-01.html) · [Session README](chapter-01/README.md) · [Student notebook](chapter-01/chapter01_starter.ipynb) · [Teacher notebook](chapter-01/chapter01_teacher.ipynb) · [Manifest](chapter-01/manifest.json) · [Included browser test report](chapter-01/test-results.json).
+
+All 36 archive entries passed ZIP size and CRC32 integrity checks during import. Runtime tests were not rerun during the import.
 
 ### Acceptance checklist
 
@@ -19,4 +23,4 @@ The chapter package is prepared for import. The actual HTML and associated sourc
 - Keep test results and reproducible source with each chapter.
 - Verify scientific formulas, browser behavior and mobile layout; disclose external-runtime limitations.
 
-Temporary intake: `temp/` on the main branch. Upload extracted files there; do not overwrite existing course materials. Verify the manifest and move them into the chapter directory before updating publication links.
+Temporary intake: `temp/` on the main branch. Upload a complete session ZIP there; do not overwrite existing course materials. Verify the manifest and move them into the chapter directory before updating publication links.

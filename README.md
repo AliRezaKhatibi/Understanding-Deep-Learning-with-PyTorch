@@ -33,6 +33,8 @@ An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (
 
 [21 expanded JADE NOTES](07-Jade-Notes/README.md) · [Core exercises](08-Exercises/README.md) · [Worked answers](09-Solutions/README.md)
 
+**آکادمی رویش AI — Interactive sessions:** [Session 01 / Chapter 01 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-01/) · [Interactive course index](07-Jade-Notes/Interactive-HTML/README.md)
+
 All current learning materials are written in English. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
 
 ## Chapter-by-chapter companion (v0.3.0 development)
