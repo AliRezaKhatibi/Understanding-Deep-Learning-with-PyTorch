@@ -1,0 +1,12 @@
+{
+  "chapter01_example.py": {
+    "returncode": 0,
+    "stdout": "w = 10.00, b = 45.00\nMAE = 0.00\nPrediction at 2.5 hours: 70.00\n",
+    "stderr": ""
+  },
+  "chapter01_pytorch.py": {
+    "returncode": 0,
+    "stdout": "MSE: 2.0736479200422764e-10\nPrediction: 69.99998474121094\n",
+    "stderr": ""
+  }
+}

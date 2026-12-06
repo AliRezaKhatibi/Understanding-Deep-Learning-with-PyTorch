@@ -1,0 +1,27 @@
+from pathlib import Path
+from bs4 import BeautifulSoup
+P=Path(__file__).parent
+p=P/'chapter-01.html'; s=BeautifulSoup(p.read_text(),'html.parser')
+for tag in s.find_all(string=True):
+ if tag.parent.name in ('script','style'):continue
+ old=str(tag);new=old.replace('توسعهٔ آموزشی · فراتر از جزوه اولیه','کاوش عمیق‌تر').replace('مثال حل‌شده از جزوه','مثال حل‌شده').replace('نسخه 1.0.0','نسخه 1.1.0');
+ if 'این فصل بر پایه جزوه ۲۷ صفحه‌ای' in old:new='در این فصل، با مشاهده مثال‌های واقعی و آزمایش مستقیم مدل‌ها، از داده و نمایش عددی تا پیش‌بینی، تولید و تصمیم‌گیری پیش می‌رویم. مثال‌های مصنوعی برای فهم مفهوم و داده‌های واقعی برای تجربه عملی به‌کار می‌روند.'
+ if new!=old:tag.replace_with(new)
+# Remove source name chips from cover; retain bibliography and footer citation.
+for chip in s.select('.hero .chip'):
+ if 'Prince' in chip.text or 'Understanding Deep Learning' in chip.text:chip.decompose()
+stat=s.select_one('.stats .stat strong');stat.string='۲۳';
+intro=s.select_one('.intro');intro.append(BeautifulSoup('''<div class="roadmap"><a href="#unit-01"><b>01 · CONCEPT</b>فهم مسئله</a><a href="#real-iris"><b>02 · DATA</b>داده واقعی</a><a href="#real-digits"><b>03 · MODEL</b>مدل آموزش‌دیده</a><a href="#unit-14"><b>04 · REVIEW</b>ارزیابی و مرور</a></div>''','html.parser'))
+def add(u,html):s.select_one('#unit-%02d'%u).append(BeautifulSoup(html,'html.parser'))
+add(2,'<h3>کاربرد واقعی: اندازه‌گیری ویژگی‌های گل</h3><p>در دیتاست زنبق، هر سطر چهار اندازه واقعی و یک برچسب گونه دارد. رابطه میان دو ویژگی و جدایی گونه‌ها را در آزمایشگاه زیر بررسی کنید.</p><div id="real-iris"></div>')
+add(3,'<h3>مطالعه موردی: خواندن رقم دست‌نویس</h3><p>این مثال از یک مجموعه داده واقعی استفاده می‌کند. مدل ساده‌ آموزش‌دیده را روی نمونه‌های آزمون ببینید و تفاوت پیش‌بینی درست و اشتباه را تحلیل کنید.</p><div id="real-digits"></div>')
+add(4,'<h3>از تصویر واقعی تا آرایه عددی</h3><div id="real-pixel"></div><h3>تفاوت ماسک آموزشی و عکس واقعی</h3><div id="real-coins"></div>')
+add(5,'<h3>ترمیم تصویر روی یک نمونه واقعی</h3><div id="real-restore"></div>')
+add(8,'<h3>آزمون حساسیت به روشنایی</h3><div id="real-light"></div><p>تمرین: در آزمایشگاه ارقام، نویز را تغییر دهید و ارزیابی ۴۵۰ نمونه را تکرار کنید. دقت به دست آمده برای داده آزمون با نویز مصنوعی است و نشان‌دهنده عملکرد در تمام شرایط واقعی نیست.</p>')
+add(11,'''<h3>منابع تصاویر و داده‌های عملی</h3><ul><li><a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image sample data</a> — Coffee: Rachel Michetti (CC0)، Coins: Brooklyn Museum Collection (no known restrictions)، Rocket: SpaceX (public domain).</li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Digits dataset</a> و <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">Iris dataset</a> — scikit-learn / UCI.</li><li>GIFها از پردازش عددی تصاویر واقعی تهیه شده‌اند. هیچ ویدئو یا مدل مولد شخص ثالث در بسته بازتوزیع نشده است.</li></ul>''')
+# Insert real photographic case illustration; source explicitly cited.
+import re
+real=(P/'real-data.js').read_text();import json
+assets=json.loads(real[len('const REAL='):].strip().rstrip(';'))
+add(1,f'''<figure class="case-photo"><img src="{assets['rocket']}" alt="عکس واقعی پرتاب موشک Falcon 9" loading="lazy"><figcaption><h3>تصویر واقعی، چند مسئله متفاوت</h3><p>برای عکس پرتاب، می‌توان نوع شیء را طبقه‌بندی کرد، موقعیت آن را پیدا کرد، یا ماسک پیکسلی ساخت. عکس به‌تنهایی نتیجه هیچ مدل هوش مصنوعی نیست؛ نوع خروجی را هدف مسئله تعیین می‌کند.</p><p class="source-note">عکس: SpaceX، Falcon 9 / DSCOVR، حوزه عمومی؛ مجموعه scikit-image.</p></figcaption></figure>''')
+s.style.append('\n'+(P/'visual-upgrade.css').read_text());s.script.append('\n'+real+'\n'+(P/'real-labs.js').read_text());p.write_text(str(s),encoding='utf-8');print(p.stat().st_size)

@@ -1,0 +1,147 @@
+{
+  "tests": [
+    {
+      "test": "23 labs initialized",
+      "passed": true
+    },
+    {
+      "test": "no conversion explanation",
+      "passed": true
+    },
+    {
+      "test": "6 real labs",
+      "passed": true
+    },
+    {
+      "test": "23 expanded-view buttons",
+      "passed": true
+    },
+    {
+      "test": "digits test accuracy 96.22%",
+      "passed": true
+    },
+    {
+      "test": "digits corruption changes accuracy",
+      "passed": true
+    },
+    {
+      "test": "iris subset 50 rows",
+      "passed": true
+    },
+    {
+      "test": "coins threshold zero all pixels",
+      "passed": true
+    },
+    {
+      "test": "RGB slider and real photo canvas",
+      "passed": true
+    },
+    {
+      "test": "inpaint next stage",
+      "passed": true
+    },
+    {
+      "test": "real inpaint gif",
+      "passed": true
+    },
+    {
+      "test": "real light gif",
+      "passed": true
+    },
+    {
+      "test": "expanded view",
+      "passed": true
+    },
+    {
+      "test": "escape closes expanded view",
+      "passed": true
+    },
+    {
+      "test": "19 worked examples",
+      "passed": true
+    },
+    {
+      "test": "21 original exercise inputs",
+      "passed": true
+    },
+    {
+      "test": "12 quiz questions",
+      "passed": true
+    },
+    {
+      "test": "MathML",
+      "passed": true
+    },
+    {
+      "test": "OLS MAE zero and prediction 70",
+      "passed": true
+    },
+    {
+      "test": "mask clear",
+      "passed": true
+    },
+    {
+      "test": "mask edit",
+      "passed": true
+    },
+    {
+      "test": "kmeans finite",
+      "passed": true
+    },
+    {
+      "test": "Q-learning reaches goal",
+      "passed": true
+    },
+    {
+      "test": "all lab slider extremes finite",
+      "passed": true
+    },
+    {
+      "test": "quiz feedback",
+      "passed": true
+    },
+    {
+      "test": "progress storage write",
+      "passed": true
+    },
+    {
+      "test": "note storage write",
+      "passed": true
+    },
+    {
+      "test": "quiz storage write",
+      "passed": true
+    },
+    {
+      "test": "dark theme",
+      "passed": true
+    },
+    {
+      "test": "search works",
+      "passed": true
+    },
+    {
+      "test": "flashcard works",
+      "passed": true
+    },
+    {
+      "test": "presentation mode",
+      "passed": true
+    },
+    {
+      "test": "mobile no global horizontal overflow",
+      "passed": true
+    },
+    {
+      "test": "mobile menu visible",
+      "passed": true
+    },
+    {
+      "test": "no JS page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "Chromium",
+  "note": "HTML injected into Chromium blank page due to navigation policy. Storage emulated; persistence across real reload and Pyodide CDN execution not tested."
+}

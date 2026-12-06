@@ -1,0 +1,12 @@
+{
+  "digits_train": 1347,
+  "digits_test": 450,
+  "digits_accuracy": 0.9622222222222222,
+  "seed": 42,
+  "inpaint_mask_mae": 0.11578918947287939,
+  "sources": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html",
+    "https://scikit-image.org/docs/stable/api/skimage.data.html"
+  ]
+}

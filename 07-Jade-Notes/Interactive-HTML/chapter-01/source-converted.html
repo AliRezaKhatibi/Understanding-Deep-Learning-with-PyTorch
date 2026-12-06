@@ -1,0 +1,1049 @@
+<h1 id="از-یک-پرسش-ساده-شروع-کنیم">از یک پرسش ساده شروع کنیم</h1>
+<p>فرض کنید می‌خواهیم برنامه‌ای بسازیم که با دیدن عکس یک میوه بگوید «سیب
+است یا پرتقال؟» یا با دانستن متراژ یک خانه، قیمت تقریبی آن را حدس بزند.
+در نگاه اول این دو کار متفاوت‌اند. یکی با تصویر سروکار دارد و دیگری با
+عدد. اما هر دو یک ساختار مشترک دارند: <strong>اطلاعاتی به برنامه می‌دهیم
+و از آن پاسخی می‌خواهیم.</strong></p>
+<p>در برنامه‌نویسی معمولی، بیشتر دستورها را خودمان می‌نویسیم. مثلاً
+می‌گوییم: «اگر دما از ۳۰ درجه بیشتر بود، پیام Warm را نمایش بده.» اما آیا
+می‌توان برای تشخیص هزاران تصویر، تمام قانون‌های لازم را دستی نوشت؟ شکل
+میوه، زاویهٔ دوربین، سایه، نور و پس‌زمینه مدام تغییر می‌کنند. در چنین
+مسائلی بهتر است برنامه به‌جای دریافت هزاران قانونِ از پیش نوشته‌شده،
+<strong>الگوهای مشترک مثال‌ها را یاد بگیرد.</strong></p>
+<p>به این رویکرد، یادگیری ماشین (Machine Learning) می‌گوییم. در یادگیری
+ماشین، نمونه‌هایی از داده در اختیار مدل قرار می‌گیرند تا بتواند بر اساس
+آن‌ها دربارهٔ نمونه‌های جدید پیش‌بینی یا تصمیم‌گیری کند. واژهٔ «یادگیری» به
+معنای فهمیدن مانند انسان نیست؛ یعنی رفتار مدل در اثر مشاهدهٔ داده تغییر
+می‌کند.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 1 | قانون ثابت یا یادگیری از مثال؟</strong></p>
+<p>فرض کنید یک دستگاه، دمای اتاق را دریافت می‌کند. دو روش برای طراحی آن
+داریم:</p>
+<ol>
+<li><p><strong>روش قانون‌محور:</strong> برنامه‌نویس می‌نویسد اگر دما بیشتر
+از
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+بود، خروجی «گرم» باشد.</p></li>
+<li><p><strong>روش داده‌محور:</strong> چند جفت مثال می‌دهیم:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>24</mn><mo>,</mo><mtext mathvariant="normal">معتدل</mtext><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(24,\text{معتدل})</annotation></semantics></math>،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>27</mn><mo>,</mo><mtext mathvariant="normal">معتدل</mtext><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(27,\text{معتدل})</annotation></semantics></math>،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>33</mn><mo>,</mo><mtext mathvariant="normal">گرم</mtext><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(33,\text{گرم})</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>35</mn><mo>,</mo><mtext mathvariant="normal">گرم</mtext><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(35,\text{گرم})</annotation></semantics></math>.</p></li>
+</ol>
+<p>در روش دوم برنامه باید از مثال‌ها بیاموزد چه مقدار دما معمولاً با «گرم»
+همراه است. اگر دمای تازه
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34</mn><annotation encoding="application/x-tex">34</annotation></semantics></math>
+باشد، انتظار داریم آن را «گرم» پیش‌بینی کند. توجه کنید این چهار مثال برای
+تعیین یک مرز کاملاً مطمئن کافی نیستند؛ هدف فقط روشن‌شدن تفاوت دو روش
+است.</p>
+</blockquote>
+<blockquote>
+<p><strong>ایدهٔ مرکزی فصل:</strong> به یک سامانهٔ یادگیرنده همیشه
+نمی‌گوییم «چگونه جواب را محاسبه کن»؛ گاهی نمونه‌ها و هدف را معرفی می‌کنیم
+تا رابطهٔ مناسب را از داده پیدا کند. اینکه این رابطه را چگونه پیدا می‌کند،
+موضوع فصل‌های بعد است.</p>
+</blockquote>
+<h2 id="چه-زمانی-یادگیری-از-داده-به-کار-میآید">چه زمانی یادگیری از داده
+به کار می‌آید؟</h2>
+<p>در یک مسئلهٔ ساده، شاید بتوان قاعده را مستقیم نوشت. برای نمونه، تبدیل
+درجهٔ سلسیوس به فارنهایت رابطه‌ای مشخص دارد و نیازی نیست آن را از هزاران
+نمونه یاد بگیریم. در مقابل، تشخیص میوه از تصویر با تغییر نور، زاویه،
+اندازه و پس‌زمینه روبه‌روست و نوشتن تمام قواعد آن دشوار است. بنابراین
+<strong>هر مسئله‌ای به یادگیری ماشین نیاز ندارد</strong>. ابتدا باید
+پرسید: آیا رابطهٔ دقیق و قابل‌اعتماد را می‌دانیم، یا لازم است الگو را از
+مثال‌ها پیدا کنیم؟</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 2 | قاعدهٔ روشن یا الگوی آموختنی؟</strong></p>
+<p>برای تبدیل دما از سلسیوس به فارنهایت، رابطهٔ معلوم
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac displaystyle="false"><mn>9</mn><mn>5</mn></mfrac><mi>C</mi><mo>+</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">F=\tfrac95C+32</annotation></semantics></math>
+است. در دمای
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">C=20</annotation></semantics></math>
+درجه داریم:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mn>9</mn><mn>5</mn></mfrac><mo>×</mo><mn>20</mn><mo>+</mo><mn>32</mn><mo>=</mo><mn>68</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">F=\frac95\times 20+32=68.</annotation></semantics></math>
+اینجا <strong>محاسبهٔ مستقیم</strong> مناسب است. اما برای تشخیص نوع یک
+میوه از عکس، قاعده‌ای به همین سادگی در اختیار نداریم؛ آموزش از تصویرهای
+نمونه می‌تواند راه مناسب‌تری باشد. پس انتخاب روش به جنس مسئله بستگی دارد،
+نه صرفاً جدیدبودن فناوری.</p>
+</blockquote>
+<blockquote>
+<p><strong>تفاوت داده و اطلاعات:</strong> «۲۵» به‌تنهایی فقط یک عدد است؛
+اما «دمای اتاق ۲۵ درجهٔ سلسیوس است» معنایی مشخص دارد. مدل نیز بدون فهم
+درستِ اینکه عددها چه چیزی را نمایش می‌دهند، ممکن است الگوهای نادرستی پیدا
+کند.</p>
+</blockquote>
+<h2 id="هوش-مصنوعی-یادگیری-ماشین-و-یادگیری-عمیق">هوش مصنوعی، یادگیری
+ماشین و یادگیری عمیق</h2>
+<p>هوش مصنوعی (Artificial Intelligence) عنوانی گسترده برای ساخت
+سامانه‌هایی است که کارهایی مانند پیش‌بینی، استدلال، برنامه‌ریزی یا درک
+تصویر و زبان انجام می‌دهند. یادگیری ماشین یکی از راه‌های ساخت چنین
+سامانه‌هایی است. در یادگیری عمیق (Deep Learning)، معمولاً از شبکه‌های عصبی
+(Neural Networks) با چند مرحلهٔ محاسباتی یا «لایه» برای یادگیری الگوهای
+پیچیده استفاده می‌کنیم.</p>
+<p>فعلاً کافی است شبکهٔ عصبی را یک «ماشین محاسباتی قابل تنظیم» تصور کنیم.
+این ماشین تعدادی عدد داخلی دارد که طی آموزش تغییر می‌کنند. به این اعداد،
+پارامتر (Parameter) می‌گوییم. تغییر مناسب پارامترها می‌تواند پاسخ‌های ماشین
+را بهتر کند. جزئیات وزن، لایه، مشتق و آموزش شبکه را در فصل‌های ویژهٔ خود
+فرا خواهیم گرفت.</p>
+<h2 id="مدل-پارامتر-و-پیشبینی-با-یک-مثال-ذهنی">مدل، پارامتر و پیش‌بینی با
+یک مثال ذهنی</h2>
+<p>یک <strong>مدل</strong> را می‌توان همان قاعدهٔ قابل‌تنظیمی در نظر گرفت
+که به ورودی پاسخ می‌دهد. <strong>پارامترها</strong> عددهایی‌اند که رفتار
+این قاعده را تغییر می‌دهند. مثلاً در رابطهٔ سادهٔ «هزینه = مبلغ ثابت + هزینهٔ
+هر کیلومتر»، اگر کرایهٔ پایه یا نرخ هر کیلومتر تغییر کند، پاسخ مدل نیز
+عوض می‌شود. در یادگیری ماشین معمولاً چنین عددهایی با کمک نمونه‌های آموزشی
+تنظیم می‌شوند.</p>
+<p>نباید «یادگیری عمیق» را هم‌معنی «هر نوع هوش مصنوعی» دانست. بعضی
+سامانه‌های هوش مصنوعی قانون‌محورند و برخی مدل‌های یادگیری ماشین نیز شبکهٔ
+عصبی عمیق نیستند. شکل زیر فقط <strong>رابطهٔ کلی</strong> این سه حوزه را
+نشان می‌دهد.</p>
+<div class="center">
+<p><code>LABMAP</code></p>
+</div>
+<h1 id="داده-ورودی-خروجی-و-آموزش">داده، ورودی، خروجی و آموزش</h1>
+<h2 id="مثالها-چگونه-به-زبان-عدد-نوشته-میشوند">مثال‌ها چگونه به زبان عدد
+نوشته می‌شوند؟</h2>
+<p>فرض کنید می‌خواهیم نمرهٔ یک آزمون را از روی تعداد ساعت مطالعه حدس
+بزنیم. چند دادهٔ فرضی از دانش‌آموزان داریم:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">دانش‌آموز</th>
+<th style="text-align: center;">اول</th>
+<th style="text-align: center;">دوم</th>
+<th style="text-align: center;">سوم</th>
+<th style="text-align: center;">چهارم</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">ساعت مطالعه</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">نمره</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65</mn><annotation encoding="application/x-tex">65</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>75</mn><annotation encoding="application/x-tex">75</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>85</mn><annotation encoding="application/x-tex">85</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="چگونه-از-یک-جدول-مثال-آموزشی-بسازیم">چگونه از یک جدول، مثال
+آموزشی بسازیم؟</h2>
+<p>هر ویژگی (Feature)، یکی از مشخصه‌های قابل اندازه‌گیری ورودی است؛ مانند
+متراژ خانه یا تعداد ساعت مطالعه. اگر پاسخ درست هر نمونه را نیز بدانیم،
+به آن برچسب (Label) یا مقدار هدف می‌گوییم. در جدول بالا «ساعت مطالعه»
+ویژگی و «نمرهٔ واقعی» پاسخ درست است. برای ساخت یک مجموعه‌دادهٔ مفید، باید
+اندازه‌گیری‌ها دقیق، نمونه‌ها متنوع و برچسب‌ها تا جای ممکن درست باشند.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 3 | تشخیص ویژگی و برچسب</strong></p>
+<p>سه خانه را در نظر بگیرید: خانهٔ اول با متراژ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+و قیمت فرضی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>120</mn><annotation encoding="application/x-tex">120</annotation></semantics></math>،
+خانهٔ دوم با متراژ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+و قیمت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>160</mn><annotation encoding="application/x-tex">160</annotation></semantics></math>
+و خانهٔ سوم با متراژ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+و قیمت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+واحد پولی.</p>
+<ul>
+<li><p>ویژگی یا ورودی: <strong>متراژ</strong> هر خانه.</p></li>
+<li><p>برچسب یا خروجی مورد انتظار: <strong>قیمت
+مشاهده‌شده</strong>.</p></li>
+<li><p>هر ردیف: یک <strong>نمونه</strong> و هر سه ردیف: یک
+<strong>مجموعه‌دادهٔ کوچک</strong>.</p></li>
+</ul>
+<p>اگر در یک خانه فقط قیمت معلوم باشد و متراژ ثبت نشده باشد، همان نمونه
+برای این پیش‌بینی ساده ناقص است. اعداد کاملاً فرضی‌اند.</p>
+</blockquote>
+<p>به «ساعت مطالعه» ورودی (Input) و به «نمره» خروجی (Output) می‌گوییم. هر
+جفتِ ساعت مطالعه و نمره، یک نمونه (Sample) است. مجموعهٔ این نمونه‌ها را
+مجموعه‌داده (Dataset) می‌نامیم. در این مسئله داده‌ها الگوی بسیار ساده‌ای
+دارند: با هر ساعت مطالعهٔ بیشتر، نمرهٔ این جدول ده واحد افزایش یافته است.
+بنابراین می‌توانیم حدس بزنیم:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>45</mn><mo>+</mo><mn>10</mn><mi>x</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\widehat y=45+10x}</annotation></semantics></math>
+در این رابطه،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+ساعت مطالعه و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math>
+نمرهٔ <strong>پیش‌بینی‌شده</strong> است. علامت کلاه روی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+به این معناست که عدد، پاسخ واقعیِ مشاهده‌شده نیست؛ حدس مدل است. برای
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>،
+مقدار
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>45</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">\widehat y=45+30=75</annotation></semantics></math>
+به دست می‌آید.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 4 | نخستین پیش‌بینی عددی</strong></p>
+<p>مدل آموزشیِ فرضی ما
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>45</mn><mo>+</mo><mn>10</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\widehat y=45+10x</annotation></semantics></math>
+است. اگر دانش‌آموزی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.5</mn><annotation encoding="application/x-tex">2.5</annotation></semantics></math>
+ساعت مطالعه کند، پیش‌بینی مدل چنین است:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>45</mn><mo>+</mo><mn>10</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>70</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat y=45+10(2.5)=70.</annotation></semantics></math>
+بنابراین پاسخ مدل <strong>۷۰</strong> است. اما این عدد تضمین نمی‌کند فرد
+واقعاً نمرهٔ ۷۰ خواهد گرفت؛ کیفیت خواب، دشواری آزمون و عوامل دیگر در این
+مدل ساده حضور ندارند.</p>
+</blockquote>
+<h2 id="چرا-پیشبینی-مدل-با-واقعیت-یکی-نیست">چرا پیش‌بینی مدل با واقعیت
+یکی نیست؟</h2>
+<p>یک رابطهٔ ساده ممکن است برای توضیح یک روند کلی مناسب باشد، ولی تمام
+عوامل مؤثر را در بر نگیرد. مثلاً نمرهٔ آزمون فقط به ساعت مطالعه بستگی
+ندارد؛ روش مطالعه، میزان آمادگی قبلی و دشواری سؤال‌ها نیز می‌توانند
+اثرگذار باشند. تفاوت بین مقدار پیش‌بینی‌شده و مقدار واقعی، نشانه‌ای از
+محدودیت مدل است، نه لزوماً «خراب بودن» آن. گاهی داده‌ها خودشان همراه با
+خطای اندازه‌گیری‌اند.</p>
+<h2 id="یک-مدل-چگونه-خوب-یا-بد-میشود">یک مدل چگونه خوب یا بد می‌شود؟</h2>
+<p>مدل (Model) قاعده یا سامانه‌ای است که ورودی را به خروجی مرتبط می‌کند.
+برای سنجیدن کیفیت یک پیش‌بینی عددی، ساده‌ترین راه مقایسهٔ آن با مقدار واقعی
+است. مثلاً اگر مقدار واقعی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>72</mn><annotation encoding="application/x-tex">72</annotation></semantics></math>
+و پیش‌بینی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>
+باشد، اختلاف برابر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mo>−</mo><mn>72</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">70-72=-2</annotation></semantics></math>
+است. اندازهٔ این اشتباه دو واحد است.</p>
+<p>به عددی که بزرگی اشتباه را خلاصه می‌کند، خطا (Error) می‌گوییم. یکی از
+روش‌های ساده، گرفتن قدر مطلق اختلاف است:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">قدر مطلق خطا</mtext><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{قدر مطلق خطا}=|y-\widehat y|.</annotation></semantics></math>
+قدر مطلق یعنی علامت منفی را کنار بگذاریم تا فقط بزرگی فاصله مهم باشد. در
+ادامهٔ دوره، روش‌های دقیق‌ترِ سنجش خطا و اصلاح پارامترها را یاد می‌گیریم.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 5 | محاسبهٔ خطای سه پیش‌بینی</strong></p>
+<p>سه نمرهٔ واقعی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>60</mn><mo>,</mo><mn>70</mn><mo>,</mo><mn>80</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[60,70,80]</annotation></semantics></math>
+و سه پیش‌بینی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>58</mn><mo>,</mo><mn>73</mn><mo>,</mo><mn>79</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[58,73,79]</annotation></semantics></math>
+هستند. قدر مطلق خطاها به‌ترتیب برابر است با
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>60</mn><mo>−</mo><mn>58</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mn>70</mn><mo>−</mo><mn>73</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mn>80</mn><mo>−</mo><mn>79</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">|60-58|=2,\quad |70-73|=3,\quad |80-79|=1.</annotation></semantics></math>
+میانگین خطا برابر است با
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{2+3+1}{3}=2.</annotation></semantics></math>
+یعنی مدل در این سه مورد به‌طور متوسط <strong>دو نمره</strong> از جواب
+واقعی فاصله داشته است. این کمیت، میانگین قدر مطلق خطا (Mean Absolute
+Error (MAE)) نام دارد؛ فعلاً نامش مهم‌تر از فرمول عمومی آن نیست.</p>
+</blockquote>
+<p><code>LABFIG03</code></p>
+<p>نمونه‌ای از نقطه‌های مشاهده‌شده و یک خط پیش‌بینی. داده‌ها برای توضیح مفهوم
+ساخته شده‌اند.</p>
+<h2 id="آموزش-با-آزمودن-مدل-فرق-دارد">آموزش با آزمودن مدل فرق دارد</h2>
+<p>فرض کنید چند نمونه را برای پیدا کردن الگو در اختیار مدل قرار می‌دهیم.
+این‌ها داده‌های آموزش (Training Data) هستند. اکنون نمونهٔ تازه‌ای را به مدل
+می‌دهیم که پیش‌تر ندیده است. استفاده از مدل برای دادن پاسخ به این نمونه را
+استنتاج (Inference) می‌گوییم. هدف فقط حفظ‌کردن نمونه‌های قبلی نیست؛
+می‌خواهیم مدل دربارهٔ نمونه‌های جدید هم پاسخ قابل‌قبول بدهد.</p>
+<p>برای بررسی این موضوع معمولاً بخشی از داده‌ها را کنار می‌گذاریم. نام
+مجموعه‌ای که برای سنجش نهایی پس از آماده‌شدن مدل استفاده می‌شود، داده‌های
+آزمون (Test Data) است. بعداً با مجموعهٔ اعتبارسنجی و قواعد دقیق تقسیم داده
+آشنا می‌شویم. در این فصل تنها تفاوت «یادگرفتن از مثال» و «آزمودن روی مثال
+تازه» را به خاطر بسپارید.</p>
+<blockquote>
+<p>اگر مدلی بتواند نمرهٔ همان چهار دانش‌آموز جدول را عیناً تکرار کند، هنوز
+ثابت نشده است که نمرهٔ دانش‌آموز پنجمی را هم درست پیش‌بینی می‌کند. قدرت کار
+روی نمونه‌های تازه را تعمیم (Generalization) می‌نامیم.</p>
+</blockquote>
+<h2 id="سه-راه-ساده-برای-استفاده-از-مثالها">سه راه ساده برای استفاده از
+مثال‌ها</h2>
+<p>در یادگیری نظارت‌شده (Supervised Learning)، معمولاً هر نمونه با پاسخ
+درست آن همراه است؛ مانند عکس میوه با برچسب «سیب». در یادگیری بدون نظارت
+(Unsupervised Learning)، پاسخ‌های آماده وجود ندارند و هدف می‌تواند کشف
+گروه‌ها یا الگوهای پنهان در داده باشد. برای مثال، می‌توانیم مشتریان را بر
+پایهٔ عادت خرید به چند گروه مشابه تقسیم کنیم، بدون آنکه از قبل نام گروه
+هر فرد را بدانیم.</p>
+<p>نوع دیگری به نام یادگیری خودنظارتی (Self-Supervised Learning) نیز
+وجود دارد که در آن از بخش‌هایی از خود داده برای ساخت یک وظیفهٔ آموزشی
+استفاده می‌کنیم؛ مانند پنهان‌کردن قسمتی از متن و تلاش برای حدس‌زدن آن. در
+این جلسه فقط ایدهٔ کلی این سه شیوه مهم است، نه روش آموزش دقیق آن‌ها.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 6 | نمونه‌های برچسب‌دار و بی‌برچسب</strong></p>
+<p>چهار تصویر از میوه داریم. اگر برای هر تصویر نام میوه نیز ثبت شده
+باشد، داده‌ها برای <strong>آموزش نظارت‌شدهٔ طبقه‌بندی</strong> مناسب‌اند. اگر
+فقط چهار تصویر داشته باشیم و بخواهیم تصویرهای شبیه را کنار هم قرار دهیم،
+مسئله به <strong>گروه‌بندی بدون برچسب</strong> نزدیک‌تر است. اگر بخش کوچکی
+از تصویر را بپوشانیم و از مدل بخواهیم همان بخش را با توجه به بقیه حدس
+بزند، یک وظیفهٔ خودنظارتی ساده ساخته‌ایم.</p>
+</blockquote>
+<blockquote>
+<p><strong>نوع یادگیری با نوع پاسخ یکی نیست.</strong> «نظارت‌شده» می‌گوید
+هنگام یادگیری چه اطلاعاتی داریم؛ «رگرسیون» و «طبقه‌بندی» می‌گویند چه نوع
+پاسخی می‌خواهیم. این دو دسته‌بندی را نباید با هم اشتباه گرفت.</p>
+</blockquote>
+<h1 id="دو-نوع-مهم-پیشبینی-عدد-یا-دسته">دو نوع مهم پیش‌بینی: عدد یا
+دسته؟</h1>
+<p>بسیاری از مسئله‌های یادگیری ماشین را می‌توان از روی <strong>شکل
+پاسخ</strong> تشخیص داد. گاهی پاسخ یک عدد است؛ گاهی نام یک دسته. این
+تمایز، نقطهٔ شروع انتخاب مدل مناسب است.</p>
+<h2 id="رگرسیون-وقتی-پاسخ-یک-مقدار-عددی-است">رگرسیون: وقتی پاسخ یک مقدار
+عددی است</h2>
+<p>رگرسیون (Regression) یعنی پیش‌بینی یک کمیت عددی، مانند دمای فردا، مدت
+سفر یا میزان مصرف برق. در مثال قبل، نمره را با یک عدد پیش‌بینی کردیم.
+بنابراین مثال ما از نوع رگرسیون است. لازم نیست در این جلسه فرمول
+پیچیده‌ای حفظ کنیم؛ کافی است بدانیم یک مدل رگرسیون می‌تواند از داده‌ها
+رابطه‌ای عددی یاد بگیرد.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 7 | هزینهٔ سفر</strong></p>
+<p>فرض کنید هزینهٔ یک تاکسی آموزشی را با رابطهٔ سادهٔ «۲۰ واحد هزینهٔ اولیه
++ ۵ واحد به‌ازای هر کیلومتر» مدل می‌کنیم. اگر مسافت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+کیلومتر باشد:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">هزینهٔ تخمینی</mtext><mo>=</mo><mn>20</mn><mo>+</mo><mn>5</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>60</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{هزینهٔ تخمینی}=20+5\times8=60.</annotation></semantics></math>
+اگر مسافت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+کیلومتر باشد، پاسخ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>
+است. چون خروجی <strong>مقدار هزینه</strong> است، مسئله رگرسیون محسوب
+می‌شود. این رابطه صرفاً یک مدل فرضی است و تعرفهٔ واقعی تاکسی نیست.</p>
+</blockquote>
+<h2 id="طبقهبندی-وقتی-پاسخ-نام-یک-دسته-است">طبقه‌بندی: وقتی پاسخ نام یک
+دسته است</h2>
+<p>در طبقه‌بندی (Classification)، مدل انتخاب می‌کند ورودی متعلق به کدام
+دسته است؛ مثلاً «سیب/پرتقال»، «ایمیل عادی/هرزنامه» یا «وجود دارد/وجود
+ندارد». این دسته‌ها را کلاس (Class) می‌نامیم. حتی اگر مدل برای کلاس‌ها عدد
+تولید کند، معنای نهایی پاسخ می‌تواند یک دسته باشد نه یک مقدار پیوسته.</p>
+<p><code>LABFIG01</code></p>
+<p>تفاوت شهودی مسئله‌ای با خروجی عددی و مسئله‌ای با پاسخ دسته‌ای.</p>
+<p>مدل‌های طبقه‌بندی گاهی افزون بر نام کلاس، یک امتیاز احتمال (Probability
+Score) نیز ارائه می‌کنند. برای مثال خروجی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8</mn><annotation encoding="application/x-tex">0.8</annotation></semantics></math>
+برای «وجود گربه» معمولاً به این معناست که مدل به کلاس گربه امتیاز یا
+احتمال بالاتری داده است. بااین‌حال باید دقت کنیم که هر عددی بین صفر و یک،
+الزاماً احتمال دقیق و قابل‌اعتمادِ رخداد واقعی نیست.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 8 | احتمال، با یک کیسهٔ مهره</strong></p>
+<p>کیسه‌ای را فرض کنید که پنج مهرهٔ طلایی و سه مهرهٔ یشمی دارد. یک مهره را
+تصادفی و با فرصت برابر برای همهٔ مهره‌ها برمی‌داریم. احتمال طلایی‌بودن برابر
+است با:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">طلایی</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.625</mn><mo>=</mo><mn>62.5</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P(\text{طلایی})=\frac{5}{8}=0.625=62.5\%.</annotation></semantics></math>
+احتمال یشمی‌بودن نیز
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>37.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">3/8=37.5\%</annotation></semantics></math>
+است. مجموع دو احتمال برابر یک می‌شود. این مثال نشان می‌دهد احتمال، عددی
+بین صفر و یک برای توصیف میزان امکان وقوع یک رویداد است. احتمال‌های خروجیِ
+یک طبقه‌بند با کمک یک فرایند مدل‌سازی به دست می‌آیند، نه لزوماً با شمردن
+مهره‌ها.</p>
+</blockquote>
+<blockquote>
+<p>یک راه سریع برای تشخیص نوع مسئله: بپرسید «پاسخ درست چه شکلی دارد؟»
+اگر پاسخ «قیمت ۷۵ واحد» باشد رگرسیون است؛ اگر پاسخ «کدام نوع میوه؟» باشد
+طبقه‌بندی است. پیچیدگی تصویر یا متنِ ورودی به‌تنهایی نوع مسئله را تعیین
+نمی‌کند.</p>
+</blockquote>
+<h2 id="طبقهبندی-دوکلاسه-و-چندکلاسه">طبقه‌بندی دوکلاسه و چندکلاسه</h2>
+<p>وقتی فقط دو پاسخ ممکن وجود دارد، مثلاً «سالم» و «خراب»، با طبقه‌بندی
+دودویی (Binary Classification) روبه‌رو هستیم. اگر پاسخ یکی از چند دسته
+مانند «سیب»، «پرتقال» یا «موز» باشد، مسئله طبقه‌بندی چندکلاسه (Multiclass
+Classification) است. در هر دو حالت، مهم است مدل روی نمونه‌هایی سنجیده شود
+که قبلاً ندیده است.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 9 | درصد پاسخ‌های درست</strong></p>
+<p>فرض کنید پاسخ درست برای پنج تصویر به‌ترتیب «سیب، سیب، پرتقال، سیب،
+پرتقال» است و مدل پاسخ‌های «سیب، سیب، پرتقال، پرتقال، پرتقال» می‌دهد. چهار
+پاسخ از پنج پاسخ درست‌اند. پس درصد پاسخ‌های درست، یا صحت طبقه‌بندی
+(Classification Accuracy)، برابر است با:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">صحت</mtext><mo>=</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>×</mo><mn>100</mn><mo>=</mo><mn>80</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{صحت}=\frac{4}{5}\times100=80\%.</annotation></semantics></math>
+این عدد فقط از روی پنج نمونه به دست آمده و به‌تنهایی نشان نمی‌دهد مدل در
+همهٔ شرایط خوب عمل می‌کند. در کاربردهای حساس، نوع اشتباه نیز مهم است.</p>
+</blockquote>
+<h1 id="وقتی-پاسخ-بزرگتر-از-یک-عدد-یا-یک-برچسب-است">وقتی پاسخ بزرگ‌تر از
+یک عدد یا یک برچسب است</h1>
+<p>تا اینجا پاسخ مدل یا یک عدد بود یا نام یک کلاس. اما تصور کنید از مدل
+بخواهیم جای تمام خودروهای یک عکس را مشخص کند، محل اجزای صورت را نشان دهد
+یا برای <strong>هر پیکسل</strong> تصویر بگوید متعلق به آسمان، زمین یا
+درخت است. چنین خروجی‌هایی ساختار دارند.</p>
+<p>به مسئله‌ای که پاسخ آن چند جزء مرتبط دارد، پیش‌بینی ساختاریافته
+(Structured Prediction) می‌گوییم. در تصویر، یک نمونهٔ مهم قطعه‌بندی
+(Segmentation) است: هر قسمت از تصویر به یک دسته اختصاص می‌یابد. مثال سادهٔ
+دیگر نقشهٔ عمق (Depth Map) است که به هر نقطه عددی تقریبی برای دوری یا
+نزدیکی اختصاص می‌دهد.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 10 | تصویر چهارتایی</strong></p>
+<p>فرض کنید یک تصویر فرضی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+پیکسل داریم. در آن «۱» به معنای درخت و «۰» به معنای پس‌زمینه است:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}.</annotation></semantics></math>
+در این تصویر سه پیکسل درخت هستند؛ بنابراین سهم پیکسل‌های درخت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">3/4=75\%</annotation></semantics></math>
+است. اگر فقط بپرسیم «آیا درخت وجود دارد؟» یک پاسخ بله/خیر کافی است؛ اما
+برای تعیین جای دقیق درخت به <strong>چهار پاسخ جداگانه</strong> نیاز
+داریم. این تفاوت میان طبقه‌بندی کل تصویر و قطعه‌بندی آن است.</p>
+</blockquote>
+<p><code>LABFIG04</code></p>
+<p>نمونه‌های تصویری از خروجی ساختاریافته: نقشهٔ ناحیه‌ها و نقشهٔ عمق.
+تصاویر، مثال آموزشی‌اند.</p>
+<h2 id="چرا-تصویر-و-متن-هم-میتوانند-ورودی-باشند">چرا تصویر و متن هم
+می‌توانند ورودی باشند؟</h2>
+<p>رایانه تصویر را مجموعه‌ای از اعداد رنگی و متن را دنباله‌ای از نشانه‌ها
+نگهداری می‌کند. برای مثال، روشنایی یک پیکسل را می‌توان با عددی میان صفر و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>255</mn><annotation encoding="application/x-tex">255</annotation></semantics></math>
+نمایش داد. همچنین کلمه‌ها یا بخش‌های کلمه می‌توانند به شناسه‌های عددی تبدیل
+شوند. به همین دلیل شبکه‌های عصبی در اصل با <strong>آرایه‌هایی از
+عددها</strong> کار می‌کنند، حتی وقتی ما مسئله را «دیدن عکس» یا «خواندن
+جمله» توصیف می‌کنیم. در فصل‌های آینده نحوهٔ نمایش دقیق این آرایه‌ها را بررسی
+می‌کنیم.</p>
+<h2 id="یک-ورودی-چند-هدف-متفاوت">یک ورودی، چند هدف متفاوت</h2>
+<p>یک تصویر واحد می‌تواند برای چند هدف به کار رود: «آیا انسان در عکس وجود
+دارد؟» یک سؤال طبقه‌بندی است؛ «افراد کجای تصویرند؟» به تعیین مکان مربوط
+می‌شود؛ «کدام پیکسل‌ها متعلق به انسان‌اند؟» به قطعه‌بندی نزدیک است. انتخاب
+نوع خروجی باید از نیاز واقعی مسئله آغاز شود.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 11 | خروجی یک سامانهٔ ایمنی</strong></p>
+<p>فرض کنید یک دوربین در ورودی ساختمان نصب شده است. اگر فقط لازم باشد با
+دیدن انسان چراغ روشن شود، یک پاسخ «بله یا خیر» کفایت می‌کند. اما اگر قرار
+باشد محل دقیق شخص روی تصویر نشان داده شود، یک پاسخ تک‌عددی یا یک برچسب
+کافی نیست. پس پیش از انتخاب مدل باید معلوم شود <strong>از خروجی چه
+استفاده‌ای می‌شود</strong>.</p>
+</blockquote>
+<h1 id="مدل-مولد-وقتی-بهجای-حدسزدن-نمونه-تازه-میسازیم">مدل مولد: وقتی
+به‌جای حدس‌زدن، نمونهٔ تازه می‌سازیم</h1>
+<p>یک مدل پیش‌بینی ممکن است از روی عکس بگوید «این یک گربه است». در مقابل،
+مدل مولد (Generative Model) می‌تواند برای ساختن یک تصویر تازه از گربه یا
+ادامه‌دادن یک جمله به کار رود. در چنین مسئله‌ای ممکن است برای یک درخواست
+واحد، <strong>چند پاسخ متفاوت و قابل‌قبول</strong> وجود داشته باشد.</p>
+<h2 id="تولید-تصادفی-را-با-مثال-ساده-بفهمیم">تولید تصادفی را با مثال
+ساده بفهمیم</h2>
+<p>در مثال کیسهٔ مهره، به‌جای پیش‌بینیِ رنگ یک مهره، می‌توانیم واقعاً یک مهره
+برداریم. هر بار ممکن است رنگی متفاوت ببینیم. این تفاوت، سرنخی از
+نمونه‌گیری (Sampling) است. در تولید داده نیز مدل از الگوهای آموخته‌شده
+استفاده می‌کند و نمونهٔ تازه می‌سازد.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 12 | ساخت نمونه از یک توزیع ساده</strong></p>
+<p>فرض کنید برنامه‌ای برای طراحی کارت، رنگ طلایی را با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>،
+یشمی را با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+و کرمی را با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+انتخاب می‌کند. مجموع احتمال‌ها را بررسی می‌کنیم:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac12+\frac14+\frac14=1.</annotation></semantics></math>
+در
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>
+انتخاب، به‌طور متوسط انتظار حدود
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+کارت طلایی،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+کارت یشمی و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+کارت کرمی داریم. در عمل ممکن است تعدادها دقیقاً همین نباشند، زیرا
+انتخاب‌ها تصادفی‌اند. همین تفاوت «احتمال» و «نتیجهٔ یک اجرای تصادفی» اهمیت
+دارد.</p>
+</blockquote>
+<p><code>LABFIG05</code></p>
+<p>نمایش یک توزیع ساده با چند ناحیهٔ پرتکرار؛ نمونه‌های تولیدشده الزاماً
+همسان نیستند.</p>
+<p>مدل تصویریِ مولد به‌جای فقط سه رنگ، با تعداد بسیار زیادی ویژگی و ترکیب
+بصری سروکار دارد؛ بااین‌حال، ایدهٔ آغازین همان است: مدل الگوی داده‌ها را
+می‌آموزد و از آن برای تولید نمونه استفاده می‌کند. این موضوع با «کپی‌کردن
+عین دادهٔ آموزشی» یکی نیست، هرچند مدل‌ها ممکن است در بعضی شرایط بخش‌هایی از
+داده‌ها را حفظ کنند.</p>
+<h2 id="تولید-متن-انتخابهای-پیاپی">تولید متن: انتخاب‌های پیاپی</h2>
+<p>جملهٔ «امروز هوا ...» را در نظر بگیرید. ادامهٔ آن می‌تواند «آفتابی است»،
+«سرد شده» یا «بارانی خواهد بود» باشد. مدل‌های زبانیِ مولد، بر اساس متنِ
+دیده‌شده و متنِ ورودی، دربارهٔ ادامهٔ مناسب تصمیم می‌گیرند. به ورودی متنی که
+جهت یا موضوع پاسخ را تعیین می‌کند، پرامپت (Prompt) می‌گوییم.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 13 | ادامهٔ یک جمله</strong></p>
+<p>فرض کنید یک مدل آموزشی فقط سه گزینه برای ادامهٔ عبارت «امروز هوا ...»
+دارد: «آفتابی» با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>،
+«بارانی» با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.3</mn><annotation encoding="application/x-tex">0.3</annotation></semantics></math>
+و «ابری» با احتمال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.2</mn><annotation encoding="application/x-tex">0.2</annotation></semantics></math>.
+جمع احتمال‌ها برابر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+است. گزینهٔ آفتابی محتمل‌ترین است، ولی این به معنای آن نیست که در همهٔ
+اجراها حتماً آفتابی انتخاب می‌شود. اگر انتخاب تصادفی باشد، گزینه‌های دیگر
+هم شانس دارند. این اعداد ساختگی‌اند و به هیچ مدل زبانی واقعی نسبت داده
+نمی‌شوند.</p>
+</blockquote>
+<h2 id="تولید-شرطی-و-ترمیم-تصویر">تولید شرطی و ترمیم تصویر</h2>
+<p>در تولید شرطی (Conditional Generation)، بخشی از اطلاعات را از قبل
+تعیین می‌کنیم. مثلاً می‌خواهیم تصویر «یک قایق روی دریا» ساخته شود؛ قایق و
+دریا شرط‌اند، ولی رنگ آسمان یا شکل ابرها می‌تواند متفاوت باشد. مثال دیگر
+ترمیم تصویر (Image Inpainting) است. بخشی از تصویر پوشیده شده و مدل با
+کمک بخش‌های موجود، تصویری برای ناحیهٔ گمشده پیشنهاد می‌کند.</p>
+<p><code>LABFIG06</code></p>
+<p>نمونهٔ آموزشی پوشاندن و بازسازیِ یک قسمت از تصویر؛ بازسازی، لزوماً همان
+جزئیات واقعیِ گمشده نیست.</p>
+<blockquote>
+<p><strong>واقع‌گرایانه‌بودن با واقعی‌بودن فرق دارد.</strong> یک تصویر
+تولیدشده ممکن است کاملاً طبیعی به نظر برسد، اما سندی از رخداد واقعی
+نباشد. همچنین ترمیم هوشمند نمی‌تواند همیشه بفهمد پشت بخش پوشیده دقیقاً چه
+چیزی بوده است.</p>
+</blockquote>
+<h2 id="سامانههای-امروزی-با-چند-نوع-داده">سامانه‌های امروزی با چند نوع
+داده</h2>
+<p>برخی سامانه‌ها می‌توانند هم‌زمان متن، تصویر یا صوت را پردازش کنند. به
+چنین توانایی‌ای در سطح کلی چندوجهی (Multimodal) می‌گویند. برای نمونه،
+کاربر می‌تواند تصویری از یک شیء ارائه کند و دربارهٔ آن سؤال متنی بپرسد.
+درک این مثال به معنی دانستن معماری داخلی مدل نیست؛ نکتهٔ اصلی این است که
+<strong>ورودی‌ها می‌توانند شکل‌های مختلف داشته باشند</strong> و در نهایت
+باید به نمایش عددی مناسب تبدیل شوند.</p>
+<blockquote>
+<p>یک سامانهٔ تولید متن ممکن است جمله‌ای روان، اما نادرست بسازد. بنابراین
+<strong>روان‌بودن پاسخ، دلیلِ درست‌بودن اطلاعات نیست</strong>. برای
+تصمیم‌های مهم باید اطلاعات تولیدشده را با منبع مستقل و معتبر بررسی
+کرد.</p>
+</blockquote>
+<h1
+id="ویژگیهای-پنهان-چرا-چند-عدد-ممکن-است-یک-مفهوم-را-توصیف-کنند">ویژگی‌های
+پنهان: چرا چند عدد ممکن است یک مفهوم را توصیف کنند؟</h1>
+<p>دو عکس از یک چهره را در نظر بگیرید. ممکن است هزاران عدد پیکسلیِ آن‌ها
+متفاوت باشد؛ بااین‌حال، مهم‌ترین تفاوت فقط زاویهٔ سر یا میزان نور باشد.
+گاهی تعداد کمی عامل می‌توانند بخش بزرگی از تفاوت‌های مشاهده‌شده را توضیح
+دهند. به چنین عامل‌هایی، در زبان یادگیری ماشین، متغیر نهفته (Latent
+Variable) می‌گوییم.</p>
+<p>برای درک شهودی، به‌جای تصویر پیچیده، یک چراغ را در نظر بگیرید. اگر پیچ
+تنظیم نور چراغ از
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+به
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+و سپس
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+تغییر کند، ممکن است چند سنجهٔ روشنایی با هم زیاد شوند. بنابراین می‌توان از
+یک مقدار پنهان برای توصیف تغییر هم‌زمان چند مشاهده استفاده کرد.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 14 | یک عامل و سه مشاهده</strong></p>
+<p>فرض کنید
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+شدت یک چراغِ فرضی باشد. سه حسگر با روابط بسیار سادهٔ زیر داریم:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mi>z</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><mn>3</mn><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=2z,\qquad B=z+1,\qquad C=3z.</annotation></semantics></math>
+اگر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math>
+باشد، مقادیر حسگرها
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">A=4</annotation></semantics></math>،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">B=3</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">C=6</annotation></semantics></math>
+است. اگر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z=3</annotation></semantics></math>
+شود، همان سه عدد به
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>
+تبدیل می‌شوند. با اینکه سه خروجی داریم، <strong>یک عامل مشترک</strong>
+باعث تغییر همهٔ آن‌ها شده است. این نمونه‌ای ساده برای درک بازنماییِ فشرده‌ترِ
+داده است؛ البته داده‌های واقعی معمولاً بسیار پیچیده‌ترند.</p>
+</blockquote>
+<p><code>LABFIG07</code></p>
+<p>یک عامل مشترکِ فرضی می‌تواند بر چند ویژگی قابل مشاهده اثر بگذارد.</p>
+<p>در مدل‌های پیشرفته، خودِ شبکه ممکن است چنین عامل‌هایی را یاد بگیرد؛ اما
+نباید تصور کرد هر عدد نهفته همیشه معنایی روشن مانند «نور» یا «زاویه»
+دارد. گاهی عامل‌های آموخته‌شده ترکیبی از چند ویژگی‌اند.</p>
+<h2 id="درونیابی-حرکت-بین-دو-نمونه">درون‌یابی: حرکت بین دو نمونه</h2>
+<p>درون‌یابی (Interpolation) یعنی ساختن مقدارهای میانی میان دو مقدار
+معلوم. ساده‌ترین مثال، نقطهٔ وسطِ دو عدد است: میان
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>،
+نقطهٔ وسط
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+می‌شود. اگر بخواهیم فقط یک‌چهارم مسیر را از
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+به سمت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+برویم، عدد تازه برابر است با:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3.5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2+\frac14(8-2)=3.5.</annotation></semantics></math></p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 15 | نقطهٔ میانی در صفحه</strong></p>
+<p>دو نقطهٔ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(0,2)</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(4,6)</annotation></semantics></math>
+را در نظر بگیرید. نقطهٔ وسط با میانگین‌گرفتن از مختصات به دست می‌آید:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>4</mn></mrow><mn>2</mn></mfrac><mo>,</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M=\left(\frac{0+4}{2},\frac{2+6}{2}\right)=(2,4).</annotation></semantics></math>
+اگر این دو نقطه، دو وضعیت سادهٔ یک ویژگی پنهان باشند، چنین محاسبه‌ای
+می‌تواند نخستین قدم برای بررسی وضعیت‌های میانی باشد. اینکه مدل تصویری از
+این نقطهٔ میانی چه تصویری بسازد، به مدلی که آموزش دیده بستگی دارد.</p>
+</blockquote>
+<blockquote>
+<p>درون‌یابی در خودِ پیکسل‌های دو عکس ممکن است صرفاً یک تصویر محو بسازد؛ اما
+درون‌یابی میان بازنمایی‌های آموخته‌شده گاهی تغییرات منسجم‌تری ایجاد می‌کند.
+این امکان <strong>تضمین‌شده نیست</strong> و برای فهم دقیق آن به فصل‌های
+بعد نیاز داریم.</p>
+</blockquote>
+<h1 id="یادگیری-تقویتی-یادگیری-از-نتیجه-کارها">یادگیری تقویتی: یادگیری
+از نتیجهٔ کارها</h1>
+<p>در مثال‌های قبلی معمولاً می‌خواستیم پاسخ یک ورودی را بدانیم. حالا یک
+ربات کوچک را تصور کنید که باید به مقصد برسد. ربات در هر لحظه باید انتخاب
+کند: جلو برود، به چپ بپیچد یا به راست. پیامد انتخابِ آن بر وضعیت بعدی اثر
+می‌گذارد. این نوع مسئله، نمونه‌ای از یادگیری تقویتی (Reinforcement
+Learning) است.</p>
+<p>در این روش، عامل (Agent) نام تصمیم‌گیرنده و محیط (Environment) نام
+دنیایی است که عامل با آن تعامل دارد. عامل حالت (State) کنونی را می‌بیند،
+یک عمل (Action) انتخاب می‌کند و پاداش (Reward) یا جریمه دریافت می‌کند. هدف
+این است که با تجربهٔ بیشتر، تصمیم‌های بهتر بگیرد.</p>
+<p><code>LABFIG08</code></p>
+<p>نمونه‌ای از توزیع انتخاب عمل در چهار جهت؛ همهٔ عمل‌ها لزوماً به یک اندازه
+مناسب نیستند.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 16 | دو مسیر برای ربات</strong></p>
+<p>رباتی در یک راهرو دو انتخاب دارد. مسیر اول شامل دو حرکت است: حرکت اول
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math>
+امتیاز و حرکت دوم
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">+3</annotation></semantics></math>
+امتیاز می‌دهد. مسیر دوم در یک حرکت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">+4</annotation></semantics></math>
+امتیاز می‌دهد. اگر فقط <strong>جمع پاداش‌ها</strong> معیار ما باشد:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">مسیر اول</mtext><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">مسیر دوم</mtext><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{مسیر اول}=2+3=5,\qquad \text{مسیر دوم}=4.</annotation></semantics></math>
+پس مسیر اول با امتیاز
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+بهتر است. در دنیای واقعی ممکن است زمان، خطر، مصرف انرژی یا آیندهٔ دورتر
+هم مهم باشد. در فصل‌های تخصصی خواهیم دید چگونه این موارد وارد تصمیم‌گیری
+می‌شوند.</p>
+</blockquote>
+<p>به روشی که عامل با آن از میان عمل‌ها انتخاب می‌کند، سیاست (Policy) گفته
+می‌شود. سیاست گاهی یک عمل مشخص را انتخاب می‌کند و گاهی برای هر عمل، احتمال
+در نظر می‌گیرد. نیازی نیست فعلاً بدانیم شبکه چگونه این احتمال‌ها را حساب
+می‌کند؛ کافی است تفاوت «پیش‌بینی یک مقدار» و «انتخاب کاری که نتیجه دارد»
+روشن باشد.</p>
+<h2 id="پاداش-فوری-و-نتیجه-نهایی">پاداش فوری و نتیجهٔ نهایی</h2>
+<p>در تصمیم‌گیری، همیشه بیشترین پاداشِ همین لحظه بهترین انتخاب نیست. رباتی
+را تصور کنید که با یک حرکت سریع به دیوار نزدیک می‌شود و امتیاز کوچکی
+می‌گیرد، ولی بعد راهش بسته می‌شود. مسیر دیگری شاید ابتدا امتیاز کمتری
+بدهد، اما در پایان نتیجهٔ بهتری داشته باشد. برای فهم شهودی یادگیری تقویتی
+باید به <strong>دنبالهٔ تصمیم‌ها و پیامدهایشان</strong> توجه کنیم.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 17 | پیامد انتخاب‌های پشت‌سرهم</strong></p>
+<p>دو مسیر فرضی داریم. مسیر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+پاداش‌های
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[4,-3,0]</annotation></semantics></math>
+و مسیر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+پاداش‌های
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,2,2]</annotation></semantics></math>
+را می‌دهد. با فرض اینکه تنها معیار، مجموع سادهٔ پاداش‌ها باشد:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>A</mi></msub><mo>=</mo><mn>4</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">R_A=4-3+0=1,\qquad R_B=1+2+2=5.</annotation></semantics></math>
+اگرچه مسیر اول در حرکت آغازین پاداش بیشتری دارد، مجموع امتیاز مسیر دوم
+بهتر است. در این مثال ساده اثر زمان و ریسک را جداگانه حساب نکرده‌ایم.</p>
+</blockquote>
+<h1 id="مدل-خوب-چه-ویژگیهایی-دارد">مدل خوب چه ویژگی‌هایی دارد؟</h1>
+<p>یک مدل فقط به دلیل پیچیده‌بودن یا داشتن خروجی زیبا، مدل خوبی نیست.
+معیار مناسب، به مسئله بستگی دارد. برای پیش‌بینی قیمت، فاصلهٔ تخمین از قیمت
+واقعی مهم است. برای تشخیص وجود انسان، اشتباه در اعلام وجود یا عدم وجود
+انسان مهم می‌شود. برای تولید تصویر، تناسب تصویر با درخواست و کیفیت آن
+اهمیت دارد.</p>
+<h2 id="خطر-حفظکردن-بهجای-یادگرفتن">خطر حفظ‌کردن به‌جای یادگرفتن</h2>
+<p>اگر یک دانش‌آموز فقط پاسخ سؤال‌های تمرینی را حفظ کند، شاید در همان
+سؤال‌ها نمرهٔ خوبی بگیرد؛ اما در سؤال تازه دچار مشکل شود. برای مدل‌ها نیز
+پدیدهٔ مشابهی ممکن است رخ دهد که بیش‌برازش (Overfitting) نام دارد. تشخیص
+دقیق آن و روش‌های پیشگیری از آن، موضوع فصل‌های بعدی است.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 18 | تقسیم داده برای ارزیابی</strong></p>
+<p>فرض کنید
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+عکس آموزشی از میوه داریم و تصمیم می‌گیریم
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>
+عکس برای آموزش،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+عکس برای بررسی و اصلاح انتخاب‌ها و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+عکس برای آزمون نهایی کنار بگذاریم. سهم هر بخش چنین است:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>12</mn><mn>20</mn></mfrac><mo>=</mo><mn>60</mn><mi>%</mi><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mn>4</mn><mn>20</mn></mfrac><mo>=</mo><mn>20</mn><mi>%</mi><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mn>4</mn><mn>20</mn></mfrac><mo>=</mo><mn>20</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{12}{20}=60\%,\qquad \frac{4}{20}=20\%,\qquad \frac{4}{20}=20\%.</annotation></semantics></math>
+هدفِ این سه بخش یکسان نیست. مدل از بخش اول یاد می‌گیرد؛ بخش دوم به
+تصمیم‌گیری در طول توسعه کمک می‌کند؛ بخش سوم باید آزمون نسبتاً مستقلی از
+عملکرد نهایی باشد. این نسبت‌ها صرفاً برای مثال‌اند و نسخهٔ ثابت برای همهٔ
+پروژه‌ها نیستند.</p>
+</blockquote>
+<h2 id="تغییر-محیط-تغییر-نتیجه">تغییر محیط، تغییر نتیجه</h2>
+<p>فرض کنید مدل تشخیص میوه فقط با عکس‌های روشن و پس‌زمینهٔ سفید آموزش دیده
+باشد. وقتی آن را به فروشگاهی تاریک با پس‌زمینهٔ شلوغ می‌بریم، ممکن است
+اشتباه‌های بیشتری انجام دهد. به این مسئله می‌توان از زاویهٔ تغییر توزیع
+داده (Distribution Shift) نگاه کرد؛ یعنی نمونه‌های جدید در ویژگی‌های مهم
+با نمونه‌های قبلی تفاوت دارند.</p>
+<p><code>LABFIG09</code></p>
+<p>اختلاف نمونه‌های آموزشی و نمونه‌های محیط جدید می‌تواند عملکرد مدل را
+تغییر دهد.</p>
+<blockquote>
+<p>سه پرسش پایه برای بررسی یک مدل واقعی: <strong>داده‌ها از کجا
+آمده‌اند؟</strong> <strong>مدل را چگونه روی نمونه‌های تازه
+سنجیده‌ایم؟</strong> <strong>اشتباه مدل چه پیامدی برای انسان‌ها
+دارد؟</strong> در مسائل حساس مانند سلامت، حریم خصوصی، ایمنی و عدالت
+نباید تنها به ظاهرِ خروجی اعتماد کرد.</p>
+</blockquote>
+<h2 id="مسئولیتپذیری-هنگام-استفاده-از-مدل">مسئولیت‌پذیری هنگام استفاده از
+مدل</h2>
+<p>حریم خصوصی (Privacy) یعنی اطلاعات شخصی افراد نباید بدون دلیل و مجوز
+مناسب جمع‌آوری یا افشا شود. همچنین دادهٔ آموزشی ممکن است همهٔ افراد یا
+وضعیت‌های واقعی را به‌خوبی نمایندگی نکند؛ در چنین حالتی خطاها می‌توانند
+برای بعضی گروه‌ها یا شرایط بیشتر شوند. در کاربردهای حساس باید دربارهٔ منشأ
+داده، رضایت افراد، محدودیت‌های مدل و امکان بررسی انسانی پرسش کرد.</p>
+<h2 id="چرا-جدا-نگهداشتن-داده-آزمون-مهم-است">چرا جدا نگه‌داشتن دادهٔ آزمون
+مهم است؟</h2>
+<p>اگر پاسخ سؤال‌های آزمون را هنگام ساخت مدل بارها ببینیم و بر اساس
+همان‌ها مدل را تغییر دهیم، ارزیابی نهایی دیگر کاملاً مستقل نیست. به
+استفادهٔ نامناسب از اطلاعات بخش ارزیابی در فرایند ساخت مدل، در حالت کلی
+نشت داده (Data Leakage) گفته می‌شود. جزئیات فنی آن در مباحث ارزیابی بررسی
+خواهد شد.</p>
+<blockquote>
+<p><strong>مثال حل‌شدهٔ 19 | آزمون واقعاً تازه</strong></p>
+<p>فرض کنید ۱۰ تصویر متفاوت داریم: هفت تصویر برای آموزش و سه تصویر برای
+آزمون نهایی. اگر هنگام تنظیم مدل، پاسخ سه تصویر آزمون را به دفعات ببینیم
+و تصمیم‌هایمان را بر اساس آن‌ها تغییر دهیم، دیگر نمی‌توانیم نتیجهٔ این سه
+تصویر را یک ارزیابی کاملاً مستقل بدانیم. راه درست این است که
+<strong>آزمون نهایی را برای پایان فرایند توسعه نگه داریم</strong>.
+تعدادها در این مثال صرفاً آموزشی‌اند.</p>
+</blockquote>
+<h1 id="چهار-کاری-که-در-این-فصل-شناختیم">چهار کاری که در این فصل
+شناختیم</h1>
+<p>همهٔ مثال‌های این فصل را می‌توان در چهار گروه آموزشی جمع کرد. این گروه‌ها
+مرزهای کاملاً جداگانه ندارند؛ یک سامانهٔ واقعی ممکن است چند وظیفه را
+هم‌زمان انجام دهد.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>نقش</strong></th>
+<th style="text-align: left;"><strong>پرسش ساده</strong></th>
+<th style="text-align: left;"><strong>یک نمونه</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">پیش‌بینی</td>
+<td style="text-align: left;">با این ورودی، چه پاسخی مناسب است؟</td>
+<td style="text-align: left;">نمرهٔ آزمون یا نوع میوه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تولید</td>
+<td style="text-align: left;">نمونهٔ تازه چگونه می‌تواند باشد؟</td>
+<td style="text-align: left;">ساخت تصویر یا ادامهٔ داستان</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بازنمایی</td>
+<td style="text-align: left;">چه ویژگی‌های مشترکی زیر داده‌ها
+پنهان‌اند؟</td>
+<td style="text-align: left;">تغییر نور یا زاویه در عکس</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تصمیم‌گیری</td>
+<td style="text-align: left;">در این وضعیت چه کاری انجام دهم؟</td>
+<td style="text-align: left;">حرکت ربات در مسیر</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>با شناخت همین چهار نقش، می‌توانیم بسیاری از کاربردهای یادگیری عمیق را
+بدون ورود زودهنگام به جزئیات معماری‌ها توضیح دهیم. آنچه در فصل اول مهم
+است، <strong>تعریف درست مسئله، شناخت نوع پاسخ و تشخیص حدود توانایی
+مدل</strong> است. در فصل‌های بعد به ترتیب با روش یادگیری از مثال، ساختار
+شبکه‌های عصبی، توابع خطا و شیوهٔ آموزش آن‌ها آشنا خواهیم شد.</p>
+<h1 id="واژهنامه-مقدماتی">واژه‌نامهٔ مقدماتی</h1>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>اصطلاح فارسی</strong></th>
+<th style="text-align: left;"><strong>اصطلاح انگلیسی</strong></th>
+<th style="text-align: left;"><strong>معنای کوتاه</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">هوش مصنوعی</td>
+<td style="text-align: left;">Artificial Intelligence</td>
+<td style="text-align: left;">ساخت سامانه‌های انجام‌دهندهٔ وظایف
+هوشمندانه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">یادگیری ماشین</td>
+<td style="text-align: left;">Machine Learning</td>
+<td style="text-align: left;">یادگرفتن الگو از مثال‌ها</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">یادگیری عمیق</td>
+<td style="text-align: left;">Deep Learning</td>
+<td style="text-align: left;">یادگیری با مدل‌های عصبی چندلایه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مدل</td>
+<td style="text-align: left;">Model</td>
+<td style="text-align: left;">قاعده یا سامانهٔ تولید پاسخ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پارامتر</td>
+<td style="text-align: left;">Parameter</td>
+<td style="text-align: left;">عدد قابل تنظیم در مدل</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ویژگی</td>
+<td style="text-align: left;">Feature</td>
+<td style="text-align: left;">مشخصهٔ اندازه‌گیری‌شدهٔ ورودی</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">برچسب</td>
+<td style="text-align: left;">Label</td>
+<td style="text-align: left;">پاسخ درستِ همراه یک نمونه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">داده و مجموعه‌داده</td>
+<td style="text-align: left;">Data / Dataset</td>
+<td style="text-align: left;">نمونه‌های مورد استفادهٔ یادگیری</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ورودی و خروجی</td>
+<td style="text-align: left;">Input / Output</td>
+<td style="text-align: left;">اطلاعات داده‌شده و پاسخ مدل</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">آموزش</td>
+<td style="text-align: left;">Training</td>
+<td style="text-align: left;">تغییر مدل با کمک داده‌ها</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">استنتاج</td>
+<td style="text-align: left;">Inference</td>
+<td style="text-align: left;">پاسخ‌دادن مدل به ورودی تازه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">رگرسیون</td>
+<td style="text-align: left;">Regression</td>
+<td style="text-align: left;">پیش‌بینی مقدار عددی</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">طبقه‌بندی</td>
+<td style="text-align: left;">Classification</td>
+<td style="text-align: left;">انتخاب دسته یا کلاس</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">یادگیری نظارت‌شده</td>
+<td style="text-align: left;">Supervised Learning</td>
+<td style="text-align: left;">یادگیری از نمونه‌های دارای پاسخ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">یادگیری بدون نظارت</td>
+<td style="text-align: left;">Unsupervised Learning</td>
+<td style="text-align: left;">کشف ساختار بدون پاسخ‌های آماده</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">یادگیری خودنظارتی</td>
+<td style="text-align: left;">Self-Supervised Learning</td>
+<td style="text-align: left;">ساخت وظیفهٔ آموزشی از خود داده</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">صحت طبقه‌بندی</td>
+<td style="text-align: left;">Classification Accuracy</td>
+<td style="text-align: left;">نسبت پاسخ‌های درست به تعداد کل</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پیش‌بینی ساختاریافته</td>
+<td style="text-align: left;">Structured Prediction</td>
+<td style="text-align: left;">تولید خروجی چندجزئی و مرتبط</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">قطعه‌بندی</td>
+<td style="text-align: left;">Segmentation</td>
+<td style="text-align: left;">تعیین ناحیه یا کلاس بخش‌های تصویر</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مدل مولد</td>
+<td style="text-align: left;">Generative Model</td>
+<td style="text-align: left;">ساخت نمونه‌های تازه</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">چندوجهی</td>
+<td style="text-align: left;">Multimodal</td>
+<td style="text-align: left;">ترکیب چند نوع داده مانند متن و تصویر</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نمونه‌گیری</td>
+<td style="text-align: left;">Sampling</td>
+<td style="text-align: left;">انتخاب بر اساس احتمال</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پرامپت</td>
+<td style="text-align: left;">Prompt</td>
+<td style="text-align: left;">ورودی راهنمای تولید</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">متغیر نهفته</td>
+<td style="text-align: left;">Latent Variable</td>
+<td style="text-align: left;">عامل مستقیم مشاهده‌نشدهٔ توضیح‌دهندهٔ
+داده</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">درون‌یابی</td>
+<td style="text-align: left;">Interpolation</td>
+<td style="text-align: left;">ساخت مقدار میانی</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">یادگیری تقویتی</td>
+<td style="text-align: left;">Reinforcement Learning</td>
+<td style="text-align: left;">یادگیری از کنش و پیامد آن</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">عامل و محیط</td>
+<td style="text-align: left;">Agent / Environment</td>
+<td style="text-align: left;">تصمیم‌گیرنده و دنیای پیرامون او</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حالت و عمل</td>
+<td style="text-align: left;">State / Action</td>
+<td style="text-align: left;">وضعیت کنونی و انتخاب ممکن</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پاداش و سیاست</td>
+<td style="text-align: left;">Reward / Policy</td>
+<td style="text-align: left;">نتیجهٔ عمل و روش انتخاب آن</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تعمیم</td>
+<td style="text-align: left;">Generalization</td>
+<td style="text-align: left;">عملکرد روی نمونهٔ جدید</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بیش‌برازش</td>
+<td style="text-align: left;">Overfitting</td>
+<td style="text-align: left;">وابستگی بیش از اندازه به دادهٔ آموزش</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نشت داده</td>
+<td style="text-align: left;">Data Leakage</td>
+<td style="text-align: left;">ورود نابجای اطلاعات ارزیابی به توسعهٔ
+مدل</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">حریم خصوصی</td>
+<td style="text-align: left;">Privacy</td>
+<td style="text-align: left;">حفاظت از اطلاعات شخصی</td>
+</tr>
+</tbody>
+</table>
+<h1 id="منابع-اصلی">منابع اصلی</h1>
+<ol>
+<li><p>Prince, S. J. D. (2023). Understanding Deep Learning. MIT Press,
+Chapter 1.<br />
+<a href="https://udlbook.github.io/udlbook/"
+class="uri">https://udlbook.github.io/udlbook/</a></p></li>
+<li><p>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). Deep
+Learning. MIT Press, Chapter 1.<br />
+<a href="https://www.deeplearningbook.org/"
+class="uri">https://www.deeplearningbook.org/</a></p></li>
+<li><p>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning.
+Nature, 521, 436–444.<br />
+<a href="https://doi.org/10.1038/nature14539"
+class="uri">https://doi.org/10.1038/nature14539</a></p></li>
+<li><p>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019).
+BERT: Pre-training of Deep Bidirectional Transformers for Language
+Understanding. NAACL.<br />
+<a href="https://doi.org/10.18653/v1/N19-1423"
+class="uri">https://doi.org/10.18653/v1/N19-1423</a></p></li>
+<li><p>Radford, A., et al. (2021). Learning Transferable Visual Models
+From Natural Language Supervision. ICML, PMLR 139.<br />
+<a href="https://proceedings.mlr.press/v139/radford21a.html"
+class="uri">https://proceedings.mlr.press/v139/radford21a.html</a></p></li>
+</ol>
+<h1 id="تمرینهای-پایان-فصل">تمرین‌های پایان فصل</h1>
+<p>تمرین‌ها از تشخیص مفهوم تا محاسبه و تحلیل یک مسئلهٔ واقعی پیش می‌روند.
+همهٔ اطلاعات لازم برای پاسخ‌دادن در متن همین فصل معرفی شده‌اند.</p>
+<h2 id="بخش-اول-فهم-واژهها-و-ایدهها">بخش اول: فهم واژه‌ها و ایده‌ها</h2>
+<ol>
+<li><p>با مثال تشخیص یک ایمیل هرزنامه توضیح دهید ورودی، خروجی و مدل چه
+هستند. «دادهٔ آموزش» چه تفاوتی با «ایمیل تازه» دارد؟</p></li>
+<li><p>کدام یک از مسئله‌های زیر رگرسیون و کدام طبقه‌بندی‌اند؟ پیش‌بینی زمان
+رسیدن اتوبوس؛ تشخیص نوع گل؛ پیش‌بینی مصرف آب؛ تشخیص سالم یا خراب بودن
+دستگاه. دلیل خود را برای هر مورد بنویسید.</p></li>
+<li><p>تفاوت «قانونی که برنامه‌نویس نوشته است» و «قاعده‌ای که مدل از
+داده‌ها آموخته» را با مثال شخصی خود توضیح دهید.</p></li>
+<li><p>چرا درست جواب‌دادن به تمام مثال‌های آموزشی، به‌تنهایی اثبات نمی‌کند
+مدل خوبی ساخته‌ایم؟</p></li>
+</ol>
+<h2 id="بخش-دوم-محاسبات-عددی-و-ریاضی-شهودی">بخش دوم: محاسبات عددی و
+ریاضی شهودی</h2>
+<ol>
+<li><p>برای مدل فرضی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>12</mn><mo>+</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\widehat y=12+4x</annotation></semantics></math>،
+خروجی را در
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>،
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=5</annotation></semantics></math>
+حساب کنید. توضیح دهید افزایش یک‌واحدی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+چه تغییری ایجاد می‌کند.</p></li>
+<li><p>مقادیر واقعی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>20</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[8,12,16,20]</annotation></semantics></math>
+و پیش‌بینی‌ها
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>17</mn><mo>,</mo><mn>22</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[9,10,17,22]</annotation></semantics></math>
+هستند. قدر مطلق چهار خطا و میانگین آن‌ها را محاسبه کنید.</p></li>
+<li><p>در کیسه‌ای چهار مهرهٔ سبز، دو مهرهٔ طلایی و دو مهرهٔ سفید وجود دارد.
+احتمال انتخاب هر رنگ را به صورت کسر و درصد بنویسید و جمع احتمال‌ها را
+بررسی کنید.</p></li>
+<li><p>در یک تصویر فرضی
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>،
+نقشهٔ ناحیهٔ موردنظر به‌شکل زیر است. چند پیکسل به ناحیه تعلق دارند و چند
+درصد تصویر را می‌پوشاند؟
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}1&amp;1&amp;0\\0&amp;1&amp;0\\1&amp;0&amp;0\end{bmatrix}</annotation></semantics></math></p></li>
+<li><p>نقطهٔ وسطِ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(2,0)</annotation></semantics></math>
+و
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(8,6)</annotation></semantics></math>
+را حساب کنید. سپس نقطه‌ای را پیدا کنید که یک‌چهارم مسیر از
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+به سمت
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+قرار دارد.</p></li>
+<li><p>دو مسیر برای ربات وجود دارد: مسیر اول پاداش‌های
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,2,1]</annotation></semantics></math>
+و مسیر دوم پاداش‌های
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,-1,4]</annotation></semantics></math>
+دارد. جمع پاداش هر مسیر چند است و با معیار جمع امتیازها کدام بهتر
+است؟</p></li>
+</ol>
+<h2 id="بخش-سوم-فکرکردن-مانند-یک-پژوهشگر">بخش سوم: فکرکردن مانند یک
+پژوهشگر</h2>
+<ol>
+<li><p>مدلی برای تشخیص میوه با تصاویر روز و نور مناسب آموزش دیده است،
+ولی در شب ضعیف عمل می‌کند. دو تفاوت احتمالی میان داده‌های روز و شب را
+توضیح دهید و یک راه ساده برای ارزیابی بهتر مدل پیشنهاد کنید.</p></li>
+<li><p>فرض کنید دو تصویرِ تولیدشده از یک پرامپت یکسان هستند؛ یکی زیبا ولی
+بی‌ارتباط با متن است و دیگری ساده‌تر ولی دقیقاً مطابق متن. آیا می‌توان تنها
+با ملاک «زیبایی» مدل بهتر را انتخاب کرد؟ چرا؟</p></li>
+<li><p>سه کاربرد از یادگیری عمیق در اطرافتان پیدا کنید. برای هر کاربرد
+بنویسید مسئله بیشتر از نوع پیش‌بینی، تولید، یادگیری ویژگی یا تصمیم‌گیری
+است و چه خطری ممکن است در صورت اشتباه مدل ایجاد شود.</p></li>
+<li><p>برای ساخت یک سامانهٔ هوشمند تشخیص انسان در ویدئوی هوایی، مشخص کنید
+خروجی می‌تواند «وجود یا نبودِ انسان»، «مکان افراد» یا «مسیر حرکت» باشد.
+چرا این پاسخ‌ها کاربردهای متفاوت دارند؟</p></li>
+</ol>
+<h2 id="بخش-چهارم-سنجش-فهم-و-طراحی-یک-مسئله-ساده">بخش چهارم: سنجش فهم و
+طراحی یک مسئلهٔ ساده</h2>
+<ol>
+<li><p>برای سه ورودی «متراژ خانه، تعداد اتاق و سن ساختمان» و پاسخ «قیمت
+خانه»، مشخص کنید ویژگی‌ها و برچسب کدام‌اند. توضیح دهید این مسئله از چه
+نوعی است.</p></li>
+<li><p>پنج تصویر داریم که مدل چهار تصویر را درست تشخیص داده است. صحت
+طبقه‌بندی را حساب کنید. آیا این عدد برای نتیجه‌گیری قطعی دربارهٔ عملکرد مدل
+کافی است؟ چرا؟</p></li>
+<li><p>با مثال مرتب‌کردن کتاب‌ها، تفاوت یادگیری نظارت‌شده و بدون نظارت را
+توضیح دهید. اگر نام دستهٔ هر کتاب از قبل معلوم نباشد، مسئله چه تغییری
+می‌کند؟</p></li>
+<li><p>دو نوع ورودی و دو نوع خروجی برای یک سامانهٔ هوشمند در مدرسه
+پیشنهاد کنید. هر ورودی و خروجی را دقیق توصیف کنید و بنویسید کدام اطلاعات
+را باید جمع‌آوری کنیم.</p></li>
+<li><p>یک مدل روی عکس‌های روشن آموزش دیده است. سه راه برای بررسی عملکرد
+آن در شرایط تاریک پیشنهاد کنید. کدام راه‌ها نیازمند دادهٔ
+تازه‌اند؟</p></li>
+<li><p>چرا استفادهٔ مکرر از نتیجهٔ آزمون نهایی در تصمیم‌گیری‌های توسعهٔ مدل،
+ارزیابی را کم‌اعتبار می‌کند؟ با یک مثال روزمره پاسخ دهید.</p></li>
+<li><p>یک برنامه از تصویر غذا، نام غذا را تشخیص می‌دهد؛ برنامهٔ دیگر از
+متن، تصویری از همان غذا می‌سازد. ورودی، خروجی و نوع وظیفهٔ هر کدام را
+تعیین کنید و یک محدودیت برای هر یک بنویسید.</p></li>
+</ol>
