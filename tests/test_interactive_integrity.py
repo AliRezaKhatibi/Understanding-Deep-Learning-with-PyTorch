@@ -9,7 +9,8 @@ INTERACTIVE = ROOT / "07-Jade-Notes" / "Interactive-HTML"
 def test_chapter02_archive_integrity():
     chapter = INTERACTIVE / "chapter-02"
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
-    assert len(manifest) == 29
+    assert len(manifest) == 30
+    assert "math-format.json" in manifest
     for name, metadata in manifest.items():
         path = chapter / name
         assert path.resolve().is_relative_to(chapter.resolve()), name
@@ -35,8 +36,10 @@ def test_chapter03_archive_integrity():
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["chapter"] == 3
     assert manifest["version"] == "1.1.0"
-    assert len(manifest["files"]) == 34
-    assert len({item["path"] for item in manifest["files"]}) == 34
+    assert len(manifest["files"]) == 35
+    paths = {item["path"] for item in manifest["files"]}
+    assert len(paths) == 35
+    assert "math-format.json" in paths
     for item in manifest["files"]:
         name = item["path"]
         path = chapter / name
