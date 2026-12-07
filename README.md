@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-0B3B30)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Labs-C7A34C)](https://pytorch.org)
-[![Language](https://img.shields.io/badge/Language-English-155E4E)](CONTRIBUTING.md)
+[![Language](https://img.shields.io/badge/Language-English%20%2B%20Persian-155E4E)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/Code-MIT-0B3B30)](LICENSE)
 
 [![Course CI](https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/actions/workflows/course-ci.yml/badge.svg)](https://github.com/AliRezaKhatibi/Understanding-Deep-Learning-with-PyTorch/actions/workflows/course-ci.yml)
@@ -35,7 +35,7 @@ An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (
 
 **آکادمی رویش AI — Interactive sessions:** [Session 01 / Chapter 01 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-01/) · [Interactive course index](07-Jade-Notes/Interactive-HTML/README.md)
 
-All current learning materials are written in English. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
+The core course and Markdown study guides are in English; the dedicated Interactive-HTML chapter collection is in Persian. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
 
 ## Chapter-by-chapter companion (v0.3.0 development)
 
@@ -71,7 +71,7 @@ python -m pytest -q
 jupyter lab
 ```
 
-Every lab uses synthetic tensors, CPU-compatible examples and a fixed seed. No downloads or GPU are required. All 94 original notebooks passed CI before the English editorial revision. Check Actions for current execution results.
+Core course labs use synthetic tensors, CPU-compatible examples and fixed seeds. No downloads or GPU are required. All 94 original notebooks passed CI before the English editorial revision. Check Actions for current execution results.
 
 ## Repository map
 
