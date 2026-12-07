@@ -20,12 +20,12 @@
     "bytes": 85306
   },
   "build.py": {
-    "sha256": "070c8a4f44342e55282b77c78388552b4511b80174777f61689fb56c653bc309",
-    "bytes": 55566
+    "bytes": 56691,
+    "sha256": "fb9e9b45673084b05cfafc669f943434c06d75cd1fed263e830eaeae00e4ddce"
   },
   "chapter-02.html": {
-    "sha256": "553e8295b01c2c49879cd5fe125c3d5862bc13d09bffc0792200460c38e0726f",
-    "bytes": 606245
+    "bytes": 640201,
+    "sha256": "a7a2b16b957614e1f160b3393ff401a0220c73286ef4427c2a9190dd1135a867"
   },
   "chapter02_example.py": {
     "sha256": "11bc0e50c701bec1175f3b96da231a065f63e7b18d78c5d380a2ccbf6d8582b7",
@@ -48,8 +48,8 @@
     "bytes": 32981
   },
   "labs.js": {
-    "sha256": "b69bcaa15e0b1ca9ca4321ac1df78b3af41841ad33af5fd8c0deed27a374f32e",
-    "bytes": 23079
+    "bytes": 25459,
+    "sha256": "e0eb030637e6e90ed75d8d2f70a2c882202b970a0e48364071ceccdb2fd4d9f3"
   },
   "make_assets.py": {
     "sha256": "2d13d9e2d1621c045314b16e3b37679c862f7d4f4c126a47a78a7ef7ab9cddd6",
@@ -114,5 +114,9 @@
   "ui.js": {
     "sha256": "694b2e6a49cecc28b3236d12aa904c55574c06c8458b979874ad7c5f2ee0f1fb",
     "bytes": 4446
+  },
+  "math-format.json": {
+    "bytes": 52825,
+    "sha256": "a14919e403465cfd87ea76a2ea156806d0938da39ce369c64abb60455a4e8934"
   }
 }

@@ -29,13 +29,13 @@
     },
     {
       "path": "build.py",
-      "bytes": 66045,
-      "sha256": "5ed0351fab118a68788708fc925ecd8b199187ffe50c89e0857c6137aec97153"
+      "bytes": 67170,
+      "sha256": "0f16e5993ae85987338f34f3c2d05d4f33fbed23377463502d5f908c92703c4f"
     },
     {
       "path": "chapter-03.html",
-      "bytes": 819087,
-      "sha256": "661f5f47e8828fdffab711ddb559440978822788815e4090bf1cde473016e7a3"
+      "bytes": 859457,
+      "sha256": "155facb730db0819966c30fa30ab8a79783577bae2f7c6947588610aaae61d82"
     },
     {
       "path": "chapter03_example.py",
@@ -64,8 +64,8 @@
     },
     {
       "path": "helpers.js",
-      "bytes": 10486,
-      "sha256": "33b4d55318b649268a4c275cade3c17576a2652cb88d36f289111bdc37930386"
+      "bytes": 12724,
+      "sha256": "87df5d7e63886349ace4519b860dff3dd319515a78c154c2f9628da5fa97a0b0"
     },
     {
       "path": "labs.js",
@@ -171,6 +171,11 @@
       "path": "ui.js",
       "bytes": 4446,
       "sha256": "2b2068199f2d9a173a7d88980fe4d767caae8eef50af2d09424b84a07990f75d"
+    },
+    {
+      "path": "math-format.json",
+      "bytes": 64629,
+      "sha256": "83e499a1d4cbc70b0b52e4bded145ddd96f14016ea0be42f41a90362ac2e55d8"
     }
   ]
 }

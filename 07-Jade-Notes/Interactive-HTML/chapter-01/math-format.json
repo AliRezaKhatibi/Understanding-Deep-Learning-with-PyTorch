@@ -1,0 +1,74 @@
+[
+  [
+    "<div class=\"formula\" dir=\"ltr\">x → h₁ = φ(W₁x + b₁) → h₂ = φ(W₂h₁ + b₂) → ŷ</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"x → h₁ = φ(W₁x + b₁) → h₂ = φ(W₂h₁ + b₂) → ŷ\"><mrow><mi>x</mi><mo>→</mo><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>φ</mi><mo>(</mo><msub><mi>W</mi><mrow><mn>1</mn></mrow></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>→</mo><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>φ</mi><mo>(</mo><msub><mi>W</mi><mrow><mn>2</mn></mrow></msub><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mn>2</mn></mrow></msub><mo>)</mo><mo>→</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">D = {(xᵢ, yᵢ)}ᵢ₌₁ᴺ   ·   ŷᵢ = f(xᵢ; θ)</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"D = {(xᵢ, yᵢ)}ᵢ₌₁ᴺ   ·   ŷᵢ = f(xᵢ; θ)\"><mrow><mi>D</mi><mo>=</mo><msup><mrow><msub><mrow><mo>{</mo><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>}</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>N</mi></mrow></msup><mo>·</mo><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>;</mo><mi>θ</mi><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">L(θ) = (1/N) ∑ᵢ (f(xᵢ; θ) − yᵢ)²   ·   θ* = argminθ L(θ)</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"L(θ) = (1/N) ∑ᵢ (f(xᵢ; θ) − yᵢ)²   ·   θ* = argminθ L(θ)\"><mrow><mi>L</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msup><mrow><mo>(</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>;</mo><mi>θ</mi><mo>)</mo><mo>−</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>·</mo><mi>θ</mi><mo>*</mo><mo>=</mo><munder><mrow><mi>argmin</mi></mrow><mrow><mi>θ</mi></mrow></munder><mi>L</mi><mo>(</mo><mi>θ</mi><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<p class=\"formula\" dir=\"ltr\">Accuracy = (TP+TN)/(TP+TN+FP+FN)<br>Precision = TP/(TP+FP)   ·   Recall = TP/(TP+FN)</br></p>",
+    "<p class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"Accuracy = (TP+TN)/(TP+TN+FP+FN)Precision = TP/(TP+FP)   ·   Recall = TP/(TP+FN)\"><mrow><mi>Accuracy</mi><mo>=</mo><mfrac><mrow><mi>TP</mi><mo>+</mo><mi>TN</mi></mrow><mrow><mi>TP</mi><mo>+</mo><mi>TN</mi><mo>+</mo><mi>FP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac><mo>;</mo><mi>Precision</mi><mo>=</mo><mfrac><mrow><mi>TP</mi></mrow><mrow><mi>TP</mi><mo>+</mo><mi>FP</mi></mrow></mfrac><mo>·</mo><mi>Recall</mi><mo>=</mo><mfrac><mrow><mi>TP</mi></mrow><mrow><mi>TP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac></mrow></math></p>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">p(x₁,…,xₙ) = ∏ᵢ p(xᵢ | x₁,…,xᵢ₋₁)</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"p(x₁,…,xₙ) = ∏ᵢ p(xᵢ | x₁,…,xᵢ₋₁)\"><mrow><mi>p</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mrow><mi>n</mi></mrow></msub><mo>)</mo><mo>=</mo><munder><mo movablelimits=\"true\">∏</mo><mrow><mi>i</mi></mrow></munder><mi>p</mi><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>|</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>-</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">Gₜ = rₜ₊₁ + γrₜ₊₂ + γ²rₜ₊₃ + …</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"Gₜ = rₜ₊₁ + γrₜ₊₂ + γ²rₜ₊₃ + …\"><mrow><msub><mi>G</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mrow><mn>2</mn></mrow></msup><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>+</mo><mo>…</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">Q(s,a) ← Q(s,a) + α[r + γ maxₐ′Q(s′,a′) − Q(s,a)]</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"Q(s,a) ← Q(s,a) + α[r + γ maxₐ′Q(s′,a′) − Q(s,a)]\"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo><mo>←</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo><mo>+</mo><mi>α</mi><mo>[</mo><mi>r</mi><mo>+</mo><mi>γ</mi><munder><mrow><mi>max</mi></mrow><mrow><mi>a</mi><mo>′</mo></mrow></munder><mi>Q</mi><mo>(</mo><mi>s</mi><mo>′</mo><mo>,</mo><mi>a</mi><mo>′</mo><mo>)</mo><mo>−</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo><mo>]</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" dir=\"ltr\">W₂(W₁x+b₁)+b₂ = (W₂W₁)x + W₂b₁ + b₂</div>",
+    "<div class=\"formula\" dir=\"ltr\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"W₂(W₁x+b₁)+b₂ = (W₂W₁)x + W₂b₁ + b₂\"><mrow><msub><mi>W</mi><mrow><mn>2</mn></mrow></msub><mo>(</mo><msub><mi>W</mi><mrow><mn>1</mn></mrow></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>+</mo><msub><mi>b</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><msub><mi>W</mi><mrow><mn>2</mn></mrow></msub><msub><mi>W</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo><mi>x</mi><mo>+</mo><msub><mi>W</mi><mrow><mn>2</mn></mrow></msub><msub><mi>b</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mn>2</mn></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "بازنمایی (Representation) می‌تواند ویژگی‌ای باشد که مستقیماً از داده ساخته شده یا توسط شبکه یاد گرفته شده است. در یک مدل رمزگذار–رمزگشا، رمزگذار x را به z می‌برد و رمزگشا از z خروجی x̂ را می‌سازد. بازنمایی کم‌بعد می‌تواند اطلاعات را فشرده کند، اما الزاماً تمام ویژگی‌ها را حفظ نمی‌کند.",
+    "بازنمایی (Representation) می‌تواند ویژگی‌ای باشد که مستقیماً از داده ساخته شده یا توسط شبکه یاد گرفته شده است. در یک مدل رمزگذار–رمزگشا، رمزگذار x را به z می‌برد و رمزگشا از z خروجی <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x̂\"><mrow><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover></mrow></math> را می‌سازد. بازنمایی کم‌بعد می‌تواند اطلاعات را فشرده کند، اما الزاماً تمام ویژگی‌ها را حفظ نمی‌کند."
+  ],
+  [
+    "x → Encoder → z → Decoder → x̂",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x → Encoder → z → Decoder → x̂\"><mrow><mi>x</mi><mo>→</mo><mtext>Encoder</mtext><mo>→</mo><mi>z</mi><mo>→</mo><mtext>Decoder</mtext><mo>→</mo><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover></mrow></math>"
+  ],
+  [
+    "مثال: مسیر A پاداش‌های ۴، ۳− و صفر دارد و مسیر B پاداش‌های ۱، ۲ و ۲. با γ=1، B بهتر است؛ با γ=0، تنها اولین پاداش لحاظ می‌شود و A بهتر است. در محیط آزمایشگاه، Q-learning جدولی اجرا می‌شود، نه شبکه عصبی عمیق.",
+    "مثال: مسیر A پاداش‌های ۴، ۳− و صفر دارد و مسیر B پاداش‌های ۱، ۲ و ۲. با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"γ=1\"><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow></math>، B بهتر است؛ با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"γ=0\"><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow></math>، تنها اولین پاداش لحاظ می‌شود و A بهتر است. در محیط آزمایشگاه، Q-learning جدولی اجرا می‌شود، نه شبکه عصبی عمیق."
+  ],
+  [
+    "x=1 → 16؛ x=3 → 24؛ x=5 → 32. هر واحد افزایش x، چهار واحد به پیش‌بینی می‌افزاید.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=1 → 16\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>→</mo><mn>16</mn></mrow></math>؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=3 → 24\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mo>→</mo><mn>24</mn></mrow></math>؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=5 → 32\"><mrow><mi>x</mi><mo>=</mo><mn>5</mn><mo>→</mo><mn>32</mn></mrow></math>. هر واحد افزایش x، چهار واحد به پیش‌بینی می‌افزاید."
+  ],
+  [
+    "خطاها ۱، ۲، ۱، ۲ هستند. MAE = (1+2+1+2)/4 = 1.5.",
+    "خطاها ۱، ۲، ۱، ۲ هستند. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MAE = (1+2+1+2)/4 = 1.5\"><mrow><mi>MAE</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1.5</mn></mrow></math>."
+  ],
+  [
+    "TP=8, FN=2, FP=5, TN=85. Accuracy=93٪؛ Precision=8/13≈61.54٪؛ Recall=80٪.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"TP=8, FN=2, FP=5, TN=85. Accuracy=93\"><mrow><mi>TP</mi><mo>=</mo><mn>8</mn><mo>,</mo><mi>FN</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>FP</mi><mo>=</mo><mn>5</mn><mo>,</mo><mi>TN</mi><mo>=</mo><mn>85.</mn><mi>Accuracy</mi><mo>=</mo><mn>93</mn></mrow></math>٪؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Precision=8/13≈61.54\"><mrow><mi>Precision</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>13</mn></mrow></mfrac><mo>≈</mo><mn>61.54</mn></mrow></math>٪؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Recall=80\"><mrow><mi>Recall</mi><mo>=</mo><mn>80</mn></mrow></math>٪."
+  ],
+  [
+    "x = [1, 2, 3, 4]",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x = [1, 2, 3, 4]\"><mrow><mi>x</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>]</mo></mrow></math>"
+  ],
+  [
+    "y = [55, 65, 75, 85]",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y = [55, 65, 75, 85]\"><mrow><mi>y</mi><mo>=</mo><mo>[</mo><mn>55</mn><mo>,</mo><mn>65</mn><mo>,</mo><mn>75</mn><mo>,</mo><mn>85</mn><mo>]</mo></mrow></math>"
+  ],
+  [
+    "w = 10, b = 45",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w = 10, b = 45\"><mrow><mi>w</mi><mo>=</mo><mn>10</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>45</mn></mrow></math>"
+  ],
+  [
+    "MAE = 0, prediction = 70",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MAE = 0, prediction = 70\"><mrow><mi>MAE</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>d</mi><mi>i</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mn>70</mn></mrow></math>"
+  ]
+]

@@ -25,3 +25,27 @@ real=(P/'real-data.js').read_text();import json
 assets=json.loads(real[len('const REAL='):].strip().rstrip(';'))
 add(1,f'''<figure class="case-photo"><img src="{assets['rocket']}" alt="عکس واقعی پرتاب موشک Falcon 9" loading="lazy"><figcaption><h3>تصویر واقعی، چند مسئله متفاوت</h3><p>برای عکس پرتاب، می‌توان نوع شیء را طبقه‌بندی کرد، موقعیت آن را پیدا کرد، یا ماسک پیکسلی ساخت. عکس به‌تنهایی نتیجه هیچ مدل هوش مصنوعی نیست؛ نوع خروجی را هدف مسئله تعیین می‌کند.</p><p class="source-note">عکس: SpaceX، Falcon 9 / DSCOVR، حوزه عمومی؛ مجموعه scikit-image.</p></figcaption></figure>''')
 s.style.append('\n'+(P/'visual-upgrade.css').read_text());s.script.append('\n'+real+'\n'+(P/'real-labs.js').read_text());p.write_text(str(s),encoding='utf-8');print(p.stat().st_size)
+
+# Presentation-only MathML patches; all original calculations remain unchanged.
+def apply_math_format(html, base):
+    import json, re
+    patches = dict(json.loads((base / "math-format.json").read_text(encoding="utf-8")))
+    cut = html.index("<script>")
+    body, script = html[:cut], html[cut:]
+    body = re.sub(r'(<(div|p)\b[^>]*class="formula"[^>]*>)([\s\S]*?)(</\2>)', lambda m: patches.get(m.group(0), m.group(0)), body)
+    parts = re.split(r'(<(?:/?[\w:-]+)(?:\s[^<>]*?)?/?>)', body)
+    protected = []
+    for i, part in enumerate(parts):
+        tag = re.match(r'^<(/?)([\w:-]+)', part)
+        if tag:
+            name = tag.group(2).lower()
+            if tag.group(1):
+                if name in protected:
+                    protected.pop(len(protected) - 1 - protected[::-1].index(name))
+            elif name in ("style", "math", "code", "pre", "svg", "script", "textarea", "option", "button", "title"):
+                protected.append(name)
+        elif not protected and part in patches:
+            parts[i] = patches[part]
+    return "".join(parts) + script
+
+p.write_text(apply_math_format(p.read_text(encoding='utf-8'), P), encoding='utf-8')

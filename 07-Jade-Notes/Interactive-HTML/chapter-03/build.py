@@ -113,5 +113,28 @@ sidebar='''<aside class="sidebar" aria-label="فهرست فصل"><h2>فصل ۰۳
 stats='<div class="stats">'+''.join(f'<div class="stat"><strong>{v}</strong><small>{k}</small></div>' for v,k in [(nlab,'آزمایشگاه تعاملی'),(nex,'مثال حل‌شده'),(len(exercises),'تمرین با پاسخ'),(len(quiz),'سؤال آزمون')])+'</div>'
 (p/'terms.js').write_text('const TERMS='+json.dumps(terms,ensure_ascii=False)+';',encoding='utf8')
 htmltext='<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>فصل سوم | آکادمی رویش AI</title><style>'+ (p/'style.css').read_text()+'</style></head><body>'+header+'<div class="layout">'+sidebar+'<main>'+hero+stats+intro+''.join(units)+'<footer style="text-align:center;padding:25px">آکادمی رویش AI · علیرضا خطیبی · XVARNA</footer></main></div><noscript>برای فعال‌شدن آزمایشگاه‌ها JavaScript را فعال کنید.</noscript><script>'+''.join((p/a).read_text() for a in ['data.js','terms.js','helpers.js','labs.js','ui.js'])+'</script></body></html>'
+# Presentation-only MathML patches; all original calculations remain unchanged.
+def apply_math_format(html, base):
+    import json, re
+    patches = dict(json.loads((base / "math-format.json").read_text(encoding="utf-8")))
+    cut = html.index("<script>")
+    body, script = html[:cut], html[cut:]
+    body = re.sub(r'(<(div|p)\b[^>]*class="formula"[^>]*>)([\s\S]*?)(</\2>)', lambda m: patches.get(m.group(0), m.group(0)), body)
+    parts = re.split(r'(<(?:/?[\w:-]+)(?:\s[^<>]*?)?/?>)', body)
+    protected = []
+    for i, part in enumerate(parts):
+        tag = re.match(r'^<(/?)([\w:-]+)', part)
+        if tag:
+            name = tag.group(2).lower()
+            if tag.group(1):
+                if name in protected:
+                    protected.pop(len(protected) - 1 - protected[::-1].index(name))
+            elif name in ("style", "math", "code", "pre", "svg", "script", "textarea", "option", "button", "title"):
+                protected.append(name)
+        elif not protected and part in patches:
+            parts[i] = patches[part]
+    return "".join(parts) + script
+
+htmltext = apply_math_format(htmltext, p)
 (p/'chapter-03.html').write_text(htmltext,encoding='utf8')
 print({'sections':len(units),'labs':nlab,'examples':nex,'exercises':len(exercises),'quiz':len(quiz)})

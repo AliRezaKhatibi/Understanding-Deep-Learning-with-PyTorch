@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 1633494,
-      "sha256": "d26fb6312297909693ee7d1defc1490f73ba7fb59f29d0b658ad11761c76e816"
+      "bytes": 1641976,
+      "sha256": "22ab875af5f4acf63d3b6af8b536c2045a945c032ab1c5dcb973cb3093af55fe"
     },
     {
       "path": "chapter01_example.py",
@@ -78,8 +78,8 @@
     },
     {
       "path": "labs.js",
-      "bytes": 31413,
-      "sha256": "f1525be18fe3ff8b2ddc86c7013f355b2681c4a9802951fb35e5223a28ba722d"
+      "bytes": 32210,
+      "sha256": "0dae897ad2caa5aa06b6b25329e09cd49b0a2f2ceeb09265991ff2d117c731f0"
     },
     {
       "path": "make_real_assets.py",
@@ -168,13 +168,18 @@
     },
     {
       "path": "upgrade.py",
-      "bytes": 4968,
-      "sha256": "d58904a064eae8a73b876b6bfa4f11d80409f7c0bb9b1bbedc7a4d877a98407c"
+      "bytes": 6136,
+      "sha256": "23b26827e924d21ce972df0c14acb68caad49ae3293b4d01ceb36449b10dc1f4"
     },
     {
       "path": "visual-upgrade.css",
       "bytes": 3807,
       "sha256": "1963bbf6fc99da4c5167c04772f7156715b24bd303533f0fe8aafbefa310a742"
+    },
+    {
+      "path": "math-format.json",
+      "bytes": 12500,
+      "sha256": "3ee292b7c9efb3504b692d17c2cfab930f1967e59965b98a0b7fc9650c92e0f9"
     }
   ]
 }

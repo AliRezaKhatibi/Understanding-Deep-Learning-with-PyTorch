@@ -1,0 +1,386 @@
+[
+  [
+    "<div class=\"formula\" role=\"math\">z = wx + b</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"z = wx + b\"><mrow><mi>z</mi><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">h = a(z) = a(wx + b)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"h = a(z) = a(wx + b)\"><mrow><mi>h</mi><mo>=</mo><mi>a</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>a</mi><mo>(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">x* = −b / w &nbsp; (w ≠ 0)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"x* = −b / w   (w ≠ 0)\"><mrow><mi>x</mi><mo>*</mo><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi></mrow><mrow><mi>w</mi></mrow></mfrac><mo>(</mo><mi>w</mi><mo>≠</mo><mn>0</mn><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">hⱼ = ReLU(θⱼ₀ + θⱼ₁ x), &nbsp; j = 1, 2, 3</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"hⱼ = ReLU(θⱼ₀ + θⱼ₁ x),   j = 1, 2, 3\"><mrow><msub><mi>h</mi><mrow><mi>j</mi></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><msub><mi>θ</mi><mrow><mi>j</mi><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>θ</mi><mrow><mi>j</mi><mn>1</mn></mrow></msub><mi>x</mi><mo>)</mo><mo>,</mo><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">ŷ = φ₀ + φ₁h₁ + φ₂h₂ + φ₃h₃</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"ŷ = φ₀ + φ₁h₁ + φ₂h₂ + φ₃h₃\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>2</mn></mrow></msub><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>3</mn></mrow></msub><msub><mi>h</mi><mrow><mn>3</mn></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">dŷ/dx = Σⱼ φⱼ θⱼ₁ · 1[θⱼ₀ + θⱼ₁x > 0]</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"dŷ/dx = Σⱼ φⱼ θⱼ₁ · 1[θⱼ₀ + θⱼ₁x &gt; 0]\"><mrow><mfrac><mrow><mi>d</mi><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>j</mi></mrow></munder><msub><mi>φ</mi><mrow><mi>j</mi></mrow></msub><msub><mi>θ</mi><mrow><mi>j</mi><mn>1</mn></mrow></msub><mo>·</mo><mn>1</mn><mo>[</mo><msub><mi>θ</mi><mrow><mi>j</mi><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>θ</mi><mrow><mi>j</mi><mn>1</mn></mrow></msub><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>]</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">∀ ε &gt; 0, ∃ H, φ : supₓ∈K |f(x) − f̂(x;φ)| &lt; ε</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"∀ ε &gt; 0, ∃ H, φ : supₓ∈K |f(x) − f̂(x;φ)| &lt; ε\"><mrow><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mo>∃</mo><mi>H</mi><mo>,</mo><mi>φ</mi><mo>:</mo><munder><mrow><mi>sup</mi></mrow><mrow><mi>x</mi><mo>∈</mo><mi>K</mi></mrow></munder><mo>|</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mover accent=\"true\"><mi>f</mi><mo>^</mo></mover><mo>(</mo><mi>x</mi><mo>;</mo><mi>φ</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mi>ε</mi></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">s(x) = f(t₀) + m₀ ReLU(x−t₀) + Σⱼ₌₁ⁿ⁻¹ (mⱼ−mⱼ₋₁) ReLU(x−tⱼ)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"s(x) = f(t₀) + m₀ ReLU(x−t₀) + Σⱼ₌₁ⁿ⁻¹ (mⱼ−mⱼ₋₁) ReLU(x−tⱼ)\"><mrow><mi>s</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub><mo>)</mo><mo>+</mo><msub><mi>m</mi><mrow><mn>0</mn></mrow></msub><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub><mo>)</mo><mo>+</mo><munderover><mrow><mo movablelimits=\"true\">∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo>(</mo><msub><mi>m</mi><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>j</mi><mo>-</mo><mn>1</mn></mrow></msub><mo>)</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>t</mi><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">ŷ₁ = c₁ + v₁₁h₁ + v₁₂h₂ &nbsp;;&nbsp; ŷ₂ = c₂ + v₂₁h₁ + v₂₂h₂</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"ŷ₁ = c₁ + v₁₁h₁ + v₁₂h₂  ;  ŷ₂ = c₂ + v₂₁h₁ + v₂₂h₂\"><mrow><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>11</mn></mrow></msub><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>12</mn></mrow></msub><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>;</mo><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>21</mn></mrow></msub><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>22</mn></mrow></msub><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">z = b + w₁x₁ + w₂x₂ &nbsp; ; &nbsp; h = max(0,z)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"z = b + w₁x₁ + w₂x₂   ;   h = max(0,z)\"><mrow><mi>z</mi><mo>=</mo><mi>b</mi><mo>+</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>;</mo><mi>h</mi><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">mⱼ(x) = 1[zⱼ(x) &gt; 0] &nbsp;;&nbsp; ŷ = c + Σⱼ vⱼ mⱼ(x) zⱼ(x)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"mⱼ(x) = 1[zⱼ(x) &gt; 0]  ;  ŷ = c + Σⱼ vⱼ mⱼ(x) zⱼ(x)\"><mrow><msub><mi>m</mi><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>[</mo><msub><mi>z</mi><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn><mo>]</mo><mo>;</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>c</mi><mo>+</mo><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>j</mi></mrow></munder><msub><mi>v</mi><mrow><mi>j</mi></mrow></msub><msub><mi>m</mi><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>z</mi><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">z = Wx + b &nbsp; ; &nbsp; h = a(z) &nbsp; ; &nbsp; ŷ = Vh + c</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"z = Wx + b   ;   h = a(z)   ;   ŷ = Vh + c\"><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>;</mo><mi>h</mi><mo>=</mo><mi>a</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>;</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>V</mi><mi>h</mi><mo>+</mo><mi>c</mi></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">P = H(Dᵢ + 1) + Dₒ(H + 1)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"P = H(Dᵢ + 1) + Dₒ(H + 1)\"><mrow><mi>P</mi><mo>=</mo><mi>H</mi><mo>(</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>o</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">ReLU(αz) = α ReLU(z), &nbsp; α &gt; 0</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"ReLU(αz) = α ReLU(z),   α &gt; 0\"><mrow><mi>ReLU</mi><mo>(</mo><mi>α</mi><mi>z</mi><mo>)</mo><mo>=</mo><mi>α</mi><mi>ReLU</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>,</mo><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">z = wx+b; &nbsp; h = ReLU(z); &nbsp; ŷ = vh; &nbsp; L = (ŷ−t)²</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"z = wx+b;   h = ReLU(z);   ŷ = vh;   L = (ŷ−t)²\"><mrow><mi>z</mi><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>;</mo><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>;</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>v</mi><mi>h</mi><mo>;</mo><mi>L</mi><mo>=</mo><msup><mrow><mo>(</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">∂L/∂w = 2(ŷ−t) · v · 1[z&gt;0] · x</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"∂L/∂w = 2(ŷ−t) · v · 1[z&gt;0] · x\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>(</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>t</mi><mo>)</mo><mo>·</mo><mi>v</mi><mo>·</mo><mn>1</mn><mo>[</mo><mi>z</mi><mo>&gt;</mo><mn>0</mn><mo>]</mo><mo>·</mo><mi>x</mi></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">∂L/∂v = 2(ŷ−t) · h &nbsp; ; &nbsp; ∂L/∂b = 2(ŷ−t) · v · 1[z&gt;0]</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"∂L/∂v = 2(ŷ−t) · h   ;   ∂L/∂b = 2(ŷ−t) · v · 1[z&gt;0]\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>(</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>t</mi><mo>)</mo><mo>·</mo><mi>h</mi><mo>;</mo><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>b</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>(</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>t</mi><mo>)</mo><mo>·</mo><mi>v</mi><mo>·</mo><mn>1</mn><mo>[</mo><mi>z</mi><mo>&gt;</mo><mn>0</mn><mo>]</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">pₖ = exp(zₖ) / Σⱼ exp(zⱼ)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"pₖ = exp(zₖ) / Σⱼ exp(zⱼ)\"><mrow><msub><mi>p</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>(</mo><msub><mi>z</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mrow><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>j</mi></mrow></munder><mi>exp</mi><mo>(</mo><msub><mi>z</mi><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></mfrac></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">h = ReLU(Wx+b) &nbsp; | &nbsp; ŷ = Vh+c &nbsp; | &nbsp; P = H(Dᵢ+1)+Dₒ(H+1)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"h = ReLU(Wx+b)   |   ŷ = Vh+c   |   P = H(Dᵢ+1)+Dₒ(H+1)\"><mrow><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>|</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>V</mi><mi>h</mi><mo>+</mo><mi>c</mi><mo>|</mo><mi>P</mi><mo>=</mo><mi>H</mi><mo>(</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>o</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "اگر w=2، b=−1 و x=3 باشد، z=5 است. اگر x=0 باشد، z=−1 می‌شود. در نتیجه یک وزن ثابت با تغییر ورودی، خروجی متفاوتی ایجاد می‌کند.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=2\"><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=−1\"><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> باشد، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=5\"><mrow><mi>z</mi><mo>=</mo><mn>5</mn></mrow></math> است. اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> باشد، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=−1\"><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> می‌شود. در نتیجه یک وزن ثابت با تغییر ورودی، خروجی متفاوتی ایجاد می‌کند."
+  ],
+  [
+    "اگر w غیرصفر باشد، نقطه‌ای که z در آن صفر می‌شود برابر −b/w است. در w مثبت، واحد در سمت راست این نقطه فعال است؛ در w منفی سمت چپ فعال است. در w=0 خروجی ثابت است و نقطه شکست یکتا نداریم.",
+    "اگر w غیرصفر باشد، نقطه‌ای که z در آن صفر می‌شود برابر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"−b/w\"><mrow><mfrac><mrow><mo>−</mo><mi>b</mi></mrow><mrow><mi>w</mi></mrow></mfrac></mrow></math> است. در w مثبت، واحد در سمت راست این نقطه فعال است؛ در w منفی سمت چپ فعال است. در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=0\"><mrow><mi>w</mi><mo>=</mo><mn>0</mn></mrow></math> خروجی ثابت است و نقطه شکست یکتا نداریم."
+  ],
+  [
+    "برای h=ReLU(2x−4)، محل شکست x=2 است. در x=1 خروجی صفر و در x=3 خروجی 2 است. شیب در سمت راست 2 و در سمت چپ 0 است.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=ReLU(2x−4)\"><mrow><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></math>، محل شکست <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> است. در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=1\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math> خروجی صفر و در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> خروجی 2 است. شیب در سمت راست 2 و در سمت چپ 0 است."
+  ],
+  [
+    "برای h=ReLU(3−x)، شکست در x=3 است. در x=1 خروجی 2 و در x=5 خروجی صفر است. شیب بخش فعال −1 است.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=ReLU(3−x)\"><mrow><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></math>، شکست در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> است. در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=1\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math> خروجی 2 و در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=5\"><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math> خروجی صفر است. شیب بخش فعال −1 است."
+  ],
+  [
+    "فرم h=ReLU(s(x−k))؛ کنترل مستقیم مکان شکست و شیب.",
+    "فرم <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=ReLU(s(x−k))\"><mrow><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>s</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>)</mo></mrow></math>؛ کنترل مستقیم مکان شکست و شیب."
+  ],
+  [
+    " برای s منفی و k مثبت نمودار را تفسیر کنید؛ s=0 را نیز آزمایش کنید.",
+    " برای s منفی و k مثبت نمودار را تفسیر کنید؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"s=0\"><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow></math> را نیز آزمایش کنید."
+  ],
+  [
+    "در z=−2، ReLU=0، Leaky ReLU=−0.2 و sigmoid≈0.1192 است. یک ورودی یکسان می‌تواند به بازنمایی‌های بسیار متفاوت منجر شود.",
+    "در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=−2\"><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ReLU=0\"><mrow><mi>ReLU</mi><mo>=</mo><mn>0</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Leaky ReLU=−0.2\"><mrow><mi>Leaky ReLU</mi><mo>=</mo><mo>−</mo><mn>0.2</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"sigmoid≈0.1192\"><mrow><mi>sigmoid</mi><mo>≈</mo><mn>0.1192</mn></mrow></math> است. یک ورودی یکسان می‌تواند به بازنمایی‌های بسیار متفاوت منجر شود."
+  ],
+  [
+    "شبکه h₁=ReLU(x+1)، h₂=ReLU(−x−0.3)، h₃=ReLU(0.5x−1)، ŷ=0.2+h₁−h₂+2h₃ را در x=2 محاسبه کنید. h₁=3، h₂=0، h₃=0؛ در نتیجه ŷ=3.2.",
+    "شبکه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₁=ReLU(x+1)\"><mrow><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₂=ReLU(−x−0.3)\"><mrow><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mo>−</mo><mi>x</mi><mo>−</mo><mn>0.3</mn><mo>)</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₃=ReLU(0.5x−1)\"><mrow><msub><mi>h</mi><mrow><mn>3</mn></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mn>0.5</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=0.2+h₁−h₂+2h₃\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.2</mn><mo>+</mo><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>h</mi><mrow><mn>3</mn></mrow></msub></mrow></math> را در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> محاسبه کنید<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\". h₁=3\"><mrow><mo>.</mo><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₂=0\"><mrow><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₃=0\"><mrow><msub><mi>h</mi><mrow><mn>3</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>؛ در نتیجه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=3.2\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>3.2</mn></mrow></math>."
+  ],
+  [
+    "در آزمایش بالا از فرم ساده hⱼ=ReLU(x−kⱼ) استفاده شده است تا نقش مکان شکست و تغییر شیب جداگانه دیده شود. مدل عمومی وزن ورودی مستقل هم دارد.",
+    "در آزمایش بالا از فرم ساده <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"hⱼ=ReLU(x−kⱼ)\"><mrow><msub><mi>h</mi><mrow><mi>j</mi></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>k</mi><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math> استفاده شده است تا نقش مکان شکست و تغییر شیب جداگانه دیده شود. مدل عمومی وزن ورودی مستقل هم دارد."
+  ],
+  [
+    "تابع f(x)=1+2ReLU(x+1)−3ReLU(x−1) را در نظر بگیرید. برای x&lt;−1 شیب صفر، برای −1&lt;x&lt;1 شیب 2 و برای x&gt;1 شیب −1 است. مقادیر چپ و راست در شکست‌ها یکسان هستند؛ تابع پیوسته است.",
+    "تابع <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f(x)=1+2ReLU(x+1)−3ReLU(x−1)\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>3</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math> را در نظر بگیرید. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x&lt;−1\"><mrow><mi>x</mi><mo>&lt;</mo><mo>−</mo><mn>1</mn></mrow></math> شیب صفر، برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"−1&lt;x&lt;1\"><mrow><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow></math> شیب 2 و برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x&gt;1\"><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow></math> شیب −1 است. مقادیر چپ و راست در شکست‌ها یکسان هستند؛ تابع پیوسته است."
+  ],
+  [
+    "اگر f(x)=ReLU(x−2)−ReLU(x−2)، خروجی همیشه صفر است؛ دو واحد پنهان داریم اما هیچ شکست واقعی نداریم.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f(x)=ReLU(x−2)−ReLU(x−2)\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>−</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></math>، خروجی همیشه صفر است؛ دو واحد پنهان داریم اما هیچ شکست واقعی نداریم."
+  ],
+  [
+    "در این فرمول t₀ تا tₙ نقاط تقسیم، و mⱼ شیب قطعه j است. روی دامنه [t₀,tₙ] اولین ReLU همان بخش خطی آغازین را ایجاد می‌کند و واحدهای بعدی اختلاف شیب را به آن می‌افزایند. این استدلال فقط حالت یک‌بعدی را می‌سازد؛ قضیه چندبعدی نیازمند استدلال جداگانه است.",
+    "در این فرمول <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"t₀\"><mrow><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub></mrow></math> تا <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"tₙ\"><mrow><msub><mi>t</mi><mrow><mi>n</mi></mrow></msub></mrow></math> نقاط تقسیم، و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"mⱼ\"><mrow><msub><mi>m</mi><mrow><mi>j</mi></mrow></msub></mrow></math> شیب قطعه j است. روی دامنه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"[t₀,tₙ]\"><mrow><mo>[</mo><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>n</mi></mrow></msub><mo>]</mo></mrow></math> اولین ReLU همان بخش خطی آغازین را ایجاد می‌کند و واحدهای بعدی اختلاف شیب را به آن می‌افزایند. این استدلال فقط حالت یک‌بعدی را می‌سازد؛ قضیه چندبعدی نیازمند استدلال جداگانه است."
+  ],
+  [
+    "|x| = ReLU(x)+ReLU(−x). در x=−3، دو پاسخ به‌ترتیب 0 و 3 هستند؛ جمع 3 است.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"|x| = ReLU(x)+ReLU(−x)\"><mrow><mo>|</mo><mi>x</mi><mo>|</mo><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>ReLU</mi><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow></math>. در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=−3\"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>، دو پاسخ به‌ترتیب 0 و 3 هستند؛ جمع 3 است."
+  ],
+  [
+    "نقاط (0,0)، (1,1)، (2,4) دو شیب 1 و 3 دارند. روی [0,2] تابع s(x)=ReLU(x)+2ReLU(x−1) هر سه نقطه را دقیقاً بازسازی می‌کند.",
+    "نقاط (0,0)، (1,1)، (2,4) دو شیب 1 و 3 دارند. روی [0,2] تابع <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"s(x)=ReLU(x)+2ReLU(x−1)\"><mrow><mi>s</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math> هر سه نقطه را دقیقاً بازسازی می‌کند."
+  ],
+  [
+    " تعداد بازه‌ها را ۲، ۵ و ۲۰ کنید؛ خطای sin و x² و |x| را مقایسه کنید.",
+    " تعداد بازه‌ها را ۲، ۵ و ۲۰ کنید؛ خطای sin و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x²\"><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math> و |x| را مقایسه کنید."
+  ],
+  [
+    "اگر h=(2,1)، ردیف وزن خروجی نخست (1,−1) با بایاس 0 و ردیف دوم (0.5,2) با بایاس 1 باشد، ŷ₁=1 و ŷ₂=4 خواهد بود.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=(2,1)\"><mrow><mi>h</mi><mo>=</mo><mo>(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>، ردیف وزن خروجی نخست (1,−1) با بایاس 0 و ردیف دوم (0.5,2) با بایاس 1 باشد، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ₁=1\"><mrow><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ₂=4\"><mrow><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow></math> خواهد بود."
+  ],
+  [
+    "اگر ورودی دارای دو ویژگی باشد، پیش‌فعال‌سازی یک تابع آفین روی صفحه ورودی است. در فضای سه‌بعدی، نمودار z بر حسب x₁ و x₂ یک صفحه است. اعمال ReLU صفحه را در ارتفاع صفر برش می‌دهد؛ خروجی یک سطح پیوسته متشکل از بخش تخت و بخش شیب‌دار است.",
+    "اگر ورودی دارای دو ویژگی باشد، پیش‌فعال‌سازی یک تابع آفین روی صفحه ورودی است. در فضای سه‌بعدی، نمودار z بر حسب <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x₁\"><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x₂\"><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow></math> یک صفحه است. اعمال ReLU صفحه را در ارتفاع صفر برش می‌دهد؛ خروجی یک سطح پیوسته متشکل از بخش تخت و بخش شیب‌دار است."
+  ],
+  [
+    "مرز بین دو بخش خط w₁x₁+w₂x₂+b=0 است. اگر بردار وزن غیرصفر باشد این خط یک مرز هندسی واقعی است. در ابعاد بالاتر، همین معادله یک ابرصفحه تعریف می‌کند. واحدهای مختلف ابرصفحه‌های متفاوتی به وجود می‌آورند.",
+    "مرز بین دو بخش خط <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w₁x₁+w₂x₂+b=0\"><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math> است. اگر بردار وزن غیرصفر باشد این خط یک مرز هندسی واقعی است. در ابعاد بالاتر، همین معادله یک ابرصفحه تعریف می‌کند. واحدهای مختلف ابرصفحه‌های متفاوتی به وجود می‌آورند."
+  ],
+  [
+    "برای z=2x₁−x₂−1، مرز x₂=2x₁−1 است. در (1,0) خروجی ReLU برابر 1 و در (0,1) صفر است.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=2x₁−x₂−1\"><mrow><mi>z</mi><mo>=</mo><mn>2</mn><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></math>، مرز <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x₂=2x₁−1\"><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></math> است. در (1,0) خروجی ReLU برابر 1 و در (0,1) صفر است."
+  ],
+  [
+    "حد بالا برای H=3 برابر 1+3+3=7 است. سه خط موازی تنها ۴ ناحیه می‌سازند. سه خط هم‌گذر غیرموازی ۶ ناحیه می‌سازند.",
+    "حد بالا برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"H=3\"><mrow><mi>H</mi><mo>=</mo><mn>3</mn></mrow></math> برابر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"1+3+3=7\"><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow></math> است. سه خط موازی تنها ۴ ناحیه می‌سازند. سه خط هم‌گذر غیرموازی ۶ ناحیه می‌سازند."
+  ],
+  [
+    "نمادگذاری ماتریسی بیان شبکه را کوتاه می‌کند و امکان استفاده از کتابخانه‌های محاسباتی را می‌دهد. برای بردار ستونی ورودی با Dᵢ مؤلفه و لایه پنهان با H واحد، هر ردیف W یک نورون است. خروجی یک بردار Dₒ مؤلفه‌ای است.",
+    "نمادگذاری ماتریسی بیان شبکه را کوتاه می‌کند و امکان استفاده از کتابخانه‌های محاسباتی را می‌دهد. برای بردار ستونی ورودی با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Dᵢ\"><mrow><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub></mrow></math> مؤلفه و لایه پنهان با H واحد، هر ردیف W یک نورون است. خروجی یک بردار Dₒ مؤلفه‌ای است."
+  ],
+  [
+    "Dᵢ × 1",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Dᵢ × 1\"><mrow><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub><mo>×</mo><mn>1</mn></mrow></math>"
+  ],
+  [
+    "H × Dᵢ",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"H × Dᵢ\"><mrow><mi>H</mi><mo>×</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub></mrow></math>"
+  ],
+  [
+    "فرض کنید W=[[1,−1],[2,1]] و b=[0,−1]، x=[3,2]. آنگاه z=[1,7] و h=[1,7]. اگر V=[2,−1] و c=1 باشد خروجی −4 است.",
+    "فرض کنید <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"W=[[1,−1],[2,1]]\"><mrow><mi>W</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=[0,−1]\"><mrow><mi>b</mi><mo>=</mo><mo>[</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=[3,2]\"><mrow><mi>x</mi><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>]</mo></mrow></math>. آنگاه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=[1,7]\"><mrow><mi>z</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=[1,7]\"><mrow><mi>h</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></math>. اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"V=[2,−1]\"><mrow><mi>V</mi><mo>=</mo><mo>[</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"c=1\"><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math> باشد خروجی −4 است."
+  ],
+  [
+    "در PyTorch نمونه‌ها معمولاً در ردیف‌ها هستند. ورودی N×Dᵢ با Wᵀ ضرب می‌شود.",
+    "در PyTorch نمونه‌ها معمولاً در ردیف‌ها هستند. ورودی <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"N×Dᵢ\"><mrow><mi>N</mi><mo>×</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub></mrow></math> با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Wᵀ\"><mrow><msup><mi>W</mi><mrow><mi>T</mi></mrow></msup></mrow></math> ضرب می‌شود."
+  ],
+  [
+    "برای یک دسته نمونه، X∈ℝ",
+    "برای یک دسته نمونه، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"X∈ℝ\"><mrow><mi>X</mi><mo>∈</mo><mi>ℝ</mi></mrow></math>"
+  ],
+  [
+    "N×Dᵢ",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"N×Dᵢ\"><mrow><mi>N</mi><mo>×</mo><msub><mi>D</mi><mrow><mi>i</mi></mrow></msub></mrow></math>"
+  ],
+  [
+    " و H=a(XWᵀ+b)، Y=HVᵀ+c است. بایاس به همه ردیف‌ها اضافه می‌شود (broadcasting). در کد JavaScript داده‌های scikit-learn با قرارداد ذخیره وزنِ ورودی در ردیف‌ها استفاده شده‌اند؛ این همان ضرب معادل با ترانهاده قرارداد ستونی است.",
+    " و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"H=a(XWᵀ+b)\"><mrow><mi>H</mi><mo>=</mo><mi>a</mi><mo>(</mo><mi>X</mi><msup><mi>W</mi><mrow><mi>T</mi></mrow></msup><mo>+</mo><mi>b</mi><mo>)</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Y=HVᵀ+c\"><mrow><mi>Y</mi><mo>=</mo><mi>H</mi><msup><mi>V</mi><mrow><mi>T</mi></mrow></msup><mo>+</mo><mi>c</mi></mrow></math> است. بایاس به همه ردیف‌ها اضافه می‌شود (broadcasting). در کد JavaScript داده‌های scikit-learn با قرارداد ذخیره وزنِ ورودی در ردیف‌ها استفاده شده‌اند؛ این همان ضرب معادل با ترانهاده قرارداد ستونی است."
+  ],
+  [
+    "دو مجموعه پارامتر متفاوت می‌توانند دقیقاً یک تابع بسازند. یکی از دلایل، همگنی مثبت ReLU است: برای α&gt;0 اگر وزن‌ها و بایاس ورودی یک نورون در α ضرب شوند و وزن خروجی آن بر α تقسیم شود، سهم آن نورون تغییر نمی‌کند. جایگشت واحدهای پنهان و وزن‌های خروجی متناظر نیز خروجی را حفظ می‌کند.",
+    "دو مجموعه پارامتر متفاوت می‌توانند دقیقاً یک تابع بسازند. یکی از دلایل، همگنی مثبت ReLU است: برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"α&gt;0\"><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow></math> اگر وزن‌ها و بایاس ورودی یک نورون در α ضرب شوند و وزن خروجی آن بر α تقسیم شود، سهم آن نورون تغییر نمی‌کند. جایگشت واحدهای پنهان و وزن‌های خروجی متناظر نیز خروجی را حفظ می‌کند."
+  ],
+  [
+    "2ReLU(3x−6) = 1ReLU(6x−12). در طرف دوم پارامترهای ورودی دو برابر و ضریب خروجی نصف شده‌اند. این برابری برای ضریب منفی به‌طور عمومی برقرار نیست.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"2ReLU(3x−6) = 1ReLU(6x−12)\"><mrow><mn>2</mn><mi>ReLU</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo><mo>=</mo><mn>1</mn><mi>ReLU</mi><mo>(</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>12</mn><mo>)</mo></mrow></math>. در طرف دوم پارامترهای ورودی دو برابر و ضریب خروجی نصف شده‌اند. این برابری برای ضریب منفی به‌طور عمومی برقرار نیست."
+  ],
+  [
+    "این مشتق‌ها دور از z=0 معتبر هستند. برای چند نمونه میانگین گرادیان‌ها را می‌گیریم و پارامترها را در خلاف جهت گرادیان تغییر می‌دهیم. برخلاف رگرسیون خطی فصل دوم، تابع هزینه شبکه عموماً نسبت به همه پارامترها محدب نیست؛ تضمینی برای یافتن بهترین جواب با یک شروع تصادفی وجود ندارد.",
+    "این مشتق‌ها دور از <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=0\"><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> معتبر هستند. برای چند نمونه میانگین گرادیان‌ها را می‌گیریم و پارامترها را در خلاف جهت گرادیان تغییر می‌دهیم. برخلاف رگرسیون خطی فصل دوم، تابع هزینه شبکه عموماً نسبت به همه پارامترها محدب نیست؛ تضمینی برای یافتن بهترین جواب با یک شروع تصادفی وجود ندارد."
+  ],
+  [
+    "اگر x=2، w=1، b=0، v=1 و t=3 باشد، z=h=2، ŷ=2 و L=1. مشتق نسبت به w برابر −4 است. با نرخ یادگیری 0.1 و ثابت نگه داشتن دیگر پارامترها، w به 1.4 تغییر می‌کند.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=1\"><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=0\"><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"v=1\"><mrow><mi>v</mi><mo>=</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"t=3\"><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow></math> باشد، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=h=2\"><mrow><mi>z</mi><mo>=</mo><mi>h</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=2\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"L=1\"><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow></math>. مشتق نسبت به w برابر −4 است. با نرخ یادگیری 0.1 و ثابت نگه داشتن دیگر پارامترها، w به 1.4 تغییر می‌کند."
+  ],
+  [
+    "برای x₁,x₂∈{−1,1}، عبارت |x₁−x₂|/2 دقیقاً XOR است. این عبارت برابر [ReLU(x₁−x₂)+ReLU(x₂−x₁)]/2 است. مدل با دو واحد پنهان خروجی صفر یا یک می‌سازد.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x₁,x₂∈{−1,1}\"><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>∈</mo><mo>{</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow></math>، عبارت <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"|x₁−x₂|/2\"><mrow><mfrac><mrow><mo>|</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> دقیقاً XOR است. این عبارت برابر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"[ReLU(x₁−x₂)+ReLU(x₂−x₁)]/2\"><mrow><mfrac><mrow><mi>ReLU</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>)</mo><mo>+</mo><mi>ReLU</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> است. مدل با دو واحد پنهان خروجی صفر یا یک می‌سازد."
+  ],
+  [
+    "برای Digits تعداد پارامترها 64×24+24+24×10+10=1810 است. دقت مستقل از طریق تقسیم داده ثابت و بدون استفاده از برچسب‌های آزمون در آموزش اندازه‌گیری شده است.",
+    "برای Digits تعداد پارامترها <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"64×24+24+24×10+10=1810\"><mrow><mn>64</mn><mo>×</mo><mn>24</mn><mo>+</mo><mn>24</mn><mo>+</mo><mn>24</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>1810</mn></mrow></math> است. دقت مستقل از طریق تقسیم داده ثابت و بدون استفاده از برچسب‌های آزمون در آموزش اندازه‌گیری شده است."
+  ],
+  [
+    " 1. برای w=−2، b=3 و x=2 مقدار z و ReLU(z) را بیابید.",
+    " 1. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=−2\"><mrow><mi>w</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=3\"><mrow><mi>b</mi><mo>=</mo><mn>3</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> مقدار z و ReLU(z) را بیابید."
+  ],
+  [
+    "z=−1 و h=0.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=−1\"><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=0\"><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math>."
+  ],
+  [
+    " 2. شکست h=ReLU(5x−10) کجاست؟",
+    " 2. شکست <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=ReLU(5x−10)\"><mrow><mi>h</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>10</mn><mo>)</mo></mrow></math> کجاست؟"
+  ],
+  [
+    "z=0.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=0\"><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math>."
+  ],
+  [
+    "x=2؛ سمت راست فعال است.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>؛ سمت راست فعال است."
+  ],
+  [
+    " 3. اگر w=0 و b=2 باشد، نمودار h چیست؟",
+    " 3. اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=0\"><mrow><mi>w</mi><mo>=</mo><mn>0</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=2\"><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow></math> باشد، نمودار h چیست؟"
+  ],
+  [
+    " 4. برای z=−3، مقدار ReLU و Leaky ReLU با شیب 0.1 را حساب کنید.",
+    " 4. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=−3\"><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>، مقدار ReLU و Leaky ReLU با شیب 0.1 را حساب کنید."
+  ],
+  [
+    "tanh(0)=0؛ مشتق برابر 1 است.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"tanh(0)=0\"><mrow><mi>tanh</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>؛ مشتق برابر 1 است."
+  ],
+  [
+    " 6. در شبکه y=1+2ReLU(x−1)، خروجی x=3 چیست؟",
+    " 6. در شبکه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=1+2ReLU(x−1)\"><mrow><mi>y</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>، خروجی <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> چیست؟"
+  ],
+  [
+    "h=2، y=5.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=2\"><mrow><mi>h</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=5\"><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow></math>."
+  ],
+  [
+    " 7. برای x=−1، h₁=ReLU(x+2) و h₂=ReLU(−x) را بیابید.",
+    " 7. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=−1\"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₁=ReLU(x+2)\"><mrow><msub><mi>h</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h₂=ReLU(−x)\"><mrow><msub><mi>h</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>ReLU</mi><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow></math> را بیابید."
+  ],
+  [
+    "4×2+1×5=13.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"4×2+1×5=13\"><mrow><mn>4</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>13</mn></mrow></math>."
+  ],
+  [
+    "مثلاً y=−ReLU(1)=−1.",
+    "مثلاً <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=−ReLU(1)=−1\"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mi>ReLU</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>."
+  ],
+  [
+    " 14. f=ReLU(x+1)−2ReLU(x−2) را قطعه‌ای بنویسید.",
+    " 14. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f=ReLU(x+1)−2ReLU(x−2)\"><mrow><mi>f</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></math> را قطعه‌ای بنویسید."
+  ],
+  [
+    "x≤−1: صفر؛ −1&lt;x≤2: x+1؛ x&gt;2: −x+5.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x≤−1\"><mrow><mi>x</mi><mo>≤</mo><mo>−</mo><mn>1</mn></mrow></math>: صفر؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"−1&lt;x≤2: x+1\"><mrow><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>2</mn><mo>:</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x&gt;2: −x+5\"><mrow><mi>x</mi><mo>&gt;</mo><mn>2</mn><mo>:</mo><mo>−</mo><mi>x</mi><mo>+</mo><mn>5</mn></mrow></math>."
+  ],
+  [
+    " 15. شیب چپ و راست f در x=2 تمرین قبل چیست؟",
+    " 15. شیب چپ و راست f در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> تمرین قبل چیست؟"
+  ],
+  [
+    " 16. برای f=3ReLU(−2x+4)، شکست و شیب بخش فعال را حساب کنید.",
+    " 16. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f=3ReLU(−2x+4)\"><mrow><mi>f</mi><mo>=</mo><mn>3</mn><mi>ReLU</mi><mo>(</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></math>، شکست و شیب بخش فعال را حساب کنید."
+  ],
+  [
+    "s=1+2ReLU(x)−3ReLU(x−1).",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"s=1+2ReLU(x)−3ReLU(x−1)\"><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mn>3</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>."
+  ],
+  [
+    "P=H(Di+1)+Do(H+1).",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"P=H(Di+1)+Do(H+1)\"><mrow><mi>P</mi><mo>=</mo><mi>H</mi><mo>(</mo><mi>D</mi><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>D</mi><mi>o</mi><mo>(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>."
+  ],
+  [
+    "84+52=136.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"84+52=136\"><mrow><mn>84</mn><mo>+</mo><mn>52</mn><mo>=</mo><mn>136</mn></mrow></math>."
+  ],
+  [
+    " 20. برای W=[[2,1],[−1,3]]، b=[−1,0] و x=[1,2] مقدار h را بیابید.",
+    " 20. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"W=[[2,1],[−1,3]]\"><mrow><mi>W</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=[−1,0]\"><mrow><mi>b</mi><mo>=</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=[1,2]\"><mrow><mi>x</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>]</mo></mrow></math> مقدار h را بیابید."
+  ],
+  [
+    "z=[3,5]، h=[3,5].",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=[3,5]\"><mrow><mi>z</mi><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=[3,5]\"><mrow><mi>h</mi><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>]</mo></mrow></math>."
+  ],
+  [
+    " 21. اگر h=[3,5]، V=[[1,−1],[2,0]]، c=[1,−2]، خروجی چیست؟",
+    " 21. اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h=[3,5]\"><mrow><mi>h</mi><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"V=[[1,−1],[2,0]]\"><mrow><mi>V</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"c=[1,−2]\"><mrow><mi>c</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>]</mo></mrow></math>، خروجی چیست؟"
+  ],
+  [
+    "ŷ=[−1,4].",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=[−1,4]\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>]</mo></mrow></math>."
+  ],
+  [
+    " 22. معادله مرز z=3x₁+2x₂−6 چیست؟",
+    " 22. معادله مرز <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=3x₁+2x₂−6\"><mrow><mi>z</mi><mo>=</mo><mn>3</mn><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><mn>6</mn></mrow></math> چیست؟"
+  ],
+  [
+    "z=0.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=0\"><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math>."
+  ],
+  [
+    "x₂=3−1.5x₁.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x₂=3−1.5x₁\"><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>−</mo><mn>1.5</mn><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math>."
+  ],
+  [
+    " 26. دو تبدیل z=2x+1 و y=3z−2 را یکی کنید.",
+    " 26. دو تبدیل <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=2x+1\"><mrow><mi>z</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=3z−2\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>2</mn></mrow></math> را یکی کنید."
+  ],
+  [
+    "y=6x+1.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=6x+1\"><mrow><mi>y</mi><mo>=</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>."
+  ],
+  [
+    " 28. اثبات کنید ReLU(αz)=αReLU(z) برای α&gt;0.",
+    " 28. اثبات کنید <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ReLU(αz)=αReLU(z)\"><mrow><mi>ReLU</mi><mo>(</mo><mi>α</mi><mi>z</mi><mo>)</mo><mo>=</mo><mi>α</mi><mi>ReLU</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></math> برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"α&gt;0\"><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow></math>."
+  ],
+  [
+    "اگر z&gt;0 هر دو αz هستند؛ اگر z≤0 هر دو صفر. برای α منفی علامت عوض می‌شود و برابری عمومی نیست.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z&gt;0\"><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow></math> هر دو αz هستند؛ اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z≤0\"><mrow><mi>z</mi><mo>≤</mo><mn>0</mn></mrow></math> هر دو صفر. برای α منفی علامت عوض می‌شود و برابری عمومی نیست."
+  ],
+  [
+    " 29. دو پارامترگذاری متفاوت برای f=2ReLU(x−1) ارائه کنید.",
+    " 29. دو پارامترگذاری متفاوت برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f=2ReLU(x−1)\"><mrow><mi>f</mi><mo>=</mo><mn>2</mn><mi>ReLU</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math> ارائه کنید."
+  ],
+  [
+    "f=ReLU(2x−2)=4ReLU(0.5x−0.5).",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f=ReLU(2x−2)=4ReLU(0.5x−0.5)\"><mrow><mi>f</mi><mo>=</mo><mi>ReLU</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn><mi>ReLU</mi><mo>(</mo><mn>0.5</mn><mi>x</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></mrow></math>."
+  ],
+  [
+    "h′=Ph و V′=VPᵀ. بنابراین V′h′=VPᵀPh=Vh.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h′=Ph\"><mrow><mi>h</mi><mo>′</mo><mo>=</mo><mi>P</mi><mi>h</mi></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"V′=VPᵀ\"><mrow><mi>V</mi><mo>′</mo><mo>=</mo><mi>V</mi><msup><mi>P</mi><mrow><mi>T</mi></mrow></msup></mrow></math>. بنابراین <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"V′h′=VPᵀPh=Vh\"><mrow><mi>V</mi><mo>′</mo><mi>h</mi><mo>′</mo><mo>=</mo><mi>V</mi><msup><mi>P</mi><mrow><mi>T</mi></mrow></msup><mi>P</mi><mi>h</mi><mo>=</mo><mi>V</mi><mi>h</mi></mrow></math>."
+  ],
+  [
+    " 33. برای f(x)=x² روی [0,1]، بیشینه خطای درون‌یاب دو انتها چیست؟",
+    " 33. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"f(x)=x²\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math> روی [0,1]، بیشینه خطای درون‌یاب دو انتها چیست؟"
+  ],
+  [
+    "خط y=x و خطا x−x².",
+    "خط <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=x\"><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math> و خطا <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x−x²\"><mrow><mi>x</mi><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>."
+  ],
+  [
+    "مشتق 1−2x در x=.5 صفر است؛ خطا .25.",
+    "مشتق 1−2x در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=.5\"><mrow><mi>x</mi><mo>=</mo><mn>.5</mn></mrow></math> صفر است؛ خطا .25."
+  ],
+  [
+    " 34. اگر H=0 یا فعال‌سازی همانی باشد، چرا XOR جداشدنی خطی نیست؟",
+    " 34. اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"H=0\"><mrow><mi>H</mi><mo>=</mo><mn>0</mn></mrow></math> یا فعال‌سازی همانی باشد، چرا XOR جداشدنی خطی نیست؟"
+  ],
+  [
+    " 35. برای x=1,w=2,b=−1,v=3,t=0 گرادیان‌های L=(ŷ−t)² را بیابید.",
+    " 35. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=1,w=2,b=−1,v=3,t=0\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>w</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>b</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mi>v</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math> گرادیان‌های <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"L=(ŷ−t)²\"><mrow><mi>L</mi><mo>=</mo><msup><mrow><mo>(</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> را بیابید."
+  ],
+  [
+    "z=1 و y=3.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z=1\"><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=3\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow></math>."
+  ],
+  [
+    "∂L/∂w=18، ∂L/∂b=18، ∂L/∂v=6.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"∂L/∂w=18\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac><mo>=</mo><mn>18</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"∂L/∂b=18\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>b</mi></mrow></mfrac><mo>=</mo><mn>18</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"∂L/∂v=6\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mn>6</mn></mrow></math>."
+  ],
+  [
+    " 36. در z&lt;0 برای نورون ReLU، چه گرادیانی از این مسیر عبور می‌کند؟",
+    " 36. در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"z&lt;0\"><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow></math> برای نورون ReLU، چه گرادیانی از این مسیر عبور می‌کند؟"
+  ],
+  [
+    "13. همگنی مثبت ReLU برای α&gt;0 برقرار است؟",
+    "13. همگنی مثبت ReLU برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"α&gt;0\"><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow></math> برقرار است؟"
+  ]
+]

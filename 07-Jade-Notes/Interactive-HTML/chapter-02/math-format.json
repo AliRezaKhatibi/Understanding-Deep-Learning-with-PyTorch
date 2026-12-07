@@ -1,0 +1,310 @@
+[
+  [
+    "<div class=\"formula\" role=\"math\">𝒟 = {(xᵢ, yᵢ)}ᵢ₌₁ᴵ &nbsp;;&nbsp; ŷ = f[x, φ]</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"𝒟 = {(xᵢ, yᵢ)}ᵢ₌₁ᴵ  ;  ŷ = f[x, φ]\"><mrow><mi>𝒟</mi><mo>=</mo><msup><mrow><msub><mrow><mo>{</mo><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>}</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>I</mi></mrow></msup><mo>;</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo>[</mo><mi>x</mi><mo>,</mo><mi>φ</mi><mo>]</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">ŷ = φ₀ + φ₁x &nbsp;,&nbsp; φ = [φ₀, φ₁]ᵀ</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"ŷ = φ₀ + φ₁x  ,  φ = [φ₀, φ₁]ᵀ\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mi>x</mi><mo>,</mo><mi>φ</mi><mo>=</mo><msup><mrow><mo>[</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>,</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>]</mo></mrow><mrow><mi>T</mi></mrow></msup></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">eᵢ = φ₀ + φ₁xᵢ − yᵢ</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"eᵢ = φ₀ + φ₁xᵢ − yᵢ\"><mrow><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">L[φ] = SSE = Σᵢ (φ₀ + φ₁xᵢ − yᵢ)²</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"L[φ] = SSE = Σᵢ (φ₀ + φ₁xᵢ − yᵢ)²\"><mrow><mi>L</mi><mo>[</mo><mi>φ</mi><mo>]</mo><mo>=</mo><mi>SSE</mi><mo>=</mo><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msup><mrow><mo>(</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">MSE = SSE / I &nbsp;;&nbsp; RMSE = √MSE &nbsp;;&nbsp; MAE = (Σᵢ |eᵢ|)/I</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"MSE = SSE / I  ;  RMSE = √MSE  ;  MAE = (Σᵢ |eᵢ|)/I\"><mrow><mi>MSE</mi><mo>=</mo><mfrac><mrow><mi>SSE</mi></mrow><mrow><mi>I</mi></mrow></mfrac><mo>;</mo><mi>RMSE</mi><mo>=</mo><msqrt><mi>MSE</mi></msqrt><mo>;</mo><mi>MAE</mi><mo>=</mo><mfrac><mrow><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><mo>|</mo><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>|</mo></mrow><mrow><mi>I</mi></mrow></mfrac></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">φ̂ = arg min<sub>φ</sub> L[φ]</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"φ̂ = arg minφ L[φ]\"><mrow><mover accent=\"true\"><mi>φ</mi><mo>^</mo></mover><mo>=</mo><munder><mrow><mi>arg min</mi></mrow><mrow><mi>φ</mi></mrow></munder><mi>L</mi><mo>[</mo><mi>φ</mi><mo>]</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">∂L/∂φ₀ = 2Σᵢ eᵢ = 0 &nbsp;;&nbsp; ∂L/∂φ₁ = 2Σᵢ xᵢeᵢ = 0</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"∂L/∂φ₀ = 2Σᵢ eᵢ = 0  ;  ∂L/∂φ₁ = 2Σᵢ xᵢeᵢ = 0\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>2</mn><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>;</mo><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>2</mn><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">φ̂₁ = Σᵢ(xᵢ−x̄)(yᵢ−ȳ) / Σᵢ(xᵢ−x̄)²</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"φ̂₁ = Σᵢ(xᵢ−x̄)(yᵢ−ȳ) / Σᵢ(xᵢ−x̄)²\"><mrow><msub><mover accent=\"true\"><mi>φ</mi><mo>^</mo></mover><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>)</mo><mo>(</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">φ̂₀ = ȳ − φ̂₁x̄</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"φ̂₀ = ȳ − φ̂₁x̄\"><mrow><msub><mover accent=\"true\"><mi>φ</mi><mo>^</mo></mover><mrow><mn>0</mn></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>−</mo><msub><mover accent=\"true\"><mi>φ</mi><mo>^</mo></mover><mrow><mn>1</mn></mrow></msub><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">g₀ = (2/I)Σᵢeᵢ &nbsp;;&nbsp; g₁ = (2/I)Σᵢxᵢeᵢ</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"g₀ = (2/I)Σᵢeᵢ  ;  g₁ = (2/I)Σᵢxᵢeᵢ\"><mrow><msub><mi>g</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>I</mi></mrow></mfrac><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>;</mo><msub><mi>g</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>I</mi></mrow></mfrac><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">φ₀ ← φ₀ − ηg₀ &nbsp;;&nbsp; φ₁ ← φ₁ − ηg₁</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"φ₀ ← φ₀ − ηg₀  ;  φ₁ ← φ₁ − ηg₁\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>←</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>−</mo><mi>η</mi><msub><mi>g</mi><mrow><mn>0</mn></mrow></msub><mo>;</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>←</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><mi>η</mi><msub><mi>g</mi><mrow><mn>1</mn></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">φ⁽ᵗ⁺¹⁾ = φ⁽ᵗ⁾ − η∇L(φ⁽ᵗ⁾)</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"φ⁽ᵗ⁺¹⁾ = φ⁽ᵗ⁾ − η∇L(φ⁽ᵗ⁾)\"><mrow><msup><mi>φ</mi><mrow><mo>(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><msup><mi>φ</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></msup><mo>−</mo><mi>η</mi><mo>∇</mo><mi>L</mi><mo>(</mo><msup><mi>φ</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></msup><mo>)</mo></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">Generalization gap = MSE<sub>test</sub> − MSE<sub>train</sub></div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"Generalization gap = MSEtest − MSEtrain\"><mrow><mtext>Generalization gap</mtext><mo>=</mo><msub><mrow><mi>MSE</mi></mrow><mrow><mi>test</mi></mrow></msub><mo>−</mo><msub><mrow><mi>MSE</mi></mrow><mrow><mi>train</mi></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">Direct: ŷ = a + bx &nbsp;;&nbsp; Reverse: x̂ = c + dy &nbsp;⇒&nbsp; ŷ = (x−c)/d, d ≠ 0</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"Direct: ŷ = a + bx  ;  Reverse: x̂ = c + dy  ⇒  ŷ = (x−c)/d, d ≠ 0\"><mrow><mtext>Direct: </mtext><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>;</mo><mtext>Reverse: </mtext><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover><mo>=</mo><mi>c</mi><mo>+</mo><mi>d</mi><mi>y</mi><mo>⇒</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>c</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>,</mo><mi>d</mi><mo>≠</mo><mn>0</mn></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">pₖ = exp(zₖ) / Σⱼ exp(zⱼ) &nbsp;;&nbsp; ŷ = arg max<sub>k</sub> pₖ</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"pₖ = exp(zₖ) / Σⱼ exp(zⱼ)  ;  ŷ = arg maxk pₖ\"><mrow><msub><mi>p</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>(</mo><msub><mi>z</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mrow><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>j</mi></mrow></munder><mi>exp</mi><mo>(</mo><msub><mi>z</mi><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>;</mo><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><munder><mrow><mi>arg max</mi></mrow><mrow><mi>k</mi></mrow></munder><msub><mi>p</mi><mrow><mi>k</mi></mrow></msub></mrow></math></div>"
+  ],
+  [
+    "<div class=\"formula\" role=\"math\">ŷ = φ₀ + φ₁x &nbsp;|&nbsp; L = Σᵢ eᵢ² &nbsp;|&nbsp; φ̂ = arg min L</div>",
+    "<div class=\"formula\" role=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"block\" aria-label=\"ŷ = φ₀ + φ₁x  |  L = Σᵢ eᵢ²  |  φ̂ = arg min L\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mi>x</mi><mo>|</mo><mi>L</mi><mo>=</mo><munder><mo movablelimits=\"true\">∑</mo><mrow><mi>i</mi></mrow></munder><msubsup><mi>e</mi><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>|</mo><mover accent=\"true\"><mi>φ</mi><mo>^</mo></mover><mo>=</mo><mi>arg min</mi><mi>L</mi></mrow></math></div>"
+  ],
+  [
+    "در این درس‌نامه y پاسخ مشاهده‌شده و ŷ پیش‌بینی است. φ پارامترهای آموختنی مدل را نشان می‌دهد. ویژگی x از داده می‌آید؛ پارامتر φ طی آموزش تعیین می‌شود. در زمان استنتاج، پارامترها ثابت و ورودی متغیر است.",
+    "در این درس‌نامه y پاسخ مشاهده‌شده و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover></mrow></math> پیش‌بینی است. φ پارامترهای آموختنی مدل را نشان می‌دهد. ویژگی x از داده می‌آید؛ پارامتر φ طی آموزش تعیین می‌شود. در زمان استنتاج، پارامترها ثابت و ورودی متغیر است."
+  ],
+  [
+    "اگر مدل آزمایشی ŷ = 8 + 3x باشد و x=4 ساعت کارکرد دستگاه باشد، مصرف پیش‌بینی‌شده 20 واحد است. مقدار 8 مصرف پایه و 3 افزایش مصرف به ازای هر ساعت است؛ این رابطه فقط یک مثال آموزشی است.",
+    "اگر مدل آزمایشی <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ = 8 + 3x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>8</mn><mo>+</mo><mn>3</mn><mi>x</mi></mrow></math> باشد و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=4\"><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math> ساعت کارکرد دستگاه باشد، مصرف پیش‌بینی‌شده 20 واحد است. مقدار 8 مصرف پایه و 3 افزایش مصرف به ازای هر ساعت است؛ این رابطه فقط یک مثال آموزشی است."
+  ],
+  [
+    "φ₀ مقدار پیش‌بینی برای x=0 و φ₁ آهنگ تغییر خروجی نسبت به ورودی است. صفر بودن شیب یعنی پیش‌بینی مستقل از ورودی است. شیب منفی با افزایش ورودی، خروجی را کاهش می‌دهد. اصطلاح خطی در رگرسیون به خطی‌بودن مدل نسبت به پارامترها نیز اشاره دارد؛ وجود عرض از مبدأ از نظر هندسی نگاشت را آفین می‌کند.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₀\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub></mrow></math> مقدار پیش‌بینی برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₁\"><mrow><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub></mrow></math> آهنگ تغییر خروجی نسبت به ورودی است. صفر بودن شیب یعنی پیش‌بینی مستقل از ورودی است. شیب منفی با افزایش ورودی، خروجی را کاهش می‌دهد. اصطلاح خطی در رگرسیون به خطی‌بودن مدل نسبت به پارامترها نیز اشاره دارد؛ وجود عرض از مبدأ از نظر هندسی نگاشت را آفین می‌کند."
+  ],
+  [
+    "برای ŷ=2−0.5x داریم ŷ(0)=2 و ŷ(6)=−1. افزایش دو واحدی x خروجی را یک واحد کاهش می‌دهد.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=2−0.5x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn><mo>−</mo><mn>0.5</mn><mi>x</mi></mrow></math> داریم <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ(0)=2\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ(6)=−1\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>(</mo><mn>6</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>. افزایش دو واحدی x خروجی را یک واحد کاهش می‌دهد."
+  ],
+  [
+    "برای (1,3) و (4,9)، شیب (9−3)/(4−1)=2 و عرض از مبدأ 3−2×1=1 است؛ بنابراین ŷ=1+2x.",
+    "برای (1,3) و (4,9)، شیب <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"(9−3)/(4−1)=2\"><mrow><mfrac><mrow><mn>9</mn><mo>−</mo><mn>3</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math> و عرض از مبدأ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"3−2×1=1\"><mrow><mn>3</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math> است؛ بنابراین <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=1+2x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>."
+  ],
+  [
+    "پیش‌بینی هر نمونه را با مقدار مرجع آن مقایسه می‌کنیم. قرارداد این فصل eᵢ=ŷᵢ−yᵢ است. برخی کتاب‌ها باقیمانده را با علامت مخالف می‌نویسند؛ در مربع خطا تفاوتی ایجاد نمی‌شود. جمع ساده خطاهای علامت‌دار مناسب نیست، چون خطاهای مثبت و منفی یکدیگر را خنثی می‌کنند.",
+    "پیش‌بینی هر نمونه را با مقدار مرجع آن مقایسه می‌کنیم. قرارداد این فصل <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"eᵢ=ŷᵢ−yᵢ\"><mrow><msub><mi>e</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub></mrow></math> است. برخی کتاب‌ها باقیمانده را با علامت مخالف می‌نویسند؛ در مربع خطا تفاوتی ایجاد نمی‌شود. جمع ساده خطاهای علامت‌دار مناسب نیست، چون خطاهای مثبت و منفی یکدیگر را خنثی می‌کنند."
+  ],
+  [
+    "اگر خطاها −2 و +2 باشند جمع صفر است؛ SSE=8، MSE=4، MAE=2. پس جمع صفر به معنای پیش‌بینی کامل نیست.",
+    "اگر خطاها −2 و +2 باشند جمع صفر است؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=8\"><mrow><mi>SSE</mi><mo>=</mo><mn>8</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MSE=4\"><mrow><mi>MSE</mi><mo>=</mo><mn>4</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MAE=2\"><mrow><mi>MAE</mi><mo>=</mo><mn>2</mn></mrow></math>. پس جمع صفر به معنای پیش‌بینی کامل نیست."
+  ],
+  [
+    "برای y=[2,4,8] و ŷ=[3,2,7]، e=[1,−2,−1]، SSE=6، MSE=2، RMSE≈1.414 و MAE=4/3.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=[2,4,8]\"><mrow><mi>y</mi><mo>=</mo><mo>[</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=[3,2,7]\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"e=[1,−2,−1]\"><mrow><mi>e</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=6\"><mrow><mi>SSE</mi><mo>=</mo><mn>6</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MSE=2\"><mrow><mi>MSE</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"RMSE≈1.414\"><mrow><mi>RMSE</mi><mo>≈</mo><mn>1.414</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MAE=4/3\"><mrow><mi>MAE</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>."
+  ],
+  [
+    "مقایسه SSE، MSE، MAE و Huber با δ=1؛ Huber مطالعه تکمیلی است.",
+    "مقایسه SSE، MSE، MAE و Huber با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"δ=1\"><mrow><mi>δ</mi><mo>=</mo><mn>1</mn></mrow></math>؛ Huber مطالعه تکمیلی است."
+  ],
+  [
+    "در فضای داده، محور افقی ورودی و محور عمودی هدف است. در فضای پارامتر، محورهای افقی φ₀ و φ₁ هستند و ارتفاع، هزینه را نشان می‌دهد. هر نقطه از فضای پارامتر یک خط کامل در فضای داده را تعیین می‌کند. هدف یادگیری، انتخاب نقطه‌ای با کمترین هزینه است.",
+    "در فضای داده، محور افقی ورودی و محور عمودی هدف است. در فضای پارامتر، محورهای افقی <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₀\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₁\"><mrow><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub></mrow></math> هستند و ارتفاع، هزینه را نشان می‌دهد. هر نقطه از فضای پارامتر یک خط کامل در فضای داده را تعیین می‌کند. هدف یادگیری، انتخاب نقطه‌ای با کمترین هزینه است."
+  ],
+  [
+    "برای g(t)=(t−3)²+5، نقطه کمینه t=3 و مقدار کمینه 5 است. مقدار 3 پاسخ argmin است.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"g(t)=(t−3)²+5\"><mrow><mi>g</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>5</mn></mrow></math>، نقطه کمینه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"t=3\"><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow></math> و مقدار کمینه 5 است. مقدار 3 پاسخ argmin است."
+  ],
+  [
+    "از معادله اول، φ₀=ȳ−φ₁x̄. آن را در معادله دوم جای‌گذاری می‌کنیم: مجموع (xᵢ−x̄)(φ₁(xᵢ−x̄)−(yᵢ−ȳ)) صفر می‌شود. اگر مخرج مثبت باشد، داریم:",
+    "از معادله اول، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₀=ȳ−φ₁x̄\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>−</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover></mrow></math>. آن را در معادله دوم جای‌گذاری می‌کنیم: مجموع <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"(xᵢ−x̄)(φ₁(xᵢ−x̄)−(yᵢ−ȳ))\"><mrow><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>)</mo><mo>(</mo><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>)</mo><mo>−</mo><mo>(</mo><msub><mi>y</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>)</mo><mo>)</mo></mrow></math> صفر می‌شود. اگر مخرج مثبت باشد، داریم:"
+  ],
+  [
+    "هسین SSE برابر 2XᵀX با X دارای دو ستون ۱ و x است. برای هر بردار v، مقدار vᵀ(2XᵀX)v=2‖Xv‖² نامنفی است، پس تابع محدب است. اگر ستون‌ها مستقل خطی باشند، هسین مثبت معین و پاسخ یکتا خواهد بود.",
+    "هسین SSE برابر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"2XᵀX\"><mrow><mn>2</mn><msup><mi>X</mi><mrow><mi>T</mi></mrow></msup><mi>X</mi></mrow></math> با X دارای دو ستون ۱ و x است. برای هر بردار v، مقدار <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"vᵀ(2XᵀX)v=2‖Xv‖²\"><mrow><msup><mi>v</mi><mrow><mi>T</mi></mrow></msup><mo>(</mo><mn>2</mn><msup><mi>X</mi><mrow><mi>T</mi></mrow></msup><mi>X</mi><mo>)</mo><mi>v</mi><mo>=</mo><mn>2</mn><mo>‖</mo><mi>X</mi><mi>v</mi><msup><mo>‖</mo><mrow><mn>2</mn></mrow></msup></mrow></math> نامنفی است، پس تابع محدب است. اگر ستون‌ها مستقل خطی باشند، هسین مثبت معین و پاسخ یکتا خواهد بود."
+  ],
+  [
+    "داده (0,1)، (1,3)، (2,4) را در نظر بگیرید. x̄=1 و ȳ=8/3. صورت=3، مخرج=2، پس شیب=1.5 و عرض از مبدأ=7/6. پیش‌بینی‌ها [7/6,8/3,25/6] و SSE=1/6 هستند.",
+    "داده (0,1)، (1,3)، (2,4) را در نظر بگیرید<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\". x̄=1\"><mrow><mo>.</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mn>1</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ȳ=8/3\"><mrow><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>. صورت<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"=3\"><mrow><mo>=</mo><mn>3</mn></mrow></math>، مخرج<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"=2\"><mrow><mo>=</mo><mn>2</mn></mrow></math>، پس شیب<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"=1.5\"><mrow><mo>=</mo><mn>1.5</mn></mrow></math> و عرض از مبدأ<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"=7/6\"><mrow><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math>. پیش‌بینی‌ها <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"[7/6,8/3,25/6]\"><mrow><mo>[</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=1/6\"><mrow><mi>SSE</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math> هستند."
+  ],
+  [
+    "اگر تمام x=2 و میانگین y=7 باشد، هر زوج φ₀+2φ₁=7 کمینه است. انتخاب φ₁=0 و φ₀=7 فقط یکی از جواب‌ها است.",
+    "اگر تمام <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> و میانگین <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=7\"><mrow><mi>y</mi><mo>=</mo><mn>7</mn></mrow></math> باشد، هر زوج <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₀+2φ₁=7\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>7</mn></mrow></math> کمینه است. انتخاب <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₁=0\"><mrow><msub><mi>φ</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"φ₀=7\"><mrow><msub><mi>φ</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>7</mn></mrow></math> فقط یکی از جواب‌ها است."
+  ],
+  [
+    "روی (0,1) و (1,3) از b=w=0 شروع کنید. e=[−1,−3]، g₀=−4 و g₁=−3. برای η=0.1، پارامترهای جدید b=0.4 و w=0.3 هستند. MSE از 5 به 2.825 کاهش می‌یابد.",
+    "روی (0,1) و (1,3) از <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=w=0\"><mrow><mi>b</mi><mo>=</mo><mi>w</mi><mo>=</mo><mn>0</mn></mrow></math> شروع کنید<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\". e=[−1,−3]\"><mrow><mo>.</mo><mi>e</mi><mo>=</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>3</mn><mo>]</mo></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"g₀=−4\"><mrow><msub><mi>g</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"g₁=−3\"><mrow><msub><mi>g</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=0.1\"><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow></math>، پارامترهای جدید <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=0.4\"><mrow><mi>b</mi><mo>=</mo><mn>0.4</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=0.3\"><mrow><mi>w</mi><mo>=</mo><mn>0.3</mn></mrow></math> هستند. MSE از 5 به 2.825 کاهش می‌یابد."
+  ],
+  [
+    "مسیر سفید یک قدم در جهت منفی گرادیان MSE با η=0.1 است.",
+    "مسیر سفید یک قدم در جهت منفی گرادیان MSE با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=0.1\"><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow></math> است."
+  ],
+  [
+    "برای تابع درجه دوم با هسین مثبت معین و گام ثابت، شرط 0&lt;η&lt;2/λmax(H) همگرایی گرادیان کاهشی را تضمین می‌کند. در مدل‌های عمومی این شرط به ساختار تابع وابسته است. مقیاس ورودی و نوع نرمال‌سازی هزینه بر گام مناسب اثر می‌گذارند.",
+    "برای تابع درجه دوم با هسین مثبت معین و گام ثابت، شرط <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"0&lt;η&lt;2/λmax(H)\"><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mi>λ</mi><mi>max</mi></msub><mo>(</mo><mi>H</mi><mo>)</mo></mrow></mfrac></mrow></math> همگرایی گرادیان کاهشی را تضمین می‌کند. در مدل‌های عمومی این شرط به ساختار تابع وابسته است. مقیاس ورودی و نوع نرمال‌سازی هزینه بر گام مناسب اثر می‌گذارند."
+  ],
+  [
+    "اگر L(w)=w²، wₜ₊₁=(1−2η)wₜ. برای η=0.25 ضریب 0.5 و برای η=1.1 ضریب −1.2 است؛ در حالت دوم دامنه نوسان رشد می‌کند.",
+    "اگر <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"L(w)=w²\"><mrow><mi>L</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><msup><mi>w</mi><mrow><mn>2</mn></mrow></msup></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"wₜ₊₁=(1−2η)wₜ\"><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mo>)</mo><msub><mi>w</mi><mrow><mi>t</mi></mrow></msub></mrow></math>. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=0.25\"><mrow><mi>η</mi><mo>=</mo><mn>0.25</mn></mrow></math> ضریب 0.5 و برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=1.1\"><mrow><mi>η</mi><mo>=</mo><mn>1.1</mn></mrow></math> ضریب −1.2 است؛ در حالت دوم دامنه نوسان رشد می‌کند."
+  ],
+  [
+    "برای داده (0,0)، (1,2)، (2,2)، مدل مستقیم شیب 1 و عرض 1/3 دارد. برازش x بر y شیب 0.75 و عرض 0 دارد؛ خط معکوس ŷ=(4/3)x است. هر دو میانگین داده را قطع می‌کنند اما متفاوت‌اند.",
+    "برای داده (0,0)، (1,2)، (2,2)، مدل مستقیم شیب 1 و عرض <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"1/3\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math> دارد. برازش x بر y شیب 0.75 و عرض 0 دارد؛ خط معکوس <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=(4/3)x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>(</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo><mi>x</mi></mrow></math> است. هر دو میانگین داده را قطع می‌کنند اما متفاوت‌اند."
+  ],
+  [
+    "۳۳۱ نمونه آموزش و ۱۱۱ نمونه آزمون، تقسیم ثابت با seed=42؛ برازش فقط بر آموزش.",
+    "۳۳۱ نمونه آموزش و ۱۱۱ نمونه آزمون، تقسیم ثابت با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"seed=42\"><mrow><mi>s</mi><mi>e</mi><mi>e</mi><mi>d</mi><mo>=</mo><mn>42</mn></mrow></math>؛ برازش فقط بر آموزش."
+  ],
+  [
+    "اگر p(کلاس صفر)=0.62، آستانه 0.5 برچسب مثبت می‌دهد و آستانه 0.8 منفی. این تغییر به معنی آموزش مجدد مدل نیست.",
+    "اگر p(کلاس صفر<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\")=0.62\"><mrow><mo>)</mo><mo>=</mo><mn>0.62</mn></mrow></math>، آستانه 0.5 برچسب مثبت می‌دهد و آستانه 0.8 منفی. این تغییر به معنی آموزش مجدد مدل نیست."
+  ],
+  [
+    "هر دو روش باید به b≈1.1667 و w≈1.5 برسند؛ MSE≈0.05556. تفاوت کوچک ناشی از دقت عددی یا توقف زودهنگام است.",
+    "هر دو روش باید به <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b≈1.1667\"><mrow><mi>b</mi><mo>≈</mo><mn>1.1667</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w≈1.5\"><mrow><mi>w</mi><mo>≈</mo><mn>1.5</mn></mrow></math> برسند؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MSE≈0.05556\"><mrow><mi>MSE</mi><mo>≈</mo><mn>0.05556</mn></mrow></math>. تفاوت کوچک ناشی از دقت عددی یا توقف زودهنگام است."
+  ],
+  [
+    "قبل از هر پیش‌پردازش، آموزش و آزمون را با seed=42 جدا کنید.",
+    "قبل از هر پیش‌پردازش، آموزش و آزمون را با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"seed=42\"><mrow><mi>s</mi><mi>e</mi><mi>e</mi><mi>d</mi><mo>=</mo><mn>42</mn></mrow></math> جدا کنید."
+  ],
+  [
+    "در مدل ŷ=3+2x، برای x=5 پیش‌بینی چیست؟",
+    "در مدل <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=3+2x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>3</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>، برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=5\"><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math> پیش‌بینی چیست؟"
+  ],
+  [
+    "3+2×5=13.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"3+2×5=13\"><mrow><mn>3</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>13</mn></mrow></math>."
+  ],
+  [
+    "در ŷ=5−3x، شیب و عرض از مبدأ را مشخص کنید.",
+    "در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=5−3x\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>5</mn><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>، شیب و عرض از مبدأ را مشخص کنید."
+  ],
+  [
+    "x=0 را بررسی کنید.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> را بررسی کنید."
+  ],
+  [
+    "برای e=[−3,3] جمع خطا و SSE را حساب کنید.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"e=[−3,3]\"><mrow><mi>e</mi><mo>=</mo><mo>[</mo><mo>−</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>]</mo></mrow></math> جمع خطا و SSE را حساب کنید."
+  ],
+  [
+    "جمع=0، SSE=18.",
+    "جمع<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"=0\"><mrow><mo>=</mo><mn>0</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=18\"><mrow><mi>SSE</mi><mo>=</mo><mn>18</mn></mrow></math>."
+  ],
+  [
+    "SSE=20 برای ۵ نمونه؛ MSE و RMSE چیست؟",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=20\"><mrow><mi>SSE</mi><mo>=</mo><mn>20</mn></mrow></math> برای ۵ نمونه؛ MSE و RMSE چیست؟"
+  ],
+  [
+    "MSE=4، RMSE=2.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MSE=4\"><mrow><mi>MSE</mi><mo>=</mo><mn>4</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"RMSE=2\"><mrow><mi>RMSE</mi><mo>=</mo><mn>2</mn></mrow></math>."
+  ],
+  [
+    "x=0 را مثال بزنید.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> را مثال بزنید."
+  ],
+  [
+    "خیر؛ برای x=0 مستقل از شیب است.",
+    "خیر؛ برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> مستقل از شیب است."
+  ],
+  [
+    "برای h(t)=(t+2)²+4، min و argmin چیست؟",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"h(t)=(t+2)²+4\"><mrow><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></math>، min و argmin چیست؟"
+  ],
+  [
+    "argmin=−2، min=4.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"argmin=−2\"><mrow><mi>argmin</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"min=4\"><mrow><mi>min</mi><mo>=</mo><mn>4</mn></mrow></math>."
+  ],
+  [
+    "w=2، b=1.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=2\"><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=1\"><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow></math>."
+  ],
+  [
+    "برای y=[2,4,6] و ŷ=[1,4,8]، MAE و MSE را حساب کنید.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=[2,4,6]\"><mrow><mi>y</mi><mo>=</mo><mo>[</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"ŷ=[1,4,8]\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></math>، MAE و MSE را حساب کنید."
+  ],
+  [
+    "e=[−1,0,2]؛ MAE=1، MSE=5/3.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"e=[−1,0,2]\"><mrow><mi>e</mi><mo>=</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>]</mo></mrow></math>؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MAE=1\"><mrow><mi>MAE</mi><mo>=</mo><mn>1</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"MSE=5/3\"><mrow><mi>MSE</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>."
+  ],
+  [
+    "برای داده (0,2),(1,4) و b=w=0، گرادیان MSE چیست؟",
+    "برای داده (0,2),(1,4) و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=w=0\"><mrow><mi>b</mi><mo>=</mo><mi>w</mi><mo>=</mo><mn>0</mn></mrow></math>، گرادیان MSE چیست؟"
+  ],
+  [
+    "g_b=−6، g_w=−4.",
+    "g_<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=−6\"><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>، g_<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=−4\"><mrow><mi>w</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>."
+  ],
+  [
+    "با همان داده و η=0.1، گام اول چیست؟",
+    "با همان داده و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=0.1\"><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow></math>، گام اول چیست؟"
+  ],
+  [
+    "b=0.6، w=0.4.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=0.6\"><mrow><mi>b</mi><mo>=</mo><mn>0.6</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=0.4\"><mrow><mi>w</mi><mo>=</mo><mn>0.4</mn></mrow></math>."
+  ],
+  [
+    "در L=w²، η=0.75 و w₀=4؛ سه گام را پیدا کنید.",
+    "در <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"L=w²\"><mrow><mi>L</mi><mo>=</mo><msup><mi>w</mi><mrow><mn>2</mn></mrow></msup></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=0.75\"><mrow><mi>η</mi><mo>=</mo><mn>0.75</mn></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w₀=4\"><mrow><msub><mi>w</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow></math>؛ سه گام را پیدا کنید."
+  ],
+  [
+    "w₁=−2، w₂=1، w₃=−0.5.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w₁=−2\"><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w₂=1\"><mrow><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w₃=−0.5\"><mrow><msub><mi>w</mi><mrow><mn>3</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>0.5</mn></mrow></math>."
+  ],
+  [
+    "با x=[1,2,3], y=[2,4,6] پاسخ OLS را حساب کنید.",
+    "با <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=[1,2,3], y=[2,4,6]\"><mrow><mi>x</mi><mo>=</mo><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>]</mo><mo>,</mo><mi>y</mi><mo>=</mo><mo>[</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>]</mo></mrow></math> پاسخ OLS را حساب کنید."
+  ],
+  [
+    "w=2، b=0، SSE=0.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w=2\"><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=0\"><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=0\"><mrow><mi>SSE</mi><mo>=</mo><mn>0</mn></mrow></math>."
+  ],
+  [
+    "برای x=[2,2,2] و y=[3,5,7] دو جواب کمینه بدهید.",
+    "برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"x=[2,2,2]\"><mrow><mi>x</mi><mo>=</mo><mo>[</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>]</mo></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"y=[3,5,7]\"><mrow><mi>y</mi><mo>=</mo><mo>[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></math> دو جواب کمینه بدهید."
+  ],
+  [
+    "b+2w=5.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b+2w=5\"><mrow><mi>b</mi><mo>+</mo><mn>2</mn><mi>w</mi><mo>=</mo><mn>5</mn></mrow></math>."
+  ],
+  [
+    "(b,w)=(5,0) یا (1,2)، هر دو SSE=8.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"(b,w)=(5,0)\"><mrow><mo>(</mo><mi>b</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></math> یا (1,2)، هر دو <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=8\"><mrow><mi>SSE</mi><mo>=</mo><mn>8</mn></mrow></math>."
+  ],
+  [
+    "برای گام یکسان η_SSE=η_MSE/I.",
+    "برای گام یکسان η_<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"SSE=η\"><mrow><mi>SSE</mi><mo>=</mo><mi>η</mi></mrow></math>_MSE/I."
+  ],
+  [
+    "TP=8, FP=2, FN=4, TN=16؛ Precision و Recall؟",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"TP=8, FP=2, FN=4, TN=16\"><mrow><mi>TP</mi><mo>=</mo><mn>8</mn><mo>,</mo><mi>FP</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>FN</mi><mo>=</mo><mn>4</mn><mo>,</mo><mi>TN</mi><mo>=</mo><mn>16</mn></mrow></math>؛ Precision و Recall؟"
+  ],
+  [
+    "Precision=8/10=0.8، Recall=8/12≈0.667.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Precision=8/10=0.8\"><mrow><mi>Precision</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0.8</mn></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Recall=8/12≈0.667\"><mrow><mi>Recall</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo>≈</mo><mn>0.667</mn></mrow></math>."
+  ],
+  [
+    "H=2XᵀX و vᵀHv=2‖Xv‖²≥0. اگر ستون‌ها مستقل باشند مثبت معین است.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"H=2XᵀX\"><mrow><mi>H</mi><mo>=</mo><mn>2</mn><msup><mi>X</mi><mrow><mi>T</mi></mrow></msup><mi>X</mi></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"vᵀHv=2‖Xv‖²≥0\"><mrow><msup><mi>v</mi><mrow><mi>T</mi></mrow></msup><mi>H</mi><mi>v</mi><mo>=</mo><mn>2</mn><mo>‖</mo><mi>X</mi><mi>v</mi><msup><mo>‖</mo><mrow><mn>2</mn></mrow></msup><mo>≥</mo><mn>0</mn></mrow></math>. اگر ستون‌ها مستقل باشند مثبت معین است."
+  ],
+  [
+    "از معادله ∑e=0 رابطه b=ȳ−wx̄ را استخراج کنید.",
+    "از معادله <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"∑e=0\"><mrow><mo movablelimits=\"true\">∑</mo><mi>e</mi><mo>=</mo><mn>0</mn></mrow></math> رابطه <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"b=ȳ−wx̄\"><mrow><mi>b</mi><mo>=</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>−</mo><mi>w</mi><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover></mrow></math> را استخراج کنید."
+  ],
+  [
+    "Ib+w∑x−∑y=0؛ تقسیم بر I نتیجه را می‌دهد.",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Ib+w∑x−∑y=0\"><mrow><mi>I</mi><mi>b</mi><mo>+</mo><mi>w</mi><mo movablelimits=\"true\">∑</mo><mi>x</mi><mo>−</mo><mo movablelimits=\"true\">∑</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>؛ تقسیم بر I نتیجه را می‌دهد."
+  ],
+  [
+    "بردار ثابت و ستون x مستقل‌اند؛ XᵀX مثبت معین و کمینه یکتا است.",
+    "بردار ثابت و ستون x مستقل‌اند؛ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"XᵀX\"><mrow><msup><mi>X</mi><mrow><mi>T</mi></mrow></msup><mi>X</mi></mrow></math> مثبت معین و کمینه یکتا است."
+  ],
+  [
+    "0&lt;η&lt;0.2 (برای هسین مثبت معین و گام ثابت).",
+    "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"0&lt;η&lt;0.2 (\"><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mn>0.2</mn><mo>(</mo></mrow></math>برای هسین مثبت معین و گام ثابت)."
+  ],
+  [
+    "شیب مستقیم Sxy/Sxx و شیب معکوس‌شده Syy/Sxy است. برابری مستلزم Sxy²=Sxx Syy و Sxy≠0 است.",
+    "شیب مستقیم Sxy/Sxx و شیب معکوس‌شده Syy/Sxy است. برابری مستلزم <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Sxy²=Sxx Syy\"><mrow><mi>S</mi><mi>x</mi><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mi>S</mi><mi>x</mi><mi>x</mi><mi>S</mi><mi>y</mi><mi>y</mi></mrow></math> و <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"Sxy≠0\"><mrow><mi>S</mi><mi>x</mi><mi>y</mi><mo>≠</mo><mn>0</mn></mrow></math> است."
+  ],
+  [
+    "جمله (x−x̄)(y−ȳ) و مخرج تغییر می‌کنند؛ نقطه دور اهرم بالاتری دارد.",
+    "جمله <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"(x−x̄)(y−ȳ)\"><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>¯</mo></mover><mo>)</mo><mo>(</mo><mi>y</mi><mo>−</mo><mover accent=\"true\"><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow></math> و مخرج تغییر می‌کنند؛ نقطه دور اهرم بالاتری دارد."
+  ],
+  [
+    "8. برای w²، η=1.1 چه می‌شود؟",
+    "8. برای <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"w²\"><mrow><msup><mi>w</mi><mrow><mn>2</mn></mrow></msup></mrow></math>، <math xmlns=\"http://www.w3.org/1998/Math/MathML\" dir=\"ltr\" display=\"inline\" aria-label=\"η=1.1\"><mrow><mi>η</mi><mo>=</mo><mn>1.1</mn></mrow></math> چه می‌شود؟"
+  ]
+]

@@ -20,3 +20,8 @@ Complete package imported into [chapter-02/](chapter-02/). See [import report](c
 ## Chapter 03 v1.1.0
 
 Complete package imported into [chapter-03/](chapter-03/). See [import report](chapter-03-import.md) for verified archive integrity, data attribution and runtime limitations. Original files preserved; math presentation revision is a separate task.
+
+## Mathematical typesetting (required for all future chapters)
+
+- Use structured native MathML (offline) or locally bundled TeX rendering with semantic fractions, indices, powers, roots, derivatives, limits, sums, matrices and piecewise functions. Preserve right-to-left Persian prose and isolate mathematics left-to-right. Use the book's notation and do not alter scientific meaning during formatting.
+- Format displayed equations, inline mathematics and mathematical labels in interactive labs. Do not change numerical computations, data, diagrams or controls solely to improve equation typography. Verify HTML structure, preserved existing MathML, mobile layout and offline rendering; update reproducible source and integrity manifests when applicable.
