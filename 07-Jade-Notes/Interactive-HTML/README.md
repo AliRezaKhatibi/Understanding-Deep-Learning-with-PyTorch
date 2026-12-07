@@ -24,6 +24,14 @@ All 36 archive entries passed ZIP size and CRC32 integrity checks during import.
 
 All 30 ZIP entries passed size and CRC32 checks; all 29 manifest-listed files passed SHA-256 validation before import. The included 80/80 browser checks were performed by the package author using an injected document, not independently rerun during import. For direct use, download the HTML and open it locally; GitHub's file viewer is not an interactive runtime.
 
+## Chapter 03 — Shallow Neural Networks
+
+**Session 03 — v1.1.0.** [Complete extracted package](chapter-03/) — 20 sections, 32 labs, 18 worked examples, 40 exercises, 20 quiz items, 22 flashcards and four original GIFs.
+
+[Standalone HTML](chapter-03/chapter-03.html) · [Session README](chapter-03/README.md) · [Student notebook](chapter-03/chapter03_starter.ipynb) · [Teacher notebook](chapter-03/chapter03_teacher.ipynb) · [Manifest](chapter-03/manifest.json) · [Included browser test report](chapter-03/test-results.json) · [Import and attribution report](chapter-03-import.md).
+
+All 35 ZIP entries passed CRC32 and size checks, and all 34 manifest-listed files passed SHA-256 verification. The supplied 185/185 browser checks were not independently rerun during import. Open the downloaded HTML locally.
+
 ### Acceptance checklist
 
 - Preserve the original lesson and exercises; distinguish supplemental material.

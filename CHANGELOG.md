@@ -7,6 +7,8 @@
 - Preserved the original 94 notebooks and English core course material.
 - Added Persian interactive chapters 01 and 02 (v1.1.0) with original source, notebooks, media and validation evidence; added scoped language and chapter 02 integrity checks.
 
+- Integrated Persian interactive chapter 03 (v1.1.0), preserving all 35 package files and adding archive integrity checks and data attribution.
+
 ## 0.2.1
 
 - Rewritten all 94 notebook narratives, 21 JADE notes, online and offline guides, exercises and solutions in English.

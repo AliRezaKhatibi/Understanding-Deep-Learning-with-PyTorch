@@ -16,3 +16,7 @@ Prepared local upgrade: 23 labs (17 preserved + 6 real-data/image labs); real Di
 ## Chapter 02 v1.1.0
 
 Complete package imported into [chapter-02/](chapter-02/). See [import report](chapter-02-import.md) for integrity, attribution and runtime limitations. Preserve the archive manifest and keep future runtime evidence distinct from the original reports.
+
+## Chapter 03 v1.1.0
+
+Complete package imported into [chapter-03/](chapter-03/). See [import report](chapter-03-import.md) for verified archive integrity, data attribution and runtime limitations. Original files preserved; math presentation revision is a separate task.

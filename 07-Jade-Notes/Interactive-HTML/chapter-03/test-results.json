@@ -1,0 +1,753 @@
+{
+  "mode": "injected",
+  "passed": 185,
+  "total": 185,
+  "checks": [
+    {
+      "test": "32 labs initialized",
+      "passed": true
+    },
+    {
+      "test": "20 sections",
+      "passed": true
+    },
+    {
+      "test": "40 exercises",
+      "passed": true
+    },
+    {
+      "test": "20 quiz questions",
+      "passed": true
+    },
+    {
+      "test": "control affine:w",
+      "passed": true
+    },
+    {
+      "test": "control affine:b",
+      "passed": true
+    },
+    {
+      "test": "control affine:x",
+      "passed": true
+    },
+    {
+      "test": "reset affine",
+      "passed": true
+    },
+    {
+      "test": "control relu:w",
+      "passed": true
+    },
+    {
+      "test": "control relu:b",
+      "passed": true
+    },
+    {
+      "test": "control relu:x",
+      "passed": true
+    },
+    {
+      "test": "reset relu",
+      "passed": true
+    },
+    {
+      "test": "control kink:k",
+      "passed": true
+    },
+    {
+      "test": "control kink:s",
+      "passed": true
+    },
+    {
+      "test": "control kink:x",
+      "passed": true
+    },
+    {
+      "test": "reset kink",
+      "passed": true
+    },
+    {
+      "test": "control activation:act",
+      "passed": true
+    },
+    {
+      "test": "control activation:x",
+      "passed": true
+    },
+    {
+      "test": "reset activation",
+      "passed": true
+    },
+    {
+      "test": "control linearCollapse:a",
+      "passed": true
+    },
+    {
+      "test": "control linearCollapse:b",
+      "passed": true
+    },
+    {
+      "test": "control linearCollapse:v",
+      "passed": true
+    },
+    {
+      "test": "control linearCollapse:c",
+      "passed": true
+    },
+    {
+      "test": "reset linearCollapse",
+      "passed": true
+    },
+    {
+      "test": "control dead:w",
+      "passed": true
+    },
+    {
+      "test": "control dead:b",
+      "passed": true
+    },
+    {
+      "test": "control dead:act",
+      "passed": true
+    },
+    {
+      "test": "reset dead",
+      "passed": true
+    },
+    {
+      "test": "control hidden:x",
+      "passed": true
+    },
+    {
+      "test": "control hidden:b",
+      "passed": true
+    },
+    {
+      "test": "reset hidden",
+      "passed": true
+    },
+    {
+      "test": "control sum:k1",
+      "passed": true
+    },
+    {
+      "test": "control sum:k2",
+      "passed": true
+    },
+    {
+      "test": "control sum:k3",
+      "passed": true
+    },
+    {
+      "test": "control sum:v1",
+      "passed": true
+    },
+    {
+      "test": "control sum:v2",
+      "passed": true
+    },
+    {
+      "test": "control sum:v3",
+      "passed": true
+    },
+    {
+      "test": "control sum:c",
+      "passed": true
+    },
+    {
+      "test": "reset sum",
+      "passed": true
+    },
+    {
+      "test": "control slopes:k1",
+      "passed": true
+    },
+    {
+      "test": "control slopes:k2",
+      "passed": true
+    },
+    {
+      "test": "control slopes:k3",
+      "passed": true
+    },
+    {
+      "test": "control slopes:v1",
+      "passed": true
+    },
+    {
+      "test": "control slopes:v2",
+      "passed": true
+    },
+    {
+      "test": "control slopes:v3",
+      "passed": true
+    },
+    {
+      "test": "control slopes:c",
+      "passed": true
+    },
+    {
+      "test": "control slopes:x",
+      "passed": true
+    },
+    {
+      "test": "reset slopes",
+      "passed": true
+    },
+    {
+      "test": "control cancel:a",
+      "passed": true
+    },
+    {
+      "test": "control cancel:b",
+      "passed": true
+    },
+    {
+      "test": "control cancel:k",
+      "passed": true
+    },
+    {
+      "test": "reset cancel",
+      "passed": true
+    },
+    {
+      "test": "control spline:n",
+      "passed": true
+    },
+    {
+      "test": "control spline:fn",
+      "passed": true
+    },
+    {
+      "test": "reset spline",
+      "passed": true
+    },
+    {
+      "test": "control error:n",
+      "passed": true
+    },
+    {
+      "test": "control error:fn",
+      "passed": true
+    },
+    {
+      "test": "reset error",
+      "passed": true
+    },
+    {
+      "test": "control multiout:k",
+      "passed": true
+    },
+    {
+      "test": "control multiout:a",
+      "passed": true
+    },
+    {
+      "test": "control multiout:b",
+      "passed": true
+    },
+    {
+      "test": "control multiout:c",
+      "passed": true
+    },
+    {
+      "test": "reset multiout",
+      "passed": true
+    },
+    {
+      "test": "control affineplane:w",
+      "passed": true
+    },
+    {
+      "test": "control affineplane:u",
+      "passed": true
+    },
+    {
+      "test": "control affineplane:b",
+      "passed": true
+    },
+    {
+      "test": "control affineplane:angle",
+      "passed": true
+    },
+    {
+      "test": "reset affineplane",
+      "passed": true
+    },
+    {
+      "test": "control reluplane:w",
+      "passed": true
+    },
+    {
+      "test": "control reluplane:u",
+      "passed": true
+    },
+    {
+      "test": "control reluplane:b",
+      "passed": true
+    },
+    {
+      "test": "control reluplane:angle",
+      "passed": true
+    },
+    {
+      "test": "reset reluplane",
+      "passed": true
+    },
+    {
+      "test": "control surface:angle",
+      "passed": true
+    },
+    {
+      "test": "control surface:a",
+      "passed": true
+    },
+    {
+      "test": "control surface:b",
+      "passed": true
+    },
+    {
+      "test": "reset surface",
+      "passed": true
+    },
+    {
+      "test": "control regions:t",
+      "passed": true
+    },
+    {
+      "test": "control regions:u",
+      "passed": true
+    },
+    {
+      "test": "control regions:b",
+      "passed": true
+    },
+    {
+      "test": "control regions:x",
+      "passed": true
+    },
+    {
+      "test": "control regions:y",
+      "passed": true
+    },
+    {
+      "test": "reset regions",
+      "passed": true
+    },
+    {
+      "test": "control regionout:t",
+      "passed": true
+    },
+    {
+      "test": "control regionout:u",
+      "passed": true
+    },
+    {
+      "test": "control regionout:b",
+      "passed": true
+    },
+    {
+      "test": "control regionout:x",
+      "passed": true
+    },
+    {
+      "test": "control regionout:y",
+      "passed": true
+    },
+    {
+      "test": "reset regionout",
+      "passed": true
+    },
+    {
+      "test": "control architecture:di",
+      "passed": true
+    },
+    {
+      "test": "control architecture:h",
+      "passed": true
+    },
+    {
+      "test": "control architecture:do",
+      "passed": true
+    },
+    {
+      "test": "reset architecture",
+      "passed": true
+    },
+    {
+      "test": "control batch:n",
+      "passed": true
+    },
+    {
+      "test": "control batch:di",
+      "passed": true
+    },
+    {
+      "test": "control batch:h",
+      "passed": true
+    },
+    {
+      "test": "control batch:do",
+      "passed": true
+    },
+    {
+      "test": "reset batch",
+      "passed": true
+    },
+    {
+      "test": "control scaling:a",
+      "passed": true
+    },
+    {
+      "test": "control scaling:x",
+      "passed": true
+    },
+    {
+      "test": "reset scaling",
+      "passed": true
+    },
+    {
+      "test": "control permutation:perm",
+      "passed": true
+    },
+    {
+      "test": "control permutation:x",
+      "passed": true
+    },
+    {
+      "test": "reset permutation",
+      "passed": true
+    },
+    {
+      "test": "control gradient:w",
+      "passed": true
+    },
+    {
+      "test": "control gradient:b",
+      "passed": true
+    },
+    {
+      "test": "control gradient:v",
+      "passed": true
+    },
+    {
+      "test": "control gradient:x",
+      "passed": true
+    },
+    {
+      "test": "control gradient:t",
+      "passed": true
+    },
+    {
+      "test": "reset gradient",
+      "passed": true
+    },
+    {
+      "test": "control trainreg:width",
+      "passed": true
+    },
+    {
+      "test": "control trainreg:lr",
+      "passed": true
+    },
+    {
+      "test": "control trainreg:act",
+      "passed": true
+    },
+    {
+      "test": "control trainreg:step",
+      "passed": true
+    },
+    {
+      "test": "control trainreg:noise",
+      "passed": true
+    },
+    {
+      "test": "reset trainreg",
+      "passed": true
+    },
+    {
+      "test": "control lossreg:width",
+      "passed": true
+    },
+    {
+      "test": "control lossreg:lr",
+      "passed": true
+    },
+    {
+      "test": "control lossreg:act",
+      "passed": true
+    },
+    {
+      "test": "control lossreg:step",
+      "passed": true
+    },
+    {
+      "test": "control lossreg:noise",
+      "passed": true
+    },
+    {
+      "test": "reset lossreg",
+      "passed": true
+    },
+    {
+      "test": "control xor:width",
+      "passed": true
+    },
+    {
+      "test": "control xor:lr",
+      "passed": true
+    },
+    {
+      "test": "control xor:act",
+      "passed": true
+    },
+    {
+      "test": "control xor:step",
+      "passed": true
+    },
+    {
+      "test": "reset xor",
+      "passed": true
+    },
+    {
+      "test": "control xorl:width",
+      "passed": true
+    },
+    {
+      "test": "control xorl:lr",
+      "passed": true
+    },
+    {
+      "test": "control xorl:act",
+      "passed": true
+    },
+    {
+      "test": "control xorl:step",
+      "passed": true
+    },
+    {
+      "test": "reset xorl",
+      "passed": true
+    },
+    {
+      "test": "control iris:x",
+      "passed": true
+    },
+    {
+      "test": "control iris:y",
+      "passed": true
+    },
+    {
+      "test": "control iris:split",
+      "passed": true
+    },
+    {
+      "test": "reset iris",
+      "passed": true
+    },
+    {
+      "test": "control digits:n",
+      "passed": true
+    },
+    {
+      "test": "control digits:noise",
+      "passed": true
+    },
+    {
+      "test": "reset digits",
+      "passed": true
+    },
+    {
+      "test": "control digitfeatures:n",
+      "passed": true
+    },
+    {
+      "test": "control digitfeatures:noise",
+      "passed": true
+    },
+    {
+      "test": "reset digitfeatures",
+      "passed": true
+    },
+    {
+      "test": "control softmax:a",
+      "passed": true
+    },
+    {
+      "test": "control softmax:b",
+      "passed": true
+    },
+    {
+      "test": "control softmax:c",
+      "passed": true
+    },
+    {
+      "test": "control softmax:t",
+      "passed": true
+    },
+    {
+      "test": "reset softmax",
+      "passed": true
+    },
+    {
+      "test": "control confusion:data",
+      "passed": true
+    },
+    {
+      "test": "reset confusion",
+      "passed": true
+    },
+    {
+      "test": "step changes trainreg",
+      "passed": true
+    },
+    {
+      "test": "play advances trainreg",
+      "passed": true
+    },
+    {
+      "test": "step changes xor",
+      "passed": true
+    },
+    {
+      "test": "play advances xor",
+      "passed": true
+    },
+    {
+      "test": "step changes lossreg",
+      "passed": true
+    },
+    {
+      "test": "play advances lossreg",
+      "passed": true
+    },
+    {
+      "test": "step changes xorl",
+      "passed": true
+    },
+    {
+      "test": "play advances xorl",
+      "passed": true
+    },
+    {
+      "test": "expand",
+      "passed": true
+    },
+    {
+      "test": "escape closes",
+      "passed": true
+    },
+    {
+      "test": "SVG export",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "digit test parity",
+      "passed": true
+    },
+    {
+      "test": "Iris test parity",
+      "passed": true
+    },
+    {
+      "test": "ReLU spline nodes exact",
+      "passed": true
+    },
+    {
+      "test": "training regression loss decreases",
+      "passed": true
+    },
+    {
+      "test": "training XOR loss decreases",
+      "passed": true
+    },
+    {
+      "test": "theme",
+      "passed": true
+    },
+    {
+      "test": "presentation",
+      "passed": true
+    },
+    {
+      "test": "search",
+      "passed": true
+    },
+    {
+      "test": "quiz feedback",
+      "passed": true
+    },
+    {
+      "test": "quiz reset",
+      "passed": true
+    },
+    {
+      "test": "flash reveal",
+      "passed": true
+    },
+    {
+      "test": "flash next",
+      "passed": true
+    },
+    {
+      "test": "storage in current document",
+      "passed": true
+    },
+    {
+      "test": "mobile no horizontal overflow",
+      "passed": true
+    },
+    {
+      "test": "mobile menu",
+      "passed": true
+    },
+    {
+      "test": "fresh mobile no horizontal overflow",
+      "passed": true
+    },
+    {
+      "test": "no page JS errors",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "limitations": [
+    "Online Pyodide and physical print not tested",
+    "Controls tested individually, not exhaustively across every combination.",
+    "Actual URL and reload persistence were not verified; injected document used."
+  ]
+}
