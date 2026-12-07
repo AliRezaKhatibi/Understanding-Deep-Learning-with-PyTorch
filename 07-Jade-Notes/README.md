@@ -23,3 +23,7 @@
 - [19. Autoencoders](note-19.md)
 - [20. Evaluation and reproducibility](note-20.md)
 - [21. Scientific experimentation](note-21.md)
+
+## Persian interactive lessons
+
+[Interactive course index](Interactive-HTML/README.md) · [Chapter 01](Interactive-HTML/chapter-01/) · [Chapter 02](Interactive-HTML/chapter-02/).

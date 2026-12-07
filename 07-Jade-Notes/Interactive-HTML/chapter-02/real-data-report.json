@@ -1,0 +1,15 @@
+{
+  "diabetes": {
+    "n": 442,
+    "train": 331,
+    "test": 111,
+    "scaled_bmi_slope": 0.48763849156356387,
+    "intercept": 1.5207653296894017,
+    "test_mse_scaled": 0.37756172015007783
+  },
+  "digits": {
+    "train": 1347,
+    "test": 450,
+    "accuracy": 0.9622222222222222
+  }
+}

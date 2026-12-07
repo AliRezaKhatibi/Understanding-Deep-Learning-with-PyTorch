@@ -1,0 +1,30 @@
+from pathlib import Path
+import hashlib
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+INTERACTIVE = ROOT / "07-Jade-Notes" / "Interactive-HTML"
+
+
+def test_chapter02_archive_integrity():
+    chapter = INTERACTIVE / "chapter-02"
+    manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest) == 29
+    for name, metadata in manifest.items():
+        path = chapter / name
+        assert path.resolve().is_relative_to(chapter.resolve()), name
+        data = path.read_bytes()
+        assert len(data) == metadata["bytes"], name
+        assert hashlib.sha256(data).hexdigest() == metadata["sha256"], name
+
+
+def test_interactive_chapter_navigation():
+    brand = "\u0622\u06a9\u0627\u062f\u0645\u06cc \u0631\u0648\u06cc\u0634 AI"
+    index = (INTERACTIVE / "README.md").read_text(encoding="utf-8")
+    main = (ROOT / "README.md").read_text(encoding="utf-8")
+    for number in ("01", "02"):
+        folder = INTERACTIVE / f"chapter-{number}"
+        page = folder / f"chapter-{number}.html"
+        assert brand in page.read_text(encoding="utf-8")
+        assert f"(chapter-{number}/chapter-{number}.html)" in index
+        assert f"(07-Jade-Notes/Interactive-HTML/chapter-{number}/)" in main

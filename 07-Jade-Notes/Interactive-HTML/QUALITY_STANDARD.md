@@ -11,4 +11,8 @@ Instructor: Alireza Khatibi · Development: XVARNA.
 - Test all existing features for regressions and new controls; inspect desktop/mobile previews. Report what is not tested, without claiming release or publication before verification.
 
 ## Chapter 01 v1.1.0
-Prepared local upgrade: 23 labs (17 preserved + 6 real-data/image labs); real Digits classifier, Iris exploration, RGB inspection, coins thresholding, biharmonic inpainting, light variation; two original GIFs. Student-facing conversion commentary removed; citations preserved. Package awaits upload via `temp/`; publication status is not yet verified.
+Prepared local upgrade: 23 labs (17 preserved + 6 real-data/image labs); real Digits classifier, Iris exploration, RGB inspection, coins thresholding, biharmonic inpainting, light variation; two original GIFs. Student-facing conversion commentary removed; citations preserved. Package imported into [chapter-01/](chapter-01/). Browser tests were not rerun during import.
+
+## Chapter 02 v1.1.0
+
+Complete package imported into [chapter-02/](chapter-02/). See [import report](chapter-02-import.md) for integrity, attribution and runtime limitations. Preserve the archive manifest and keep future runtime evidence distinct from the original reports.

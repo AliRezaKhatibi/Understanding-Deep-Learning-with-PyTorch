@@ -1,0 +1,331 @@
+{
+  "passed": 80,
+  "total": 80,
+  "checks": [
+    {
+      "test": "27 labs initialized",
+      "passed": true
+    },
+    {
+      "test": "16 sections",
+      "passed": true
+    },
+    {
+      "test": "32 exercises",
+      "passed": true
+    },
+    {
+      "test": "15 quiz questions",
+      "passed": true
+    },
+    {
+      "test": "control renders mapping",
+      "passed": true
+    },
+    {
+      "test": "reset mapping",
+      "passed": true
+    },
+    {
+      "test": "control renders labels",
+      "passed": true
+    },
+    {
+      "test": "reset labels",
+      "passed": true
+    },
+    {
+      "test": "control renders line",
+      "passed": true
+    },
+    {
+      "test": "reset line",
+      "passed": true
+    },
+    {
+      "test": "control renders family",
+      "passed": true
+    },
+    {
+      "test": "reset family",
+      "passed": true
+    },
+    {
+      "test": "control renders residual",
+      "passed": true
+    },
+    {
+      "test": "reset residual",
+      "passed": true
+    },
+    {
+      "test": "control renders loss",
+      "passed": true
+    },
+    {
+      "test": "reset loss",
+      "passed": true
+    },
+    {
+      "test": "control renders outlier",
+      "passed": true
+    },
+    {
+      "test": "reset outlier",
+      "passed": true
+    },
+    {
+      "test": "control renders argmin",
+      "passed": true
+    },
+    {
+      "test": "reset argmin",
+      "passed": true
+    },
+    {
+      "test": "control renders heat",
+      "passed": true
+    },
+    {
+      "test": "reset heat",
+      "passed": true
+    },
+    {
+      "test": "control renders surface",
+      "passed": true
+    },
+    {
+      "test": "reset surface",
+      "passed": true
+    },
+    {
+      "test": "control renders ols",
+      "passed": true
+    },
+    {
+      "test": "reset ols",
+      "passed": true
+    },
+    {
+      "test": "control renders degenerate",
+      "passed": true
+    },
+    {
+      "test": "reset degenerate",
+      "passed": true
+    },
+    {
+      "test": "control renders grad",
+      "passed": true
+    },
+    {
+      "test": "reset grad",
+      "passed": true
+    },
+    {
+      "test": "control renders numeric",
+      "passed": true
+    },
+    {
+      "test": "reset numeric",
+      "passed": true
+    },
+    {
+      "test": "control renders gd",
+      "passed": true
+    },
+    {
+      "test": "reset gd",
+      "passed": true
+    },
+    {
+      "test": "control renders path",
+      "passed": true
+    },
+    {
+      "test": "reset path",
+      "passed": true
+    },
+    {
+      "test": "control renders race",
+      "passed": true
+    },
+    {
+      "test": "reset race",
+      "passed": true
+    },
+    {
+      "test": "control renders sgd",
+      "passed": true
+    },
+    {
+      "test": "reset sgd",
+      "passed": true
+    },
+    {
+      "test": "control renders scale",
+      "passed": true
+    },
+    {
+      "test": "reset scale",
+      "passed": true
+    },
+    {
+      "test": "control renders split",
+      "passed": true
+    },
+    {
+      "test": "reset split",
+      "passed": true
+    },
+    {
+      "test": "control renders test",
+      "passed": true
+    },
+    {
+      "test": "reset test",
+      "passed": true
+    },
+    {
+      "test": "control renders degree",
+      "passed": true
+    },
+    {
+      "test": "reset degree",
+      "passed": true
+    },
+    {
+      "test": "control renders inverse",
+      "passed": true
+    },
+    {
+      "test": "reset inverse",
+      "passed": true
+    },
+    {
+      "test": "control renders diabetes",
+      "passed": true
+    },
+    {
+      "test": "reset diabetes",
+      "passed": true
+    },
+    {
+      "test": "control renders iris",
+      "passed": true
+    },
+    {
+      "test": "reset iris",
+      "passed": true
+    },
+    {
+      "test": "control renders digits",
+      "passed": true
+    },
+    {
+      "test": "reset digits",
+      "passed": true
+    },
+    {
+      "test": "control renders threshold",
+      "passed": true
+    },
+    {
+      "test": "reset threshold",
+      "passed": true
+    },
+    {
+      "test": "step changes",
+      "passed": true
+    },
+    {
+      "test": "play advances",
+      "passed": true
+    },
+    {
+      "test": "expand",
+      "passed": true
+    },
+    {
+      "test": "escape closes",
+      "passed": true
+    },
+    {
+      "test": "SVG export",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "gif plays",
+      "passed": true
+    },
+    {
+      "test": "gif stops",
+      "passed": true
+    },
+    {
+      "test": "theme",
+      "passed": true
+    },
+    {
+      "test": "presentation",
+      "passed": true
+    },
+    {
+      "test": "search",
+      "passed": true
+    },
+    {
+      "test": "quiz feedback",
+      "passed": true
+    },
+    {
+      "test": "quiz reset",
+      "passed": true
+    },
+    {
+      "test": "flash reveal",
+      "passed": true
+    },
+    {
+      "test": "flash next",
+      "passed": true
+    },
+    {
+      "test": "storage in current document",
+      "passed": true
+    },
+    {
+      "test": "mobile no horizontal overflow",
+      "passed": true
+    },
+    {
+      "test": "mobile menu",
+      "passed": true
+    },
+    {
+      "test": "no page JS errors",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "limitations": [
+    "Online Pyodide and actual print output not tested",
+    "Controls tested at one endpoint plus reset; no exhaustive combinatorial verification"
+  ]
+}

@@ -4,7 +4,8 @@
 
 - Imported the verified first chapter-track installment: 21 chapter guides, 28 notebooks and 28 measured figures, plus exercises and solutions.
 - Added chapter inventory checks and Jupyter kernel execution workflow.
-- Preserved the original 94 notebooks and English-only course material.
+- Preserved the original 94 notebooks and English core course material.
+- Added Persian interactive chapters 01 and 02 (v1.1.0) with original source, notebooks, media and validation evidence; added scoped language and chapter 02 integrity checks.
 
 ## 0.2.1
 
