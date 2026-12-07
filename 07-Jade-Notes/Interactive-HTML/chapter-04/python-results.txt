@@ -1,0 +1,1 @@
+PASS: tent composition, 6 depth identities, dense layer, parameter count

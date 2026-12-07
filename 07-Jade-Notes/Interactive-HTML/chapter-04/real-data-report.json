@@ -1,0 +1,11 @@
+{
+  "source": "sklearn.datasets.load_digits / UCI Optical Recognition of Handwritten Digits",
+  "split_seed": 42,
+  "train": 1077,
+  "validation": 270,
+  "test": 450,
+  "epochs": 60,
+  "optimizer": "Adam, lr=0.005, full batch",
+  "torch_version": "2.10.0+cpu",
+  "note": "Near-matched parameter budgets: 2410 vs 2411. Widths differ; no general causal claim about depth."
+}

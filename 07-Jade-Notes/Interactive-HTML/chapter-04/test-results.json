@@ -1,0 +1,1814 @@
+{
+  "passed": 450,
+  "total": 450,
+  "errors": [],
+  "checks": [
+    {
+      "check": "52 labs rendered",
+      "passed": true
+    },
+    {
+      "check": "31 native MathML blocks",
+      "passed": true
+    },
+    {
+      "check": "MathML namespace",
+      "passed": true
+    },
+    {
+      "check": "relu slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "relu slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "relu slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "relu slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "relu reset",
+      "passed": true
+    },
+    {
+      "check": "relu expand",
+      "passed": true
+    },
+    {
+      "check": "relu escape",
+      "passed": true
+    },
+    {
+      "check": "relu SVG export",
+      "passed": true
+    },
+    {
+      "check": "affine slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "affine slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "affine slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "affine slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "affine reset",
+      "passed": true
+    },
+    {
+      "check": "affine expand",
+      "passed": true
+    },
+    {
+      "check": "affine escape",
+      "passed": true
+    },
+    {
+      "check": "affine SVG export",
+      "passed": true
+    },
+    {
+      "check": "compose slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "compose slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "compose slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "compose slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "compose reset",
+      "passed": true
+    },
+    {
+      "check": "compose expand",
+      "passed": true
+    },
+    {
+      "check": "compose escape",
+      "passed": true
+    },
+    {
+      "check": "compose SVG export",
+      "passed": true
+    },
+    {
+      "check": "order slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "order slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "order slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "order slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "order reset",
+      "passed": true
+    },
+    {
+      "check": "order expand",
+      "passed": true
+    },
+    {
+      "check": "order escape",
+      "passed": true
+    },
+    {
+      "check": "order SVG export",
+      "passed": true
+    },
+    {
+      "check": "tent slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "tent slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "tent slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "tent slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "tent reset",
+      "passed": true
+    },
+    {
+      "check": "tent expand",
+      "passed": true
+    },
+    {
+      "check": "tent escape",
+      "passed": true
+    },
+    {
+      "check": "tent SVG export",
+      "passed": true
+    },
+    {
+      "check": "components slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "components slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "components slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "components slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "components reset",
+      "passed": true
+    },
+    {
+      "check": "components expand",
+      "passed": true
+    },
+    {
+      "check": "components escape",
+      "passed": true
+    },
+    {
+      "check": "components SVG export",
+      "passed": true
+    },
+    {
+      "check": "fold slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "fold slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "fold slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "fold slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "fold reset",
+      "passed": true
+    },
+    {
+      "check": "fold expand",
+      "passed": true
+    },
+    {
+      "check": "fold escape",
+      "passed": true
+    },
+    {
+      "check": "fold SVG export",
+      "passed": true
+    },
+    {
+      "check": "preimage slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "preimage slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "preimage slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "preimage slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "preimage reset",
+      "passed": true
+    },
+    {
+      "check": "preimage expand",
+      "passed": true
+    },
+    {
+      "check": "preimage escape",
+      "passed": true
+    },
+    {
+      "check": "preimage SVG export",
+      "passed": true
+    },
+    {
+      "check": "knotmap slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "knotmap slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "knotmap slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "knotmap slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "knotmap reset",
+      "passed": true
+    },
+    {
+      "check": "knotmap expand",
+      "passed": true
+    },
+    {
+      "check": "knotmap escape",
+      "passed": true
+    },
+    {
+      "check": "knotmap SVG export",
+      "passed": true
+    },
+    {
+      "check": "depth slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "depth slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "depth slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "depth slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "depth reset",
+      "passed": true
+    },
+    {
+      "check": "depth expand",
+      "passed": true
+    },
+    {
+      "check": "depth escape",
+      "passed": true
+    },
+    {
+      "check": "depth SVG export",
+      "passed": true
+    },
+    {
+      "check": "regions slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "regions slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "regions slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "regions slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "regions reset",
+      "passed": true
+    },
+    {
+      "check": "regions expand",
+      "passed": true
+    },
+    {
+      "check": "regions escape",
+      "passed": true
+    },
+    {
+      "check": "regions SVG export",
+      "passed": true
+    },
+    {
+      "check": "absorb slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "absorb slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "absorb slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "absorb slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "absorb reset",
+      "passed": true
+    },
+    {
+      "check": "absorb expand",
+      "passed": true
+    },
+    {
+      "check": "absorb escape",
+      "passed": true
+    },
+    {
+      "check": "absorb SVG export",
+      "passed": true
+    },
+    {
+      "check": "two slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "two slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "two slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "two slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "two reset",
+      "passed": true
+    },
+    {
+      "check": "two expand",
+      "passed": true
+    },
+    {
+      "check": "two escape",
+      "passed": true
+    },
+    {
+      "check": "two SVG export",
+      "passed": true
+    },
+    {
+      "check": "architecture slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "architecture slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "architecture slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "architecture slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "architecture reset",
+      "passed": true
+    },
+    {
+      "check": "architecture expand",
+      "passed": true
+    },
+    {
+      "check": "architecture escape",
+      "passed": true
+    },
+    {
+      "check": "architecture SVG export",
+      "passed": true
+    },
+    {
+      "check": "trace slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "trace slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "trace slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "trace slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "trace reset",
+      "passed": true
+    },
+    {
+      "check": "trace expand",
+      "passed": true
+    },
+    {
+      "check": "trace escape",
+      "passed": true
+    },
+    {
+      "check": "trace SVG export",
+      "passed": true
+    },
+    {
+      "check": "shape slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "shape slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "shape slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "shape slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "shape reset",
+      "passed": true
+    },
+    {
+      "check": "shape expand",
+      "passed": true
+    },
+    {
+      "check": "shape escape",
+      "passed": true
+    },
+    {
+      "check": "shape SVG export",
+      "passed": true
+    },
+    {
+      "check": "params slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "params slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "params slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "params slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "params reset",
+      "passed": true
+    },
+    {
+      "check": "params expand",
+      "passed": true
+    },
+    {
+      "check": "params escape",
+      "passed": true
+    },
+    {
+      "check": "params SVG export",
+      "passed": true
+    },
+    {
+      "check": "matrix slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "matrix slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "matrix slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "matrix slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "matrix reset",
+      "passed": true
+    },
+    {
+      "check": "matrix expand",
+      "passed": true
+    },
+    {
+      "check": "matrix escape",
+      "passed": true
+    },
+    {
+      "check": "matrix SVG export",
+      "passed": true
+    },
+    {
+      "check": "mask slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "mask slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "mask slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "mask slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "mask reset",
+      "passed": true
+    },
+    {
+      "check": "mask expand",
+      "passed": true
+    },
+    {
+      "check": "mask escape",
+      "passed": true
+    },
+    {
+      "check": "mask SVG export",
+      "passed": true
+    },
+    {
+      "check": "linear slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "linear slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "linear slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "linear slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "linear reset",
+      "passed": true
+    },
+    {
+      "check": "linear expand",
+      "passed": true
+    },
+    {
+      "check": "linear escape",
+      "passed": true
+    },
+    {
+      "check": "linear SVG export",
+      "passed": true
+    },
+    {
+      "check": "softmax slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "softmax slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "softmax slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "softmax slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "softmax reset",
+      "passed": true
+    },
+    {
+      "check": "softmax expand",
+      "passed": true
+    },
+    {
+      "check": "softmax escape",
+      "passed": true
+    },
+    {
+      "check": "softmax SVG export",
+      "passed": true
+    },
+    {
+      "check": "collapse slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "collapse slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "collapse slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "collapse slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "collapse reset",
+      "passed": true
+    },
+    {
+      "check": "collapse expand",
+      "passed": true
+    },
+    {
+      "check": "collapse escape",
+      "passed": true
+    },
+    {
+      "check": "collapse SVG export",
+      "passed": true
+    },
+    {
+      "check": "activation slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "activation slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "activation slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "activation slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "activation reset",
+      "passed": true
+    },
+    {
+      "check": "activation expand",
+      "passed": true
+    },
+    {
+      "check": "activation escape",
+      "passed": true
+    },
+    {
+      "check": "activation SVG export",
+      "passed": true
+    },
+    {
+      "check": "rank slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "rank slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "rank slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "rank slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "rank reset",
+      "passed": true
+    },
+    {
+      "check": "rank expand",
+      "passed": true
+    },
+    {
+      "check": "rank escape",
+      "passed": true
+    },
+    {
+      "check": "rank SVG export",
+      "passed": true
+    },
+    {
+      "check": "slope slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "slope slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "slope slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "slope slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "slope reset",
+      "passed": true
+    },
+    {
+      "check": "slope expand",
+      "passed": true
+    },
+    {
+      "check": "slope escape",
+      "passed": true
+    },
+    {
+      "check": "slope SVG export",
+      "passed": true
+    },
+    {
+      "check": "boundary slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "boundary slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "boundary slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "boundary slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "boundary reset",
+      "passed": true
+    },
+    {
+      "check": "boundary expand",
+      "passed": true
+    },
+    {
+      "check": "boundary escape",
+      "passed": true
+    },
+    {
+      "check": "boundary SVG export",
+      "passed": true
+    },
+    {
+      "check": "jacobian slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "jacobian slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "jacobian slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "jacobian slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "jacobian reset",
+      "passed": true
+    },
+    {
+      "check": "jacobian expand",
+      "passed": true
+    },
+    {
+      "check": "jacobian escape",
+      "passed": true
+    },
+    {
+      "check": "jacobian SVG export",
+      "passed": true
+    },
+    {
+      "check": "budget slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "budget slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "budget slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "budget slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "budget reset",
+      "passed": true
+    },
+    {
+      "check": "budget expand",
+      "passed": true
+    },
+    {
+      "check": "budget escape",
+      "passed": true
+    },
+    {
+      "check": "budget SVG export",
+      "passed": true
+    },
+    {
+      "check": "cost slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "cost slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "cost slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "cost slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "cost reset",
+      "passed": true
+    },
+    {
+      "check": "cost expand",
+      "passed": true
+    },
+    {
+      "check": "cost escape",
+      "passed": true
+    },
+    {
+      "check": "cost SVG export",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch reset",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch expand",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch escape",
+      "passed": true
+    },
+    {
+      "check": "budgetmatch SVG export",
+      "passed": true
+    },
+    {
+      "check": "shallow slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "shallow slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "shallow slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "shallow slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "shallow reset",
+      "passed": true
+    },
+    {
+      "check": "shallow expand",
+      "passed": true
+    },
+    {
+      "check": "shallow escape",
+      "passed": true
+    },
+    {
+      "check": "shallow SVG export",
+      "passed": true
+    },
+    {
+      "check": "spline slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "spline slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "spline slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "spline slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "spline reset",
+      "passed": true
+    },
+    {
+      "check": "spline expand",
+      "passed": true
+    },
+    {
+      "check": "spline escape",
+      "passed": true
+    },
+    {
+      "check": "spline SVG export",
+      "passed": true
+    },
+    {
+      "check": "efficiency slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "efficiency slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "efficiency slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "efficiency slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "efficiency reset",
+      "passed": true
+    },
+    {
+      "check": "efficiency expand",
+      "passed": true
+    },
+    {
+      "check": "efficiency escape",
+      "passed": true
+    },
+    {
+      "check": "efficiency SVG export",
+      "passed": true
+    },
+    {
+      "check": "compare slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "compare slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "compare slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "compare slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "compare reset",
+      "passed": true
+    },
+    {
+      "check": "compare expand",
+      "passed": true
+    },
+    {
+      "check": "compare escape",
+      "passed": true
+    },
+    {
+      "check": "compare SVG export",
+      "passed": true
+    },
+    {
+      "check": "approx slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "approx slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "approx slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "approx slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "approx reset",
+      "passed": true
+    },
+    {
+      "check": "approx expand",
+      "passed": true
+    },
+    {
+      "check": "approx escape",
+      "passed": true
+    },
+    {
+      "check": "approx SVG export",
+      "passed": true
+    },
+    {
+      "check": "error slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "error slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "error slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "error slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "error reset",
+      "passed": true
+    },
+    {
+      "check": "error expand",
+      "passed": true
+    },
+    {
+      "check": "error escape",
+      "passed": true
+    },
+    {
+      "check": "error SVG export",
+      "passed": true
+    },
+    {
+      "check": "diamond slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "diamond slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "diamond slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "diamond slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "diamond reset",
+      "passed": true
+    },
+    {
+      "check": "diamond expand",
+      "passed": true
+    },
+    {
+      "check": "diamond escape",
+      "passed": true
+    },
+    {
+      "check": "diamond SVG export",
+      "passed": true
+    },
+    {
+      "check": "features slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "features slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "features slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "features slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "features reset",
+      "passed": true
+    },
+    {
+      "check": "features expand",
+      "passed": true
+    },
+    {
+      "check": "features escape",
+      "passed": true
+    },
+    {
+      "check": "features SVG export",
+      "passed": true
+    },
+    {
+      "check": "decision slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "decision slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "decision slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "decision slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "decision reset",
+      "passed": true
+    },
+    {
+      "check": "decision expand",
+      "passed": true
+    },
+    {
+      "check": "decision escape",
+      "passed": true
+    },
+    {
+      "check": "decision SVG export",
+      "passed": true
+    },
+    {
+      "check": "xor slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "xor slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "xor slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "xor slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "xor reset",
+      "passed": true
+    },
+    {
+      "check": "xor expand",
+      "passed": true
+    },
+    {
+      "check": "xor escape",
+      "passed": true
+    },
+    {
+      "check": "xor SVG export",
+      "passed": true
+    },
+    {
+      "check": "surface slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "surface slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "surface slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "surface slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "surface reset",
+      "passed": true
+    },
+    {
+      "check": "surface expand",
+      "passed": true
+    },
+    {
+      "check": "surface escape",
+      "passed": true
+    },
+    {
+      "check": "surface SVG export",
+      "passed": true
+    },
+    {
+      "check": "digits slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "digits slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "digits slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "digits slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "digits reset",
+      "passed": true
+    },
+    {
+      "check": "digits expand",
+      "passed": true
+    },
+    {
+      "check": "digits escape",
+      "passed": true
+    },
+    {
+      "check": "digits SVG export",
+      "passed": true
+    },
+    {
+      "check": "hidden slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "hidden slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "hidden slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "hidden slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "hidden reset",
+      "passed": true
+    },
+    {
+      "check": "hidden expand",
+      "passed": true
+    },
+    {
+      "check": "hidden escape",
+      "passed": true
+    },
+    {
+      "check": "hidden SVG export",
+      "passed": true
+    },
+    {
+      "check": "history slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "history slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "history slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "history slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "history reset",
+      "passed": true
+    },
+    {
+      "check": "history expand",
+      "passed": true
+    },
+    {
+      "check": "history escape",
+      "passed": true
+    },
+    {
+      "check": "history SVG export",
+      "passed": true
+    },
+    {
+      "check": "confusion slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "confusion slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "confusion slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "confusion slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "confusion reset",
+      "passed": true
+    },
+    {
+      "check": "confusion expand",
+      "passed": true
+    },
+    {
+      "check": "confusion escape",
+      "passed": true
+    },
+    {
+      "check": "confusion SVG export",
+      "passed": true
+    },
+    {
+      "check": "heatmap slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "heatmap slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "heatmap slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "heatmap slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "heatmap reset",
+      "passed": true
+    },
+    {
+      "check": "heatmap expand",
+      "passed": true
+    },
+    {
+      "check": "heatmap escape",
+      "passed": true
+    },
+    {
+      "check": "heatmap SVG export",
+      "passed": true
+    },
+    {
+      "check": "seeds slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "seeds slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "seeds slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "seeds slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "seeds reset",
+      "passed": true
+    },
+    {
+      "check": "seeds expand",
+      "passed": true
+    },
+    {
+      "check": "seeds escape",
+      "passed": true
+    },
+    {
+      "check": "seeds SVG export",
+      "passed": true
+    },
+    {
+      "check": "paired slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "paired slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "paired slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "paired slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "paired reset",
+      "passed": true
+    },
+    {
+      "check": "paired expand",
+      "passed": true
+    },
+    {
+      "check": "paired escape",
+      "passed": true
+    },
+    {
+      "check": "paired SVG export",
+      "passed": true
+    },
+    {
+      "check": "batch slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "batch slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "batch slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "batch slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "batch reset",
+      "passed": true
+    },
+    {
+      "check": "batch expand",
+      "passed": true
+    },
+    {
+      "check": "batch escape",
+      "passed": true
+    },
+    {
+      "check": "batch SVG export",
+      "passed": true
+    },
+    {
+      "check": "noise slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "noise slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "noise slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "noise slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "noise reset",
+      "passed": true
+    },
+    {
+      "check": "noise expand",
+      "passed": true
+    },
+    {
+      "check": "noise escape",
+      "passed": true
+    },
+    {
+      "check": "noise SVG export",
+      "passed": true
+    },
+    {
+      "check": "errorgrid slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "errorgrid slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "errorgrid slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "errorgrid slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "errorgrid reset",
+      "passed": true
+    },
+    {
+      "check": "errorgrid expand",
+      "passed": true
+    },
+    {
+      "check": "errorgrid escape",
+      "passed": true
+    },
+    {
+      "check": "errorgrid SVG export",
+      "passed": true
+    },
+    {
+      "check": "review slider 0 min",
+      "passed": true
+    },
+    {
+      "check": "review slider 0 max",
+      "passed": true
+    },
+    {
+      "check": "review slider 1 min",
+      "passed": true
+    },
+    {
+      "check": "review slider 1 max",
+      "passed": true
+    },
+    {
+      "check": "review reset",
+      "passed": true
+    },
+    {
+      "check": "review expand",
+      "passed": true
+    },
+    {
+      "check": "review escape",
+      "passed": true
+    },
+    {
+      "check": "review SVG export",
+      "passed": true
+    },
+    {
+      "check": "tent reference identity",
+      "passed": true
+    },
+    {
+      "check": "all 450 predictions reproduce shallow seed 42 accuracy",
+      "passed": true
+    },
+    {
+      "check": "all 450 predictions reproduce deep seed 42 accuracy",
+      "passed": true
+    },
+    {
+      "check": "dark theme",
+      "passed": true
+    },
+    {
+      "check": "theme stored in mocked storage",
+      "passed": true
+    },
+    {
+      "check": "study progress stored in mocked storage",
+      "passed": true
+    },
+    {
+      "check": "search filters units",
+      "passed": true
+    },
+    {
+      "check": "presentation mode",
+      "passed": true
+    },
+    {
+      "check": "quiz all correct",
+      "passed": true
+    },
+    {
+      "check": "quiz reset",
+      "passed": true
+    },
+    {
+      "check": "flashcard answer",
+      "passed": true
+    },
+    {
+      "check": "flashcard next",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=0'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=0'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=1'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=1'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=2'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=2'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=3'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=3'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=4'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=4'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=5'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=5'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=6'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=6'>",
+      "passed": true
+    },
+    {
+      "check": "GIF play <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=7'>",
+      "passed": true
+    },
+    {
+      "check": "GIF stop <Locator frame=<Frame name= url='about:blank'> selector='.gif-toggle >> nth=7'>",
+      "passed": true
+    },
+    {
+      "check": "mobile no page overflow",
+      "passed": true
+    },
+    {
+      "check": "mobile navigation",
+      "passed": true
+    },
+    {
+      "check": "no uncaught page errors",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "file:// and test-origin navigation blocked by environment policy; injected HTML with mocked storage used; actual reload not tested",
+    "Optional online Pyodide not tested",
+    "Print output not verified",
+    "All slider combinations not exhaustively tested",
+    "Only Chromium, not Firefox/Safari"
+  ]
+}
