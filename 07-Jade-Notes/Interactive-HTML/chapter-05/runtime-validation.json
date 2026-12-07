@@ -1,0 +1,20 @@
+{
+  "browser": {
+    "passed": 710,
+    "total": 710,
+    "environment": "Chromium offline exact HTML via set_content; file:// navigation blocked by administrator; localStorage simulated; reload persistence unverified; endpoint combinations not exhaustive; print CSS only; no Safari/Firefox checks",
+    "errors": []
+  },
+  "python_reference_assertions": 7,
+  "teacher_code_cells_executed": 12,
+  "starter_schema_valid": true,
+  "pytorch_runs": 24,
+  "not_verified": [
+    "direct file navigation blocked by policy",
+    "real localStorage reload",
+    "Firefox/Safari",
+    "printed pagination",
+    "repository CI",
+    "public data redistribution terms"
+  ]
+}

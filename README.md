@@ -33,7 +33,7 @@ An independent companion to Simon J. D. Prince's *Understanding Deep Learning* (
 
 [21 expanded JADE NOTES](07-Jade-Notes/README.md) · [Core exercises](08-Exercises/README.md) · [Worked answers](09-Solutions/README.md)
 
-**آکادمی رویش AI — Interactive sessions:** [Session 01 / Chapter 01 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-01/) · [Session 02 / Chapter 02 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-02/) · [Session 03 / Chapter 03 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-03/) · [Session 04 / Chapter 04 (v1.2.0)](07-Jade-Notes/Interactive-HTML/chapter-04/) · [Interactive course index](07-Jade-Notes/Interactive-HTML/README.md)
+**آکادمی رویش AI — Interactive sessions:** [Session 01 / Chapter 01 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-01/) · [Session 02 / Chapter 02 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-02/) · [Session 03 / Chapter 03 (v1.1.0)](07-Jade-Notes/Interactive-HTML/chapter-03/) · [Session 04 / Chapter 04 (v1.2.0)](07-Jade-Notes/Interactive-HTML/chapter-04/) · [Session 05 / Chapter 05 (v1.0.0)](07-Jade-Notes/Interactive-HTML/chapter-05/) · [Interactive course index](07-Jade-Notes/Interactive-HTML/README.md)
 
 The core course and Markdown study guides are in English; the dedicated Interactive-HTML chapter collection is in Persian. Study guides include mathematical reasoning, runnable demonstrations, applications and practice with worked answers.
 

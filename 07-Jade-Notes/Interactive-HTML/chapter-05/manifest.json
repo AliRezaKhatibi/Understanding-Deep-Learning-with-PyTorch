@@ -1,0 +1,306 @@
+{
+  "chapter": 5,
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7385,
+      "sha256": "62d2c27cf27af4fb0da5071d925edf366de57f9a2d71f6fe8bfd437297f27e0c"
+    },
+    {
+      "path": "assets/bce.gif",
+      "bytes": 116096,
+      "sha256": "8bdf4cd1937b005f787934d127255c1bfde9bb219118906a47f0797c60a109b9"
+    },
+    {
+      "path": "assets/bce.png",
+      "bytes": 22209,
+      "sha256": "08f8b6194025e4c1d6f9c4f9f84810d7826e39f5b0c172eb9ee92ba9b8735b9b"
+    },
+    {
+      "path": "assets/breast_cancer-confusion.png",
+      "bytes": 27751,
+      "sha256": "d6abeba300b75e42569be9be76253c4d007aeb1c2a015c7c6fabfd45d1fef74e"
+    },
+    {
+      "path": "assets/breast_cancer-learning.png",
+      "bytes": 38145,
+      "sha256": "154dfcf487f4f765df3c57a597812a5b5c9d93c61e9509e7054e5aa79ff8be8d"
+    },
+    {
+      "path": "assets/breast_cancer-reliability.png",
+      "bytes": 48738,
+      "sha256": "9479d998eb307f40f5f9bf40e01c3e2adba039ae90d03550db4854e8775048f7"
+    },
+    {
+      "path": "assets/diabetes-learning.png",
+      "bytes": 59901,
+      "sha256": "323db109ac87b9d457246a25022518d0b4bc386391fae69fad5b9c8076ab14b3"
+    },
+    {
+      "path": "assets/diabetes-scatter.png",
+      "bytes": 79929,
+      "sha256": "2c2ae2e7ba488eb56369b5ef58f65cec16c1bd3101ddbc6be81d36af3eab1b93"
+    },
+    {
+      "path": "assets/digits-confusion.png",
+      "bytes": 43587,
+      "sha256": "32e317f441093e64c909d6b22d47d2d39eaf3045fe97ef00c5202de5390c0a09"
+    },
+    {
+      "path": "assets/digits-learning.png",
+      "bytes": 42498,
+      "sha256": "febf82c21cdea3d122409aab30ac2cd26300d599bf1bf35a93b59a82ff4cd4f6"
+    },
+    {
+      "path": "assets/digits-reliability.png",
+      "bytes": 59399,
+      "sha256": "149d8ef477a91b4469b0785a3d5e2c9554139521a22c927b7c43f0c16ae40515"
+    },
+    {
+      "path": "assets/digits-samples.png",
+      "bytes": 27325,
+      "sha256": "5be2c89c2bd39dd58593cc152a8a65dc87c7b639bdf401e4d09fb747d19e3b4b"
+    },
+    {
+      "path": "assets/entropy.gif",
+      "bytes": 137660,
+      "sha256": "3585596463c16ca9d03bcbc337426bc25c3222176e8cbac732d6c58fa3be2a44"
+    },
+    {
+      "path": "assets/entropy.png",
+      "bytes": 23725,
+      "sha256": "48376d1d306222d1f47292129a23362be47e6b3d155496dae4a41ca6e520169e"
+    },
+    {
+      "path": "assets/focal.gif",
+      "bytes": 99434,
+      "sha256": "64b84774b0115fe877c8cbab3970e9e5bf289c60ab99aba20e2d670b2157997b"
+    },
+    {
+      "path": "assets/focal.png",
+      "bytes": 21204,
+      "sha256": "ef1fb4b8889e616e8da70c5f1034d0d60e339f2c086575fcb919ef797083123c"
+    },
+    {
+      "path": "assets/gaussian.gif",
+      "bytes": 146114,
+      "sha256": "7b25916e8abed050ebf8162e34a1e0fd1e1c144d8091d982b0f161668b068923"
+    },
+    {
+      "path": "assets/gaussian.png",
+      "bytes": 20541,
+      "sha256": "3f9728f617435fa7fc77f318614e3183ff0ece15afbb2b99ab2a5d00de57e58f"
+    },
+    {
+      "path": "assets/hetero.gif",
+      "bytes": 145583,
+      "sha256": "ea14f20d1292b67ea703f341b65d0c5ea3e32c1a7ebd1c3ffcfe2db72f46bb3e"
+    },
+    {
+      "path": "assets/hetero.png",
+      "bytes": 20556,
+      "sha256": "0d882cd129bcd0c5f3a749bda133bae684ba5bbad3edb7ec9450377638e8020b"
+    },
+    {
+      "path": "assets/likelihood.gif",
+      "bytes": 115841,
+      "sha256": "82600e4dbc5d4cd228bd17466fbf34cd29ea36ce7cc6af6474765b95713f77f3"
+    },
+    {
+      "path": "assets/likelihood.png",
+      "bytes": 20752,
+      "sha256": "371d45279e585e55a80d316c0958c07f210380c8721a1cc7143a7c87575c7001"
+    },
+    {
+      "path": "assets/mixture.gif",
+      "bytes": 136051,
+      "sha256": "5fe14a911a13d7353ba34990485c1e7399353e84be035adca675cfb0e44cd8b1"
+    },
+    {
+      "path": "assets/mixture.png",
+      "bytes": 22030,
+      "sha256": "14fe04746f6c7c5b5d3e6dcb9401fab44ef2e936bf83e3e49bed684c97245c1a"
+    },
+    {
+      "path": "assets/real-training.gif",
+      "bytes": 142503,
+      "sha256": "5cc9a9c0ea17a7bf12c447b8c1a1d2746db980b77e79f5434286b740256680ea"
+    },
+    {
+      "path": "assets/real-training.png",
+      "bytes": 38448,
+      "sha256": "b3101c019cba1c7f5013cc802a08edb8f2437f5526ce850b83db247211b766cc"
+    },
+    {
+      "path": "assets/robust.gif",
+      "bytes": 99039,
+      "sha256": "f2e91ec666de7f6a8662c8cdf48ae0fc55389b73fd7842ce2072e659824860fd"
+    },
+    {
+      "path": "assets/robust.png",
+      "bytes": 26404,
+      "sha256": "e6708bbc3326e4333fc80ddf5ee86506e6ccd201ab94d12b7fcb0982eaed599f"
+    },
+    {
+      "path": "assets/temperature.gif",
+      "bytes": 109149,
+      "sha256": "ee6b94e41255b1b93c3f96ba0e49d8d4fbb862fad68dee37eea8bd7b17abbf0f"
+    },
+    {
+      "path": "assets/temperature.png",
+      "bytes": 25833,
+      "sha256": "e057c7261ae8ec411535a91838806fb9b4ba679444cbadec7b6528bc4871551f"
+    },
+    {
+      "path": "build.py",
+      "bytes": 16302,
+      "sha256": "7e55ec8170581c3bb4b59e0e34153c14860839553dbc62a4b8c6d5b28350837c"
+    },
+    {
+      "path": "chapter-05.html",
+      "bytes": 3499985,
+      "sha256": "91d7cc014a4ac933a720f3a47edd211402f7a63731a93754547764ee6a29ad0c"
+    },
+    {
+      "path": "chapter05_example.py",
+      "bytes": 1265,
+      "sha256": "1a1e6ddc73f8038d0956f6ea9d7803901ebdbd1161917ab0d12ce529b9134d9a"
+    },
+    {
+      "path": "chapter05_pytorch.py",
+      "bytes": 5337,
+      "sha256": "6dab408fdf73873afc82235700730a84b98a55a92f3c76025dad8d1d43ce5cc3"
+    },
+    {
+      "path": "chapter05_starter.ipynb",
+      "bytes": 6021,
+      "sha256": "aaf7634101a6aa31a7c04448d5f37172ef96eec2594b8de7282685555c1bd649"
+    },
+    {
+      "path": "chapter05_teacher.ipynb",
+      "bytes": 14935,
+      "sha256": "f8192a2366e8b0844a1716837e0a01c0d28a69d87a2c97f6e7b58f39872cd2b4"
+    },
+    {
+      "path": "content.py",
+      "bytes": 28043,
+      "sha256": "5edd6cf37ad93a0f063edb845a7b9de60c32e84e671eeb42624dd77f62db1d1a"
+    },
+    {
+      "path": "data.js",
+      "bytes": 287064,
+      "sha256": "3529b24b3071dfe749abbd272ab79d06cde87b9fd0dd0d42a5f0ef1ddd1ae3a0"
+    },
+    {
+      "path": "labs.js",
+      "bytes": 23649,
+      "sha256": "8b6456bb962e8810dc0752dfc75299a28fb84df61a2e1c8f994dac80b237d15e"
+    },
+    {
+      "path": "make_assets.py",
+      "bytes": 6210,
+      "sha256": "12a1f980348c3c8dfea1ebfd6836eb0404e41f24417e97eca23c7e8a195a1a5a"
+    },
+    {
+      "path": "make_notebooks.py",
+      "bytes": 7175,
+      "sha256": "ba17a0f0e25e248b0ad8481f7c8603a8492cea37aa5e1d725f949d3d4b68f586"
+    },
+    {
+      "path": "math-format.json",
+      "bytes": 177,
+      "sha256": "fd8e322bed5dc5ed88005925473834f43a5de3bb72a0bf9a711d6183c451e3e1"
+    },
+    {
+      "path": "notebook-validation.txt",
+      "bytes": 87,
+      "sha256": "82cf3da84d6051e7d4846313d1515ccba47586bfb110322b450cb29b4fc1e5af"
+    },
+    {
+      "path": "practice.py",
+      "bytes": 17937,
+      "sha256": "55b5860f2cdd20f4b2f50891cc3edf1920e4b4d78836d20d9ecb1f7262779837"
+    },
+    {
+      "path": "preview-calibration.png",
+      "bytes": 90742,
+      "sha256": "0a51d88563d8fba569d134077fea6828990de11c52354eab44315143ef4de6ec"
+    },
+    {
+      "path": "preview-covariance.png",
+      "bytes": 79975,
+      "sha256": "5bdbdbbc0997d652875c7f7ca273b590f87286a32b2965fe35aeb9dbbe1ee8cd"
+    },
+    {
+      "path": "preview-desktop.png",
+      "bytes": 277084,
+      "sha256": "90a1c6f2597a2715fbcc4ab233fe766e7b9cf1866b3ec28d1281fdec4ff69a52"
+    },
+    {
+      "path": "preview-jacobian.png",
+      "bytes": 71496,
+      "sha256": "0f05f68891a215ce8c5dfcc68d564e7c67224605d69e8226f13898988a56fcee"
+    },
+    {
+      "path": "preview-mobile.png",
+      "bytes": 104039,
+      "sha256": "f37f0569cd5783113a3488563342a72335177f7f017cd9faadd6aff8731b7b63"
+    },
+    {
+      "path": "preview-real-digit.png",
+      "bytes": 70877,
+      "sha256": "c45c8a6e478a2f11ce225faa73f0c43faf40472a2887dbd27435f2c7fa8afd27"
+    },
+    {
+      "path": "preview-variance.png",
+      "bytes": 71840,
+      "sha256": "8542f796a982c049d2594ee94866aa8e8f0023abdba3f6a54cbba33a3e3f0182"
+    },
+    {
+      "path": "python-results.txt",
+      "bytes": 134,
+      "sha256": "ac1b7d0c2516cc61c6a19c3eb9c7d5057c27bb7f324aa937fc03501c7911fc31"
+    },
+    {
+      "path": "pytorch-results.json",
+      "bytes": 217524,
+      "sha256": "41820dc9e582d6d5558084768b8a016df00bf8fc7c873eedc03a2cbefd1a9a2a"
+    },
+    {
+      "path": "real-data-report.json",
+      "bytes": 3250,
+      "sha256": "ea4b71ea195e0d54eef5d5fee3647948e2883a358d8ceb1c2344930cc7013ddf"
+    },
+    {
+      "path": "runtime-validation.json",
+      "bytes": 662,
+      "sha256": "3d67f70ecd7dbc96e5230681b9fbbf7f158e5312ad49898268be7299d926407e"
+    },
+    {
+      "path": "style.css",
+      "bytes": 7414,
+      "sha256": "b7f56b1b8b76a5dc059ca01294f5e4595583d1a1edf9f627b4d61a0d9a5ce506"
+    },
+    {
+      "path": "terms.js",
+      "bytes": 5719,
+      "sha256": "34f0ba0c4d0531fbd04a7edd67212aaecab234cd2b3f7ed5ea889ea907631d42"
+    },
+    {
+      "path": "test-results.json",
+      "bytes": 49816,
+      "sha256": "7134432e8d7113871e13b371a693e0a0e18cf6f21f62d56576c5d31cc8a74ff6"
+    },
+    {
+      "path": "test_browser.py",
+      "bytes": 9059,
+      "sha256": "a8eb535f082b7940a633421713f8c5c10147ed1869a4f62f236b1a816189cc66"
+    },
+    {
+      "path": "ui.js",
+      "bytes": 6369,
+      "sha256": "83a834ddb8045ef3f062b35546286885043c18450099b6f884fb832903c933b7"
+    }
+  ]
+}

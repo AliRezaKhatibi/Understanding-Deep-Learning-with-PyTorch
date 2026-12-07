@@ -40,6 +40,14 @@ All 35 ZIP entries passed CRC32 and size checks, and all 34 manifest-listed file
 
 All 52 archive entries passed size and CRC32 checks, and all 51 manifest-listed files passed SHA-256 verification during import. The supplied 450 browser checks used injected HTML and were not independently rerun during import. Download the standalone HTML and open it locally; see the chapter README for runtime limitations.
 
+## Chapter 05 — Loss Functions
+
+**Session 05 — v1.0.0 FINAL.** [Complete extracted package](chapter-05/) — 34 sections, 68 interactive labs, 34 worked examples, 72 exercises, 40 quiz items, 48 flashcards, ten original GIFs and 24 recorded CPU PyTorch runs on three datasets.
+
+[Standalone HTML](chapter-05/chapter-05.html) · [Session README](chapter-05/README.md) · [Student notebook](chapter-05/chapter05_starter.ipynb) · [Teacher notebook](chapter-05/chapter05_teacher.ipynb) · [Manifest](chapter-05/manifest.json) · [Included browser test report](chapter-05/test-results.json) · [Import and attribution report](chapter-05-import.md).
+
+All 61 ZIP entries passed CRC and size checks, all 60 manifest-listed files passed SHA-256 verification, and the proposed Git tree references all 61 expected blob identities. The supplied 710 browser checks used injected HTML and were not independently rerun during import. The standalone HTML is designed for local use; direct file opening and other browser limitations are documented in the chapter README.
+
 ### Acceptance checklist
 
 - Preserve the original lesson and exercises; distinguish supplemental material.
