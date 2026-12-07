@@ -1,0 +1,6 @@
+{
+  "engine": "native MathML",
+  "block_count": 31,
+  "direction": "ltr",
+  "note": "31 display equations use native MathML. Short inline symbolic shorthand and code remain text."
+}

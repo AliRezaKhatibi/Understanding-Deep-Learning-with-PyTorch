@@ -1,0 +1,1 @@
+Teacher executed; starter schema validated (intentional TODOs).

@@ -32,6 +32,14 @@ All 30 ZIP entries passed size and CRC32 checks; all 29 manifest-listed files pa
 
 All 35 ZIP entries passed CRC32 and size checks, and all 34 manifest-listed files passed SHA-256 verification. The supplied 185/185 browser checks were not independently rerun during import. Open the downloaded HTML locally.
 
+## Chapter 04 — Deep Neural Networks
+
+**Session 04 — v1.2.0 FINAL.** [Complete extracted package](chapter-04/) — 24 sections, 52 interactive labs, 26 worked examples, 52 exercises, 26 quiz items, 32 flashcards and eight original GIFs.
+
+[Standalone HTML](chapter-04/chapter-04.html) · [Session README](chapter-04/README.md) · [Student notebook](chapter-04/chapter04_starter.ipynb) · [Teacher notebook](chapter-04/chapter04_teacher.ipynb) · [Manifest](chapter-04/manifest.json) · [Included browser test report](chapter-04/test-results.json) · [Import report](chapter-04-import.md).
+
+All 52 archive entries passed size and CRC32 checks, and all 51 manifest-listed files passed SHA-256 verification during import. The supplied 450 browser checks used injected HTML and were not independently rerun during import. Download the standalone HTML and open it locally; see the chapter README for runtime limitations.
+
 ### Acceptance checklist
 
 - Preserve the original lesson and exercises; distinguish supplemental material.
