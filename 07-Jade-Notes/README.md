@@ -26,4 +26,4 @@
 
 ## Persian interactive lessons
 
-[Interactive course index](Interactive-HTML/README.md) · [Chapter 01](Interactive-HTML/chapter-01/) · [Chapter 02](Interactive-HTML/chapter-02/).
+[Interactive course index](Interactive-HTML/README.md) · [Chapter 01](Interactive-HTML/chapter-01/) · [Chapter 02](Interactive-HTML/chapter-02/) · [Chapter 03](Interactive-HTML/chapter-03/).

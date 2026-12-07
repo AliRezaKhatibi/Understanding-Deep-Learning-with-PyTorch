@@ -1,0 +1,12 @@
+{
+  "train": 1347,
+  "test": 450,
+  "correct": 433,
+  "accuracy": 0.9622222222222222,
+  "parameters": 1810,
+  "initial_loss": 2.3228695392608643,
+  "final_loss": 0.039284005761146545,
+  "epochs": 160,
+  "device": "cpu",
+  "seed": 42
+}
