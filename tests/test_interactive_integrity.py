@@ -23,7 +23,7 @@ def test_interactive_chapter_navigation():
     brand = "\u0622\u06a9\u0627\u062f\u0645\u06cc \u0631\u0648\u06cc\u0634 AI"
     index = (INTERACTIVE / "README.md").read_text(encoding="utf-8")
     main = (ROOT / "README.md").read_text(encoding="utf-8")
-    for number in ("01", "02", "03", "04"):
+    for number in ("01", "02", "03", "04", "05"):
         folder = INTERACTIVE / f"chapter-{number}"
         page = folder / f"chapter-{number}.html"
         assert brand in page.read_text(encoding="utf-8")
@@ -58,6 +58,25 @@ def test_chapter04_archive_integrity():
     paths = {item["path"] for item in entries}
     assert len(paths) == len(entries)
     assert "chapter-04.html" in paths
+    for item in entries:
+        name = item["path"]
+        path = chapter / name
+        assert path.resolve().is_relative_to(chapter.resolve()), name
+        data = path.read_bytes()
+        assert len(data) == item["bytes"], name
+        assert hashlib.sha256(data).hexdigest() == item["sha256"], name
+
+
+def test_chapter05_archive_integrity():
+    chapter = INTERACTIVE / "chapter-05"
+    manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["chapter"] == 5
+    assert manifest["version"] == "1.0.0"
+    entries = manifest["files"]
+    assert len(entries) == 60
+    paths = {item["path"] for item in entries}
+    assert len(paths) == len(entries)
+    assert {"chapter-05.html", "math-format.json", "test-results.json"} <= paths
     for item in entries:
         name = item["path"]
         path = chapter / name

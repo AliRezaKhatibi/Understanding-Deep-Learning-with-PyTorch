@@ -1,0 +1,2848 @@
+{
+  "passed": 710,
+  "total": 710,
+  "checks": [
+    {
+      "name": "MathML structure 1",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 2",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 3",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 4",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 5",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 6",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 7",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 8",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 9",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 10",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 11",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 12",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 13",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 14",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 15",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 16",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 17",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 18",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 19",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 20",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 21",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 22",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 23",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 24",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 25",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 26",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 27",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 28",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 29",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 30",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 31",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 32",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 33",
+      "passed": true
+    },
+    {
+      "name": "MathML structure 34",
+      "passed": true
+    },
+    {
+      "name": "all 34 sections",
+      "passed": true
+    },
+    {
+      "name": "68 labs",
+      "passed": true
+    },
+    {
+      "name": "72 exercises",
+      "passed": true
+    },
+    {
+      "name": "40 quiz questions",
+      "passed": true
+    },
+    {
+      "name": "no external scripts or styles",
+      "passed": true
+    },
+    {
+      "name": "no white robot",
+      "passed": true
+    },
+    {
+      "name": "offline injected exact HTML",
+      "passed": true
+    },
+    {
+      "name": "rendered all labs",
+      "passed": true
+    },
+    {
+      "name": "conditional defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "conditional min min",
+      "passed": true
+    },
+    {
+      "name": "conditional max max",
+      "passed": true
+    },
+    {
+      "name": "conditional min max",
+      "passed": true
+    },
+    {
+      "name": "conditional max min",
+      "passed": true
+    },
+    {
+      "name": "conditional reset",
+      "passed": true
+    },
+    {
+      "name": "conditional expand",
+      "passed": true
+    },
+    {
+      "name": "conditional collapse",
+      "passed": true
+    },
+    {
+      "name": "same-mean defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "same-mean min min",
+      "passed": true
+    },
+    {
+      "name": "same-mean max max",
+      "passed": true
+    },
+    {
+      "name": "same-mean min max",
+      "passed": true
+    },
+    {
+      "name": "same-mean max min",
+      "passed": true
+    },
+    {
+      "name": "same-mean reset",
+      "passed": true
+    },
+    {
+      "name": "same-mean expand",
+      "passed": true
+    },
+    {
+      "name": "same-mean collapse",
+      "passed": true
+    },
+    {
+      "name": "uniform defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "uniform min min",
+      "passed": true
+    },
+    {
+      "name": "uniform max max",
+      "passed": true
+    },
+    {
+      "name": "uniform min max",
+      "passed": true
+    },
+    {
+      "name": "uniform max min",
+      "passed": true
+    },
+    {
+      "name": "uniform reset",
+      "passed": true
+    },
+    {
+      "name": "uniform expand",
+      "passed": true
+    },
+    {
+      "name": "uniform collapse",
+      "passed": true
+    },
+    {
+      "name": "cdf defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "cdf min min",
+      "passed": true
+    },
+    {
+      "name": "cdf max max",
+      "passed": true
+    },
+    {
+      "name": "cdf min max",
+      "passed": true
+    },
+    {
+      "name": "cdf max min",
+      "passed": true
+    },
+    {
+      "name": "cdf reset",
+      "passed": true
+    },
+    {
+      "name": "cdf expand",
+      "passed": true
+    },
+    {
+      "name": "cdf collapse",
+      "passed": true
+    },
+    {
+      "name": "likelihood defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "likelihood min min",
+      "passed": true
+    },
+    {
+      "name": "likelihood max max",
+      "passed": true
+    },
+    {
+      "name": "likelihood min max",
+      "passed": true
+    },
+    {
+      "name": "likelihood max min",
+      "passed": true
+    },
+    {
+      "name": "likelihood reset",
+      "passed": true
+    },
+    {
+      "name": "likelihood expand",
+      "passed": true
+    },
+    {
+      "name": "likelihood collapse",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss min min",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss max max",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss min max",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss max min",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss reset",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss expand",
+      "passed": true
+    },
+    {
+      "name": "likelihood-gauss collapse",
+      "passed": true
+    },
+    {
+      "name": "underflow defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "underflow min min",
+      "passed": true
+    },
+    {
+      "name": "underflow max max",
+      "passed": true
+    },
+    {
+      "name": "underflow min max",
+      "passed": true
+    },
+    {
+      "name": "underflow max min",
+      "passed": true
+    },
+    {
+      "name": "underflow reset",
+      "passed": true
+    },
+    {
+      "name": "underflow expand",
+      "passed": true
+    },
+    {
+      "name": "underflow collapse",
+      "passed": true
+    },
+    {
+      "name": "nll-sum defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "nll-sum min min",
+      "passed": true
+    },
+    {
+      "name": "nll-sum max max",
+      "passed": true
+    },
+    {
+      "name": "nll-sum min max",
+      "passed": true
+    },
+    {
+      "name": "nll-sum max min",
+      "passed": true
+    },
+    {
+      "name": "nll-sum reset",
+      "passed": true
+    },
+    {
+      "name": "nll-sum expand",
+      "passed": true
+    },
+    {
+      "name": "nll-sum collapse",
+      "passed": true
+    },
+    {
+      "name": "positive defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "positive min min",
+      "passed": true
+    },
+    {
+      "name": "positive max max",
+      "passed": true
+    },
+    {
+      "name": "positive min max",
+      "passed": true
+    },
+    {
+      "name": "positive max min",
+      "passed": true
+    },
+    {
+      "name": "positive reset",
+      "passed": true
+    },
+    {
+      "name": "positive expand",
+      "passed": true
+    },
+    {
+      "name": "positive collapse",
+      "passed": true
+    },
+    {
+      "name": "parameter defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "parameter min min",
+      "passed": true
+    },
+    {
+      "name": "parameter max max",
+      "passed": true
+    },
+    {
+      "name": "parameter min max",
+      "passed": true
+    },
+    {
+      "name": "parameter max min",
+      "passed": true
+    },
+    {
+      "name": "parameter reset",
+      "passed": true
+    },
+    {
+      "name": "parameter expand",
+      "passed": true
+    },
+    {
+      "name": "parameter collapse",
+      "passed": true
+    },
+    {
+      "name": "gaussian defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "gaussian min min",
+      "passed": true
+    },
+    {
+      "name": "gaussian max max",
+      "passed": true
+    },
+    {
+      "name": "gaussian min max",
+      "passed": true
+    },
+    {
+      "name": "gaussian max min",
+      "passed": true
+    },
+    {
+      "name": "gaussian reset",
+      "passed": true
+    },
+    {
+      "name": "gaussian expand",
+      "passed": true
+    },
+    {
+      "name": "gaussian collapse",
+      "passed": true
+    },
+    {
+      "name": "normal-nll defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "normal-nll min min",
+      "passed": true
+    },
+    {
+      "name": "normal-nll max max",
+      "passed": true
+    },
+    {
+      "name": "normal-nll min max",
+      "passed": true
+    },
+    {
+      "name": "normal-nll max min",
+      "passed": true
+    },
+    {
+      "name": "normal-nll reset",
+      "passed": true
+    },
+    {
+      "name": "normal-nll expand",
+      "passed": true
+    },
+    {
+      "name": "normal-nll collapse",
+      "passed": true
+    },
+    {
+      "name": "mse-nll defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "mse-nll min min",
+      "passed": true
+    },
+    {
+      "name": "mse-nll max max",
+      "passed": true
+    },
+    {
+      "name": "mse-nll min max",
+      "passed": true
+    },
+    {
+      "name": "mse-nll max min",
+      "passed": true
+    },
+    {
+      "name": "mse-nll reset",
+      "passed": true
+    },
+    {
+      "name": "mse-nll expand",
+      "passed": true
+    },
+    {
+      "name": "mse-nll collapse",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight min min",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight max max",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight min max",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight max min",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight reset",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight expand",
+      "passed": true
+    },
+    {
+      "name": "sigma-weight collapse",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient min min",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient max max",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient min max",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient max min",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient reset",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient expand",
+      "passed": true
+    },
+    {
+      "name": "mse-gradient collapse",
+      "passed": true
+    },
+    {
+      "name": "gd defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "gd min min",
+      "passed": true
+    },
+    {
+      "name": "gd max max",
+      "passed": true
+    },
+    {
+      "name": "gd min max",
+      "passed": true
+    },
+    {
+      "name": "gd max min",
+      "passed": true
+    },
+    {
+      "name": "gd reset",
+      "passed": true
+    },
+    {
+      "name": "gd expand",
+      "passed": true
+    },
+    {
+      "name": "gd collapse",
+      "passed": true
+    },
+    {
+      "name": "hetero defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "hetero min min",
+      "passed": true
+    },
+    {
+      "name": "hetero max max",
+      "passed": true
+    },
+    {
+      "name": "hetero min max",
+      "passed": true
+    },
+    {
+      "name": "hetero max min",
+      "passed": true
+    },
+    {
+      "name": "hetero reset",
+      "passed": true
+    },
+    {
+      "name": "hetero expand",
+      "passed": true
+    },
+    {
+      "name": "hetero collapse",
+      "passed": true
+    },
+    {
+      "name": "interval defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "interval min min",
+      "passed": true
+    },
+    {
+      "name": "interval max max",
+      "passed": true
+    },
+    {
+      "name": "interval min max",
+      "passed": true
+    },
+    {
+      "name": "interval max min",
+      "passed": true
+    },
+    {
+      "name": "interval reset",
+      "passed": true
+    },
+    {
+      "name": "interval expand",
+      "passed": true
+    },
+    {
+      "name": "interval collapse",
+      "passed": true
+    },
+    {
+      "name": "laplace defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "laplace min min",
+      "passed": true
+    },
+    {
+      "name": "laplace max max",
+      "passed": true
+    },
+    {
+      "name": "laplace min max",
+      "passed": true
+    },
+    {
+      "name": "laplace max min",
+      "passed": true
+    },
+    {
+      "name": "laplace reset",
+      "passed": true
+    },
+    {
+      "name": "laplace expand",
+      "passed": true
+    },
+    {
+      "name": "laplace collapse",
+      "passed": true
+    },
+    {
+      "name": "outlier defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "outlier min min",
+      "passed": true
+    },
+    {
+      "name": "outlier max max",
+      "passed": true
+    },
+    {
+      "name": "outlier min max",
+      "passed": true
+    },
+    {
+      "name": "outlier max min",
+      "passed": true
+    },
+    {
+      "name": "outlier reset",
+      "passed": true
+    },
+    {
+      "name": "outlier expand",
+      "passed": true
+    },
+    {
+      "name": "outlier collapse",
+      "passed": true
+    },
+    {
+      "name": "huber defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "huber min min",
+      "passed": true
+    },
+    {
+      "name": "huber max max",
+      "passed": true
+    },
+    {
+      "name": "huber min max",
+      "passed": true
+    },
+    {
+      "name": "huber max min",
+      "passed": true
+    },
+    {
+      "name": "huber reset",
+      "passed": true
+    },
+    {
+      "name": "huber expand",
+      "passed": true
+    },
+    {
+      "name": "huber collapse",
+      "passed": true
+    },
+    {
+      "name": "huber-grad defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "huber-grad min min",
+      "passed": true
+    },
+    {
+      "name": "huber-grad max max",
+      "passed": true
+    },
+    {
+      "name": "huber-grad min max",
+      "passed": true
+    },
+    {
+      "name": "huber-grad max min",
+      "passed": true
+    },
+    {
+      "name": "huber-grad reset",
+      "passed": true
+    },
+    {
+      "name": "huber-grad expand",
+      "passed": true
+    },
+    {
+      "name": "huber-grad collapse",
+      "passed": true
+    },
+    {
+      "name": "bernoulli defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "bernoulli min min",
+      "passed": true
+    },
+    {
+      "name": "bernoulli max max",
+      "passed": true
+    },
+    {
+      "name": "bernoulli min max",
+      "passed": true
+    },
+    {
+      "name": "bernoulli max min",
+      "passed": true
+    },
+    {
+      "name": "bernoulli reset",
+      "passed": true
+    },
+    {
+      "name": "bernoulli expand",
+      "passed": true
+    },
+    {
+      "name": "bernoulli collapse",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk min min",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk max max",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk min max",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk max min",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk reset",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk expand",
+      "passed": true
+    },
+    {
+      "name": "bernoulli-risk collapse",
+      "passed": true
+    },
+    {
+      "name": "sigmoid defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "sigmoid min min",
+      "passed": true
+    },
+    {
+      "name": "sigmoid max max",
+      "passed": true
+    },
+    {
+      "name": "sigmoid min max",
+      "passed": true
+    },
+    {
+      "name": "sigmoid max min",
+      "passed": true
+    },
+    {
+      "name": "sigmoid reset",
+      "passed": true
+    },
+    {
+      "name": "sigmoid expand",
+      "passed": true
+    },
+    {
+      "name": "sigmoid collapse",
+      "passed": true
+    },
+    {
+      "name": "odds defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "odds min min",
+      "passed": true
+    },
+    {
+      "name": "odds max max",
+      "passed": true
+    },
+    {
+      "name": "odds min max",
+      "passed": true
+    },
+    {
+      "name": "odds max min",
+      "passed": true
+    },
+    {
+      "name": "odds reset",
+      "passed": true
+    },
+    {
+      "name": "odds expand",
+      "passed": true
+    },
+    {
+      "name": "odds collapse",
+      "passed": true
+    },
+    {
+      "name": "bce-prob defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "bce-prob min min",
+      "passed": true
+    },
+    {
+      "name": "bce-prob max max",
+      "passed": true
+    },
+    {
+      "name": "bce-prob min max",
+      "passed": true
+    },
+    {
+      "name": "bce-prob max min",
+      "passed": true
+    },
+    {
+      "name": "bce-prob reset",
+      "passed": true
+    },
+    {
+      "name": "bce-prob expand",
+      "passed": true
+    },
+    {
+      "name": "bce-prob collapse",
+      "passed": true
+    },
+    {
+      "name": "bce-logit defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "bce-logit min min",
+      "passed": true
+    },
+    {
+      "name": "bce-logit max max",
+      "passed": true
+    },
+    {
+      "name": "bce-logit min max",
+      "passed": true
+    },
+    {
+      "name": "bce-logit max min",
+      "passed": true
+    },
+    {
+      "name": "bce-logit reset",
+      "passed": true
+    },
+    {
+      "name": "bce-logit expand",
+      "passed": true
+    },
+    {
+      "name": "bce-logit collapse",
+      "passed": true
+    },
+    {
+      "name": "stable-bce defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "stable-bce min min",
+      "passed": true
+    },
+    {
+      "name": "stable-bce max max",
+      "passed": true
+    },
+    {
+      "name": "stable-bce min max",
+      "passed": true
+    },
+    {
+      "name": "stable-bce max min",
+      "passed": true
+    },
+    {
+      "name": "stable-bce reset",
+      "passed": true
+    },
+    {
+      "name": "stable-bce expand",
+      "passed": true
+    },
+    {
+      "name": "stable-bce collapse",
+      "passed": true
+    },
+    {
+      "name": "grad-bce defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "grad-bce min min",
+      "passed": true
+    },
+    {
+      "name": "grad-bce max max",
+      "passed": true
+    },
+    {
+      "name": "grad-bce min max",
+      "passed": true
+    },
+    {
+      "name": "grad-bce max min",
+      "passed": true
+    },
+    {
+      "name": "grad-bce reset",
+      "passed": true
+    },
+    {
+      "name": "grad-bce expand",
+      "passed": true
+    },
+    {
+      "name": "grad-bce collapse",
+      "passed": true
+    },
+    {
+      "name": "decision defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "decision min min",
+      "passed": true
+    },
+    {
+      "name": "decision max max",
+      "passed": true
+    },
+    {
+      "name": "decision min max",
+      "passed": true
+    },
+    {
+      "name": "decision max min",
+      "passed": true
+    },
+    {
+      "name": "decision reset",
+      "passed": true
+    },
+    {
+      "name": "decision expand",
+      "passed": true
+    },
+    {
+      "name": "decision collapse",
+      "passed": true
+    },
+    {
+      "name": "threshold defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "threshold min min",
+      "passed": true
+    },
+    {
+      "name": "threshold max max",
+      "passed": true
+    },
+    {
+      "name": "threshold min max",
+      "passed": true
+    },
+    {
+      "name": "threshold max min",
+      "passed": true
+    },
+    {
+      "name": "threshold reset",
+      "passed": true
+    },
+    {
+      "name": "threshold expand",
+      "passed": true
+    },
+    {
+      "name": "threshold collapse",
+      "passed": true
+    },
+    {
+      "name": "categorical defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "categorical min min",
+      "passed": true
+    },
+    {
+      "name": "categorical max max",
+      "passed": true
+    },
+    {
+      "name": "categorical min max",
+      "passed": true
+    },
+    {
+      "name": "categorical max min",
+      "passed": true
+    },
+    {
+      "name": "categorical reset",
+      "passed": true
+    },
+    {
+      "name": "categorical expand",
+      "passed": true
+    },
+    {
+      "name": "categorical collapse",
+      "passed": true
+    },
+    {
+      "name": "simplex defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "simplex min min",
+      "passed": true
+    },
+    {
+      "name": "simplex max max",
+      "passed": true
+    },
+    {
+      "name": "simplex min max",
+      "passed": true
+    },
+    {
+      "name": "simplex max min",
+      "passed": true
+    },
+    {
+      "name": "simplex reset",
+      "passed": true
+    },
+    {
+      "name": "simplex expand",
+      "passed": true
+    },
+    {
+      "name": "simplex collapse",
+      "passed": true
+    },
+    {
+      "name": "softmax defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "softmax min min",
+      "passed": true
+    },
+    {
+      "name": "softmax max max",
+      "passed": true
+    },
+    {
+      "name": "softmax min max",
+      "passed": true
+    },
+    {
+      "name": "softmax max min",
+      "passed": true
+    },
+    {
+      "name": "softmax reset",
+      "passed": true
+    },
+    {
+      "name": "softmax expand",
+      "passed": true
+    },
+    {
+      "name": "softmax collapse",
+      "passed": true
+    },
+    {
+      "name": "shift defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "shift min min",
+      "passed": true
+    },
+    {
+      "name": "shift max max",
+      "passed": true
+    },
+    {
+      "name": "shift min max",
+      "passed": true
+    },
+    {
+      "name": "shift max min",
+      "passed": true
+    },
+    {
+      "name": "shift reset",
+      "passed": true
+    },
+    {
+      "name": "shift expand",
+      "passed": true
+    },
+    {
+      "name": "shift collapse",
+      "passed": true
+    },
+    {
+      "name": "lse defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "lse min min",
+      "passed": true
+    },
+    {
+      "name": "lse max max",
+      "passed": true
+    },
+    {
+      "name": "lse min max",
+      "passed": true
+    },
+    {
+      "name": "lse max min",
+      "passed": true
+    },
+    {
+      "name": "lse reset",
+      "passed": true
+    },
+    {
+      "name": "lse expand",
+      "passed": true
+    },
+    {
+      "name": "lse collapse",
+      "passed": true
+    },
+    {
+      "name": "overflow defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "overflow min min",
+      "passed": true
+    },
+    {
+      "name": "overflow max max",
+      "passed": true
+    },
+    {
+      "name": "overflow min max",
+      "passed": true
+    },
+    {
+      "name": "overflow max min",
+      "passed": true
+    },
+    {
+      "name": "overflow reset",
+      "passed": true
+    },
+    {
+      "name": "overflow expand",
+      "passed": true
+    },
+    {
+      "name": "overflow collapse",
+      "passed": true
+    },
+    {
+      "name": "ce-class defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "ce-class min min",
+      "passed": true
+    },
+    {
+      "name": "ce-class max max",
+      "passed": true
+    },
+    {
+      "name": "ce-class min max",
+      "passed": true
+    },
+    {
+      "name": "ce-class max min",
+      "passed": true
+    },
+    {
+      "name": "ce-class reset",
+      "passed": true
+    },
+    {
+      "name": "ce-class expand",
+      "passed": true
+    },
+    {
+      "name": "ce-class collapse",
+      "passed": true
+    },
+    {
+      "name": "ce-rank defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "ce-rank min min",
+      "passed": true
+    },
+    {
+      "name": "ce-rank max max",
+      "passed": true
+    },
+    {
+      "name": "ce-rank min max",
+      "passed": true
+    },
+    {
+      "name": "ce-rank max min",
+      "passed": true
+    },
+    {
+      "name": "ce-rank reset",
+      "passed": true
+    },
+    {
+      "name": "ce-rank expand",
+      "passed": true
+    },
+    {
+      "name": "ce-rank collapse",
+      "passed": true
+    },
+    {
+      "name": "ce-grad defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "ce-grad min min",
+      "passed": true
+    },
+    {
+      "name": "ce-grad max max",
+      "passed": true
+    },
+    {
+      "name": "ce-grad min max",
+      "passed": true
+    },
+    {
+      "name": "ce-grad max min",
+      "passed": true
+    },
+    {
+      "name": "ce-grad reset",
+      "passed": true
+    },
+    {
+      "name": "ce-grad expand",
+      "passed": true
+    },
+    {
+      "name": "ce-grad collapse",
+      "passed": true
+    },
+    {
+      "name": "jacobian defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "jacobian min min",
+      "passed": true
+    },
+    {
+      "name": "jacobian max max",
+      "passed": true
+    },
+    {
+      "name": "jacobian min max",
+      "passed": true
+    },
+    {
+      "name": "jacobian max min",
+      "passed": true
+    },
+    {
+      "name": "jacobian reset",
+      "passed": true
+    },
+    {
+      "name": "jacobian expand",
+      "passed": true
+    },
+    {
+      "name": "jacobian collapse",
+      "passed": true
+    },
+    {
+      "name": "multilabel defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "multilabel min min",
+      "passed": true
+    },
+    {
+      "name": "multilabel max max",
+      "passed": true
+    },
+    {
+      "name": "multilabel min max",
+      "passed": true
+    },
+    {
+      "name": "multilabel max min",
+      "passed": true
+    },
+    {
+      "name": "multilabel reset",
+      "passed": true
+    },
+    {
+      "name": "multilabel expand",
+      "passed": true
+    },
+    {
+      "name": "multilabel collapse",
+      "passed": true
+    },
+    {
+      "name": "joint-label defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "joint-label min min",
+      "passed": true
+    },
+    {
+      "name": "joint-label max max",
+      "passed": true
+    },
+    {
+      "name": "joint-label min max",
+      "passed": true
+    },
+    {
+      "name": "joint-label max min",
+      "passed": true
+    },
+    {
+      "name": "joint-label reset",
+      "passed": true
+    },
+    {
+      "name": "joint-label expand",
+      "passed": true
+    },
+    {
+      "name": "joint-label collapse",
+      "passed": true
+    },
+    {
+      "name": "covariance defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "covariance min min",
+      "passed": true
+    },
+    {
+      "name": "covariance max max",
+      "passed": true
+    },
+    {
+      "name": "covariance min max",
+      "passed": true
+    },
+    {
+      "name": "covariance max min",
+      "passed": true
+    },
+    {
+      "name": "covariance reset",
+      "passed": true
+    },
+    {
+      "name": "covariance expand",
+      "passed": true
+    },
+    {
+      "name": "covariance collapse",
+      "passed": true
+    },
+    {
+      "name": "ellipse defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "ellipse min min",
+      "passed": true
+    },
+    {
+      "name": "ellipse max max",
+      "passed": true
+    },
+    {
+      "name": "ellipse min max",
+      "passed": true
+    },
+    {
+      "name": "ellipse max min",
+      "passed": true
+    },
+    {
+      "name": "ellipse reset",
+      "passed": true
+    },
+    {
+      "name": "ellipse expand",
+      "passed": true
+    },
+    {
+      "name": "ellipse collapse",
+      "passed": true
+    },
+    {
+      "name": "poisson defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "poisson min min",
+      "passed": true
+    },
+    {
+      "name": "poisson max max",
+      "passed": true
+    },
+    {
+      "name": "poisson min max",
+      "passed": true
+    },
+    {
+      "name": "poisson max min",
+      "passed": true
+    },
+    {
+      "name": "poisson reset",
+      "passed": true
+    },
+    {
+      "name": "poisson expand",
+      "passed": true
+    },
+    {
+      "name": "poisson collapse",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll min min",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll max max",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll min max",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll max min",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll reset",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll expand",
+      "passed": true
+    },
+    {
+      "name": "poisson-nll collapse",
+      "passed": true
+    },
+    {
+      "name": "mixture defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "mixture min min",
+      "passed": true
+    },
+    {
+      "name": "mixture max max",
+      "passed": true
+    },
+    {
+      "name": "mixture min max",
+      "passed": true
+    },
+    {
+      "name": "mixture max min",
+      "passed": true
+    },
+    {
+      "name": "mixture reset",
+      "passed": true
+    },
+    {
+      "name": "mixture expand",
+      "passed": true
+    },
+    {
+      "name": "mixture collapse",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll min min",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll max max",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll min max",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll max min",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll reset",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll expand",
+      "passed": true
+    },
+    {
+      "name": "mixture-nll collapse",
+      "passed": true
+    },
+    {
+      "name": "entropy defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "entropy min min",
+      "passed": true
+    },
+    {
+      "name": "entropy max max",
+      "passed": true
+    },
+    {
+      "name": "entropy min max",
+      "passed": true
+    },
+    {
+      "name": "entropy max min",
+      "passed": true
+    },
+    {
+      "name": "entropy reset",
+      "passed": true
+    },
+    {
+      "name": "entropy expand",
+      "passed": true
+    },
+    {
+      "name": "entropy collapse",
+      "passed": true
+    },
+    {
+      "name": "kl defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "kl min min",
+      "passed": true
+    },
+    {
+      "name": "kl max max",
+      "passed": true
+    },
+    {
+      "name": "kl min max",
+      "passed": true
+    },
+    {
+      "name": "kl max min",
+      "passed": true
+    },
+    {
+      "name": "kl reset",
+      "passed": true
+    },
+    {
+      "name": "kl expand",
+      "passed": true
+    },
+    {
+      "name": "kl collapse",
+      "passed": true
+    },
+    {
+      "name": "focal defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "focal min min",
+      "passed": true
+    },
+    {
+      "name": "focal max max",
+      "passed": true
+    },
+    {
+      "name": "focal min max",
+      "passed": true
+    },
+    {
+      "name": "focal max min",
+      "passed": true
+    },
+    {
+      "name": "focal reset",
+      "passed": true
+    },
+    {
+      "name": "focal expand",
+      "passed": true
+    },
+    {
+      "name": "focal collapse",
+      "passed": true
+    },
+    {
+      "name": "imbalance defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "imbalance min min",
+      "passed": true
+    },
+    {
+      "name": "imbalance max max",
+      "passed": true
+    },
+    {
+      "name": "imbalance min max",
+      "passed": true
+    },
+    {
+      "name": "imbalance max min",
+      "passed": true
+    },
+    {
+      "name": "imbalance reset",
+      "passed": true
+    },
+    {
+      "name": "imbalance expand",
+      "passed": true
+    },
+    {
+      "name": "imbalance collapse",
+      "passed": true
+    },
+    {
+      "name": "smoothing defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "smoothing min min",
+      "passed": true
+    },
+    {
+      "name": "smoothing max max",
+      "passed": true
+    },
+    {
+      "name": "smoothing min max",
+      "passed": true
+    },
+    {
+      "name": "smoothing max min",
+      "passed": true
+    },
+    {
+      "name": "smoothing reset",
+      "passed": true
+    },
+    {
+      "name": "smoothing expand",
+      "passed": true
+    },
+    {
+      "name": "smoothing collapse",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk min min",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk max max",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk min max",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk max min",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk reset",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk expand",
+      "passed": true
+    },
+    {
+      "name": "smooth-risk collapse",
+      "passed": true
+    },
+    {
+      "name": "temperature defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "temperature min min",
+      "passed": true
+    },
+    {
+      "name": "temperature max max",
+      "passed": true
+    },
+    {
+      "name": "temperature min max",
+      "passed": true
+    },
+    {
+      "name": "temperature max min",
+      "passed": true
+    },
+    {
+      "name": "temperature reset",
+      "passed": true
+    },
+    {
+      "name": "temperature expand",
+      "passed": true
+    },
+    {
+      "name": "temperature collapse",
+      "passed": true
+    },
+    {
+      "name": "reliability defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "reliability min min",
+      "passed": true
+    },
+    {
+      "name": "reliability max max",
+      "passed": true
+    },
+    {
+      "name": "reliability min max",
+      "passed": true
+    },
+    {
+      "name": "reliability max min",
+      "passed": true
+    },
+    {
+      "name": "reliability reset",
+      "passed": true
+    },
+    {
+      "name": "reliability expand",
+      "passed": true
+    },
+    {
+      "name": "reliability collapse",
+      "passed": true
+    },
+    {
+      "name": "brier defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "brier min min",
+      "passed": true
+    },
+    {
+      "name": "brier max max",
+      "passed": true
+    },
+    {
+      "name": "brier min max",
+      "passed": true
+    },
+    {
+      "name": "brier max min",
+      "passed": true
+    },
+    {
+      "name": "brier reset",
+      "passed": true
+    },
+    {
+      "name": "brier expand",
+      "passed": true
+    },
+    {
+      "name": "brier collapse",
+      "passed": true
+    },
+    {
+      "name": "same-acc defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "same-acc min min",
+      "passed": true
+    },
+    {
+      "name": "same-acc max max",
+      "passed": true
+    },
+    {
+      "name": "same-acc min max",
+      "passed": true
+    },
+    {
+      "name": "same-acc max min",
+      "passed": true
+    },
+    {
+      "name": "same-acc reset",
+      "passed": true
+    },
+    {
+      "name": "same-acc expand",
+      "passed": true
+    },
+    {
+      "name": "same-acc collapse",
+      "passed": true
+    },
+    {
+      "name": "digit defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "digit min min",
+      "passed": true
+    },
+    {
+      "name": "digit max max",
+      "passed": true
+    },
+    {
+      "name": "digit min max",
+      "passed": true
+    },
+    {
+      "name": "digit max min",
+      "passed": true
+    },
+    {
+      "name": "digit reset",
+      "passed": true
+    },
+    {
+      "name": "digit expand",
+      "passed": true
+    },
+    {
+      "name": "digit collapse",
+      "passed": true
+    },
+    {
+      "name": "real-models defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "real-models min min",
+      "passed": true
+    },
+    {
+      "name": "real-models max max",
+      "passed": true
+    },
+    {
+      "name": "real-models min max",
+      "passed": true
+    },
+    {
+      "name": "real-models max min",
+      "passed": true
+    },
+    {
+      "name": "real-models reset",
+      "passed": true
+    },
+    {
+      "name": "real-models expand",
+      "passed": true
+    },
+    {
+      "name": "real-models collapse",
+      "passed": true
+    },
+    {
+      "name": "real-reg defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "real-reg min min",
+      "passed": true
+    },
+    {
+      "name": "real-reg max max",
+      "passed": true
+    },
+    {
+      "name": "real-reg min max",
+      "passed": true
+    },
+    {
+      "name": "real-reg max min",
+      "passed": true
+    },
+    {
+      "name": "real-reg reset",
+      "passed": true
+    },
+    {
+      "name": "real-reg expand",
+      "passed": true
+    },
+    {
+      "name": "real-reg collapse",
+      "passed": true
+    },
+    {
+      "name": "real-binary defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "real-binary min min",
+      "passed": true
+    },
+    {
+      "name": "real-binary max max",
+      "passed": true
+    },
+    {
+      "name": "real-binary min max",
+      "passed": true
+    },
+    {
+      "name": "real-binary max min",
+      "passed": true
+    },
+    {
+      "name": "real-binary reset",
+      "passed": true
+    },
+    {
+      "name": "real-binary expand",
+      "passed": true
+    },
+    {
+      "name": "real-binary collapse",
+      "passed": true
+    },
+    {
+      "name": "finite-diff defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "finite-diff min min",
+      "passed": true
+    },
+    {
+      "name": "finite-diff max max",
+      "passed": true
+    },
+    {
+      "name": "finite-diff min max",
+      "passed": true
+    },
+    {
+      "name": "finite-diff max min",
+      "passed": true
+    },
+    {
+      "name": "finite-diff reset",
+      "passed": true
+    },
+    {
+      "name": "finite-diff expand",
+      "passed": true
+    },
+    {
+      "name": "finite-diff collapse",
+      "passed": true
+    },
+    {
+      "name": "reduction defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "reduction min min",
+      "passed": true
+    },
+    {
+      "name": "reduction max max",
+      "passed": true
+    },
+    {
+      "name": "reduction min max",
+      "passed": true
+    },
+    {
+      "name": "reduction max min",
+      "passed": true
+    },
+    {
+      "name": "reduction reset",
+      "passed": true
+    },
+    {
+      "name": "reduction expand",
+      "passed": true
+    },
+    {
+      "name": "reduction collapse",
+      "passed": true
+    },
+    {
+      "name": "paired defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "paired min min",
+      "passed": true
+    },
+    {
+      "name": "paired max max",
+      "passed": true
+    },
+    {
+      "name": "paired min max",
+      "passed": true
+    },
+    {
+      "name": "paired max min",
+      "passed": true
+    },
+    {
+      "name": "paired reset",
+      "passed": true
+    },
+    {
+      "name": "paired expand",
+      "passed": true
+    },
+    {
+      "name": "paired collapse",
+      "passed": true
+    },
+    {
+      "name": "learning defaultValue defaultValue",
+      "passed": true
+    },
+    {
+      "name": "learning min min",
+      "passed": true
+    },
+    {
+      "name": "learning max max",
+      "passed": true
+    },
+    {
+      "name": "learning min max",
+      "passed": true
+    },
+    {
+      "name": "learning max min",
+      "passed": true
+    },
+    {
+      "name": "learning reset",
+      "passed": true
+    },
+    {
+      "name": "learning expand",
+      "passed": true
+    },
+    {
+      "name": "learning collapse",
+      "passed": true
+    },
+    {
+      "name": "SVG export button count",
+      "passed": true
+    },
+    {
+      "name": "SVG download",
+      "passed": true
+    },
+    {
+      "name": "dark theme",
+      "passed": true
+    },
+    {
+      "name": "presentation",
+      "passed": true
+    },
+    {
+      "name": "progress",
+      "passed": true
+    },
+    {
+      "name": "search filters sections",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 0",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 1",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 2",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 3",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 4",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 5",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 6",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 7",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 8",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 9",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 10",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 11",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 12",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 13",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 14",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 15",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 16",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 17",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 18",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 19",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 20",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 21",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 22",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 23",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 24",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 25",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 26",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 27",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 28",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 29",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 30",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 31",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 32",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 33",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 34",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 35",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 36",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 37",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 38",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 39",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 40",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 41",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 42",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 43",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 44",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 45",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 46",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 47",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 48",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 49",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 50",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 51",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 52",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 53",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 54",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 55",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 56",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 57",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 58",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 59",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 60",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 61",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 62",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 63",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 64",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 65",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 66",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 67",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 68",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 69",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 70",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 71",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 72",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 73",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 74",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 75",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 76",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 77",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 78",
+      "passed": true
+    },
+    {
+      "name": "quiz feedback 79",
+      "passed": true
+    },
+    {
+      "name": "40 correct",
+      "passed": true
+    },
+    {
+      "name": "quiz reset",
+      "passed": true
+    },
+    {
+      "name": "flash show",
+      "passed": true
+    },
+    {
+      "name": "flash next",
+      "passed": true
+    },
+    {
+      "name": "flash prev",
+      "passed": true
+    },
+    {
+      "name": "GIF play 0",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 0",
+      "passed": true
+    },
+    {
+      "name": "GIF play 1",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 1",
+      "passed": true
+    },
+    {
+      "name": "GIF play 2",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 2",
+      "passed": true
+    },
+    {
+      "name": "GIF play 3",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 3",
+      "passed": true
+    },
+    {
+      "name": "GIF play 4",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 4",
+      "passed": true
+    },
+    {
+      "name": "GIF play 5",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 5",
+      "passed": true
+    },
+    {
+      "name": "GIF play 6",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 6",
+      "passed": true
+    },
+    {
+      "name": "GIF play 7",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 7",
+      "passed": true
+    },
+    {
+      "name": "GIF play 8",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 8",
+      "passed": true
+    },
+    {
+      "name": "GIF play 9",
+      "passed": true
+    },
+    {
+      "name": "GIF stop 9",
+      "passed": true
+    },
+    {
+      "name": "stable custom CE",
+      "passed": true
+    },
+    {
+      "name": "invalid input rejected",
+      "passed": true
+    },
+    {
+      "name": "real digit image pixels",
+      "passed": true
+    },
+    {
+      "name": "real results agree Python",
+      "passed": true
+    },
+    {
+      "name": "notes JSON",
+      "passed": true
+    },
+    {
+      "name": "CSV 24 runs",
+      "passed": true
+    },
+    {
+      "name": "Python download",
+      "passed": true
+    },
+    {
+      "name": "simulated storage contents",
+      "passed": true
+    },
+    {
+      "name": "print hides header",
+      "passed": true
+    },
+    {
+      "name": "mobile viewport no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile menu opens",
+      "passed": true
+    },
+    {
+      "name": "mobile menu closes",
+      "passed": true
+    },
+    {
+      "name": "no uncaught page errors",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "environment": "Chromium offline exact HTML via set_content; file:// navigation blocked by administrator; localStorage simulated; reload persistence unverified; endpoint combinations not exhaustive; print CSS only; no Safari/Firefox checks"
+}
