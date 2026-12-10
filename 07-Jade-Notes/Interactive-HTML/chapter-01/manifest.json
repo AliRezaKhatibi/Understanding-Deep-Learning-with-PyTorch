@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7538,
-      "sha256": "686798e5f41788cbc1f4102a556ad521e3be011e2bd64ee0f1ae865f499ad1a9"
+      "bytes": 8258,
+      "sha256": "43a359b797276f33a786a53f19be4e5e7b33310ce43011d56aa98b2a551e8d7b"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 13607437,
-      "sha256": "0f484f19f23f4a4053fc7d91df5815cf05cdc229538c23297aefcc06e6761ad1"
+      "bytes": 15007086,
+      "sha256": "4b8a526ae933a6ef7ecb4e7cb860a4b692a23d73065f6ec0ab314e1d42aeff8e"
     },
     {
       "path": "chapter01_example.py",
@@ -213,13 +213,13 @@
     },
     {
       "path": "professional-studio/README.md",
-      "bytes": 4045,
-      "sha256": "6667c87411ebf422ce5352147a272435b9b6ab8839133fda35d9294468d4fef6"
+      "bytes": 4776,
+      "sha256": "87b9894f1f8f4d88b4132f9d246b0c4d40db169297ccf69e19162db8c7f3c4ab"
     },
     {
       "path": "professional-studio/build_studios.py",
-      "bytes": 4419,
-      "sha256": "7e1d37ffdba8028c5366efceb2db2ed564f60ff513c7e87eeaac825d59baaa5e"
+      "bytes": 4835,
+      "sha256": "b1e80236c3d9376b94526c4ecafd9bec02a1a4a8118fbb259104befff14e0e23"
     },
     {
       "path": "professional-studio/offline-python.js",
@@ -243,8 +243,8 @@
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 19969,
-      "sha256": "e49babc573886fa99e8d2ef77adb71dd64c5876f15ca35c3d5875071494771b8"
+      "bytes": 24424,
+      "sha256": "fa46ae8d2285ca0ff35f316e4ecc8161a960e7f4113b40c31b89b54665e54f28"
     },
     {
       "path": "professional-studio/train_digits.py",
@@ -265,6 +265,21 @@
       "path": "VALIDATION.md",
       "bytes": 4773,
       "sha256": "e963ff43deb2860eacec0fd92e975e958dac6d2c515fec73d12ba1b380e1a08f"
+    },
+    {
+      "path": "professional-studio/visual_gallery.py",
+      "bytes": 23988,
+      "sha256": "58e0877d14add7670c2c87f814dd7eb32453d2c6b04907f176e81a96e3a5adb9"
+    },
+    {
+      "path": "professional-studio/visual-gallery.css",
+      "bytes": 3616,
+      "sha256": "c87674d3114fc0b7c20c4f2d2c59d80cb4fb4b32eba8e1138c994108ed53d0c8"
+    },
+    {
+      "path": "professional-studio/visual-gallery.js",
+      "bytes": 1499,
+      "sha256": "b23b69ce7693c59c193cd127029e4ca8793a8c0e32cd564892ba4da2a974d12f"
     }
   ]
 }
