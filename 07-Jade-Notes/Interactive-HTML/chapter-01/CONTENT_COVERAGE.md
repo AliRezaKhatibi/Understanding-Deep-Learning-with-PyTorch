@@ -1,0 +1,15 @@
+# Chapter 01 — preliminary scientific and editorial audit
+
+Baseline HTML SHA-256: 22ab875af5f4acf63d3b6af8b536c2045a945c032ab1c5dcb973cb3093af55fe. Reference: Prince (2023), MIT Press, chapter 1 official table of contents: https://mitpress.ublish.com/book/understanding-deep-learning and https://udlbook.github.io/udlbook/ . This audit compares section-level topics and current HTML; the complete reference text, every figure/equation and edition-specific notes have not yet been audited.
+
+| Reference section | Existing location | Preliminary status / additions |
+|---|---|---|
+| 1.1 Supervised learning | units 01–04 | Present at topic level; worked squared-loss example, probability vs calibration, structured output example added. |
+| 1.2 Unsupervised learning | units 02, 05–06 | Present at topic level; probability identity and transfer of learned representations added. |
+| 1.3 Reinforcement learning | unit 07 | Present at topic level; original numerical discounted-return comparison added. |
+| 1.4 Ethics | unit 08 | Present; accountability, resource costs and misuse added. |
+| 1.5 Structure of book | unit 09 | Present at topic level; learning path expanded. |
+| 1.6 Other books | units 09, 11 | Two linked supplementary references; exact edition coverage unverified. |
+| 1.7 How to read this book | unit 09 | Study guidance added; exact edition coverage unverified. |
+
+Nine independent narrative additions inserted at existing unit ends; original HTML reconstructs exactly after removing these nine strings. Embedded JS unchanged. All previous media, IDs and source files preserved. Native MathML used for new displayed equations. New worked examples: (1+4+1)/3=2; 0.4*0.5=0.2; 1+0.9*6=6.4. No formal-proof coverage claim; these are supplementary derivations or illustrations. Browser, notebook, rebuild and complete reference/notation audit still pending. Historical screenshots/test reports are not fresh evidence. Chapter remains under revision, not a final release.

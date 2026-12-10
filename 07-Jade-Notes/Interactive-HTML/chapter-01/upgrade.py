@@ -49,3 +49,15 @@ def apply_math_format(html, base):
     return "".join(parts) + script
 
 p.write_text(apply_math_format(p.read_text(encoding='utf-8'), P), encoding='utf-8')
+
+
+# Additive editorial revision: keep the previously generated markup and scripts intact.
+import re, json
+editorial = json.loads((P / "editorial-additions.json").read_text(encoding="utf-8"))
+current = p.read_text(encoding="utf-8")
+for anchor, addition in editorial.items():
+    pattern = r'(<section\b[^>]*id="' + re.escape(anchor) + r'"[^>]*>[\s\S]*?)(</section>)'
+    current, count = re.subn(pattern, lambda m: m.group(1) + addition + m.group(2), current)
+    if count != 1:
+        raise ValueError(f"Expected one editorial anchor: {anchor}, got {count}")
+p.write_text(current, encoding="utf-8")
