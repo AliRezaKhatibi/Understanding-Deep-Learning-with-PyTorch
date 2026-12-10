@@ -53,3 +53,8 @@ four aligned RGB/Y channel matrices, histograms, local image input and full chan
 The standard-library Python editor runs from the embedded Pyodide runtime. The downloadable PyTorch example is available for local execution.
 
 See [training and dataset documentation](professional-studio/README.md) and the [validation report](professional-studio/intake-report.json).
+
+
+## گالری تصویری فصل اول
+
+[گالری آفلاین](chapter-01.html#visual-gallery) شامل ۱۵ عکس واقعی با منبع و حق استفاده، ۲۴ نمونهٔ آزمون Optdigits و MNIST با پیش‌بینی مدل، ۱۵ نمای مقایسه‌ای از ورودی و پردازش، و ۱۱ شماتیک آموزشی است. برای دیدن جزئیات روی عکس بزنید. نتیجهٔ قطعه‌بندی آستانه‌ای، ترمیم بی‌هارمونیک و خوشه‌بندی رنگ از دادهٔ واقعی محاسبه شده‌اند. منابع و روش بازسازی در [راهنمای استودیو](professional-studio/README.md) آمده‌اند.

@@ -8,6 +8,16 @@ Sensitivity plots, intensity distributions and training history have resizable a
 
 In either RGB image studio, pick a pixel on the image, the zoomed grid or a channel matrix. Enter three integers from 0 to 255 or choose a color and select Apply RGB. Values are applied before the brightness and offset controls. The matrices, grayscale value, intensity histogram and PNG/CSV exports reflect the result. Restore the selected source pixel or undo the latest edit. Loading another image starts a new edit history. The segmentation studios retain their separate mask controls.
 
+## Visual gallery
+
+The gallery contains 15 attributed photographs from the scikit-image sample collection, 24 native Optdigits and MNIST test bitmaps with the exported models' actual predictions, 15 comparison panels, and 11 original flow diagrams. Image credits and any preview resizing are listed with the figures. Derived examples include Otsu thresholding, biharmonic reconstruction, seeded K-means color grouping, and a gamma transformation. The book provides the topic sequence, and the diagrams were drawn for this course.
+
+To update only the gallery in the built HTML while keeping the rest of the file byte for byte:
+
+```sh
+python build_studios.py --chapter ../chapter-01.html --gallery-only --out ../chapter-01.html
+```
+
 ## Data and evaluation
 
 - **Optdigits**, Er. Alpaydin and C. Kaynak, UCI, [DOI 10.24432/C50P49](https://doi.org/10.24432/C50P49). The original 32×32 binary bitmap training file has 1,934 records. The package holds out 193 of them for validation and keeps the separate 1,797-image writer-independent file for final testing. The archive's separate `cv` and `wdep` files are unused in this experiment. UCI lists CC BY 4.0.

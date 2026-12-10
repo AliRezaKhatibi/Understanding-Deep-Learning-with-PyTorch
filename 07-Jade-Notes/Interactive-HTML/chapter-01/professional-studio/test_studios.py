@@ -253,6 +253,63 @@ def main():
             blue.check()
 
             if not args.preview:
+                gallery = page.locator("#visual-gallery")
+                sources = gallery.locator(".vg-photo")
+                check("15 attributed source photographs", sources.count() == 15 and all(
+                    tile.locator("small a").count() >= 1 for tile in sources.all()))
+                check("five sets of processing comparisons", gallery.locator(".vg-comparison").count() == 5)
+                check("11 diagrams link to a source or matching lab", gallery.locator(".vg-model").count() == 11 and all(
+                    tile.locator("ol li").count() >= 3 and tile.locator("a").count() == 1
+                    for tile in gallery.locator(".vg-model").all()))
+                check("all gallery figures include alternative text", gallery.locator("figure img:not([alt]), figure img[alt='']").count() == 0)
+                check("all gallery images decode from offline data", gallery.locator("figure img").evaluate_all("""async nodes =>
+                    (await Promise.all(nodes.map(async img => {
+                        img.loading = 'eager';
+                        await img.decode();
+                        return img.src.startsWith('data:image/') && img.naturalWidth > 0;
+                    }))).every(Boolean)"""))
+                for dataset, side in (("optdigits", 32), ("mnist", 28)):
+                    tiles = gallery.locator(f'[data-dataset="{dataset}"]')
+                    check(f"{dataset} gallery labels, predictions and native bitmap fidelity",
+                          tiles.locator("figure").evaluate_all("""async (figures, [key, side]) => {
+                              const canvas = document.createElement('canvas');
+                              canvas.width = canvas.height = side;
+                              const ctx = canvas.getContext('2d', {willReadFrequently:true});
+                              const chosen = new Set();
+                              let reviewed = 0, errors = 0;
+                              for (const figure of figures) {
+                                  const review = figure.hasAttribute('data-review');
+                                  const isError = figure.hasAttribute('data-error');
+                                  const index = Number(review ? figure.dataset.review : figure.dataset.digit);
+                                  const sample = PRO_MODELS[key].samples[index];
+                                  const prediction = sample.logits.indexOf(Math.max(...sample.logits));
+                                  if (review) {
+                                      reviewed++;
+                                      if (isError) errors++;
+                                  } else chosen.add(sample.label);
+                                  if (isError !== (review && prediction !== sample.label)
+                                      || Number(figure.dataset.label) !== sample.label
+                                      || Number(figure.dataset.prediction) !== prediction) return false;
+                                  const image = figure.querySelector('img');
+                                  await image.decode();
+                                  if (image.naturalWidth !== side || image.naturalHeight !== side) return false;
+                                  ctx.drawImage(image, 0, 0);
+                                  const pixels = ctx.getImageData(0, 0, side, side).data;
+                                  if (!sample.pixels.every((value, i) => value === pixels[4*i])) return false;
+                              }
+                              return chosen.size === 10 && reviewed === 2 && errors >= 1;
+                          }""", [dataset, side]))
+                zoom = gallery.locator(".vg-photo button").first
+                source = zoom.locator("img").get_attribute("src")
+                zoom.press("Enter")
+                dialog = gallery.get_by_role("dialog")
+                check("image zoom shows the selected bitmap and caption",
+                      dialog.is_visible() and dialog.locator("img").get_attribute("src") == source
+                      and dialog.locator(".vg-dialog-caption").inner_text())
+                page.keyboard.press("Escape")
+                check("image zoom closes with escape and restores focus",
+                      not dialog.is_visible() and zoom.evaluate("el => el === document.activeElement"))
+                gallery.locator(".vg-nav").screenshot(path=str(args.out / "gallery-navigation.png"))
                 check("all original lab controls expandable", page.locator(".pro-old").count() == 23)
                 page.locator("#pyeditor").fill("from math import sqrt\nprint('offline:', sqrt(81))")
                 start = perf_counter()
