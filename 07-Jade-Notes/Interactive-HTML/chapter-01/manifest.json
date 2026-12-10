@@ -260,6 +260,11 @@
       "path": "professional-studio/intake-report.json",
       "bytes": 57181,
       "sha256": "4cb2fb168faf642d34bf01e8d1bf73b68cc9781f044393c6dbc8733eb78380b5"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 4773,
+      "sha256": "e963ff43deb2860eacec0fd92e975e958dac6d2c515fec73d12ba1b380e1a08f"
     }
   ]
 }
