@@ -9,7 +9,8 @@ INTERACTIVE = ROOT / "07-Jade-Notes" / "Interactive-HTML"
 def test_chapter02_archive_integrity():
     chapter = INTERACTIVE / "chapter-02"
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
-    assert len(manifest) == 30
+    assert len(manifest) == 32
+    assert {"editorial-additions.json", "CONTENT_COVERAGE.md"} <= manifest.keys()
     assert "math-format.json" in manifest
     for name, metadata in manifest.items():
         path = chapter / name
@@ -36,9 +37,10 @@ def test_chapter03_archive_integrity():
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["chapter"] == 3
     assert manifest["version"] == "1.1.0"
-    assert len(manifest["files"]) == 35
+    assert len(manifest["files"]) == 37
     paths = {item["path"] for item in manifest["files"]}
-    assert len(paths) == 35
+    assert len(paths) == 37
+    assert {"editorial-additions.json", "CONTENT_COVERAGE.md"} <= paths
     assert "math-format.json" in paths
     for item in manifest["files"]:
         name = item["path"]
@@ -54,10 +56,10 @@ def test_chapter04_archive_integrity():
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["version"] == "1.2.0"
     entries = manifest["files"]
-    assert len(entries) == 51
+    assert len(entries) == 53
     paths = {item["path"] for item in entries}
     assert len(paths) == len(entries)
-    assert "chapter-04.html" in paths
+    assert {"chapter-04.html", "editorial-additions.json", "CONTENT_COVERAGE.md"} <= paths
     for item in entries:
         name = item["path"]
         path = chapter / name
@@ -73,10 +75,11 @@ def test_chapter05_archive_integrity():
     assert manifest["chapter"] == 5
     assert manifest["version"] == "1.0.0"
     entries = manifest["files"]
-    assert len(entries) == 60
+    assert len(entries) == 62
     paths = {item["path"] for item in entries}
     assert len(paths) == len(entries)
-    assert {"chapter-05.html", "math-format.json", "test-results.json"} <= paths
+    assert {"chapter-05.html", "math-format.json", "test-results.json",
+            "editorial-additions.json", "CONTENT_COVERAGE.md"} <= paths
     for item in entries:
         name = item["path"]
         path = chapter / name
