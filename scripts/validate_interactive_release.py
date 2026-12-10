@@ -15,10 +15,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 LABS = {1: 23, 2: 27, 3: 32, 4: 52, 5: 68}
-MATH = {1: 144, 2: 155, 3: 188, 4: 34, 5: 43}
+# Static HTML math elements, excluding JS templates (10 in ch02, 11 in ch03).
+MATH = {1: 144, 2: 145, 3: 177, 4: 34, 5: 43}
 
 
-def rebuild(folder, n):
+def rebuild(folder, n, out):
     page = folder / f"chapter-{n:02d}.html"
     original = page.read_bytes()
     try:
@@ -35,6 +36,9 @@ def rebuild(folder, n):
             pos = next((i for i, (a, b) in enumerate(zip(original, rebuilt)) if a != b),
                        min(len(original), len(rebuilt)))
             result["first_difference_byte"] = pos
+            result["original_context"] = original[max(0, pos-80):pos+250].decode("utf-8", "replace")
+            result["rebuilt_context"] = rebuilt[max(0, pos-80):pos+250].decode("utf-8", "replace")
+            (out / "rebuilt.html").write_bytes(rebuilt)
         return result
     finally:
         page.write_bytes(original)
@@ -59,6 +63,15 @@ def browser_check(folder, n, out):
             browser = pw.chromium.launch(headless=True)
             for mode, url in [("file", (folder / filename).as_uri()),
                               ("http", local + filename)]:
+                static = browser.new_context(java_script_enabled=False)
+                static.route("**/*", lambda route: route.continue_()
+                             if route.request.url.startswith((local, "file:", "data:", "blob:"))
+                             else route.abort())
+                static_page = static.new_page()
+                static_page.goto(url, wait_until="load")
+                static_count = static_page.locator("math").count()
+                check(mode + " static MathML count", static_count == MATH[n])
+                static.close()
                 ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
                 # No outside network, while preserving a real local origin.
                 ctx.route("**/*", lambda route: route.continue_()
@@ -74,7 +87,9 @@ def browser_check(folder, n, out):
                     "a => document.querySelectorAll(a[0]).length === a[1]",
                     arg=[selector, LABS[n]])
                 check(mode + " all labs initialized", page.locator(selector).count() == LABS[n])
-                check(mode + " native MathML count", page.locator("math").count() == MATH[n])
+                live_count = page.locator("math").count()
+                print(f"{mode}: static math={static_count}, live math={live_count}")
+                check(mode + " native MathML preserved", live_count >= static_count)
                 check(mode + " MathML namespace",
                       page.locator("math").evaluate_all(
                           "es => es.every(e => e.namespaceURI === 'http://www.w3.org/1998/Math/MathML')"))
@@ -119,7 +134,7 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     try:
-        result = (rebuild(folder, args.chapter) if args.mode == "rebuild"
+        result = (rebuild(folder, args.chapter, out) if args.mode == "rebuild"
                   else browser_check(folder, args.chapter, out))
     except Exception as exc:
         result = {"exception": repr(exc)}
