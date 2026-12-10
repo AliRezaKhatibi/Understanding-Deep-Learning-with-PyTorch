@@ -1,0 +1,61 @@
+"""Static integrity gate for the first scientific/editorial revision.
+
+This is not a browser or mathematical-completeness test. The pinned baseline
+must be advanced deliberately if a later revision edits the underlying lesson.
+"""
+from pathlib import Path
+import hashlib
+import json
+import re
+import xml.etree.ElementTree as ET
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1] / "07-Jade-Notes" / "Interactive-HTML"
+BASELINES = {
+    1: "22ab875af5f4acf63d3b6af8b536c2045a945c032ab1c5dcb973cb3093af55fe",
+    2: "a7a2b16b957614e1f160b3393ff401a0220c73286ef4427c2a9190dd1135a867",
+    3: "155facb730db0819966c30fa30ab8a79783577bae2f7c6947588610aaae61d82",
+    4: "04235883e5c8e27484235db293b880beb973932bd588c0da806f78c808563925",
+    5: "91d7cc014a4ac933a720f3a47edd211402f7a63731a93754547764ee6a29ad0c",
+}
+NS = "{http://www.w3.org/1998/Math/MathML}"
+ARITY = {"mfrac": 2, "msub": 2, "msup": 2, "munderover": 3,
+         "mover": 2, "munder": 2, "msubsup": 3}
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+@pytest.mark.parametrize("chapter", range(1, 6))
+def test_editorial_revision(chapter):
+    name = f"chapter-{chapter:02d}"
+    folder = ROOT / name
+    filename = name + ".html"
+    html = (folder / filename).read_bytes().decode("utf-8")
+    additions = json.loads((folder / "editorial-additions.json").read_text(encoding="utf-8"))
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    entries = {item["path"]: item for item in manifest["files"]} if "files" in manifest else manifest
+    builder = "upgrade.py" if chapter == 1 else "build.py"
+    paths = [filename, "editorial-additions.json", "CONTENT_COVERAGE.md", "README.md", builder]
+    if chapter == 4:
+        paths.append("test_browser.py")
+    for path in paths:
+        raw = (folder / path).read_bytes()
+        assert len(raw) == entries[path]["bytes"], path
+        assert digest(raw) == entries[path]["sha256"], path
+    compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
+    restored = html
+    for anchor, addition in additions.items():
+        assert restored.count(addition) == 1, anchor
+        pattern = r'(<section\b[^>]*id="' + re.escape(anchor) + r'"[^>]*>[\s\S]*?)(</section>)'
+        match = re.search(pattern, html)
+        assert match and addition in match.group(1), anchor
+        restored = restored.replace(addition, "", 1)
+        for math in re.findall(r"<math\b[^>]*>[\s\S]*?</math>", addition):
+            node = ET.fromstring(math)
+            assert node.tag == NS + "math"
+            assert node.attrib.get("dir") == "ltr"
+            for child in node.iter():
+                local = child.tag.rsplit("}", 1)[-1]
+                if local in ARITY:
+                    assert len(child) == ARITY[local], (anchor, local)
+    assert digest(restored.encode("utf-8")) == BASELINES[chapter]

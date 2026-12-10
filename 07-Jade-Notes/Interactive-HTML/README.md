@@ -56,3 +56,7 @@ All 61 ZIP entries passed CRC and size checks, all 60 manifest-listed files pass
 - Verify scientific formulas, browser behavior and mobile layout; disclose external-runtime limitations.
 
 Temporary intake: `temp/` on the main branch. Upload a complete session ZIP there; do not overwrite existing course materials. Verify the manifest and move them into the chapter directory before updating publication links.
+
+## Scientific and editorial revision of chapters 01–05
+
+The incremental narrative and derivation expansion is documented in [revision verification](SCIENTIFIC_EDITORIAL_REVISION_01_05.md). See the individual `CONTENT_COVERAGE.md` reports in chapters 01–05. The permanent [quality standard](QUALITY_STANDARD.md) applies to all later chapters. Scientific completeness and fresh browser validation remain separate release gates; earlier runtime reports are historical.
