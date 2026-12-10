@@ -103,3 +103,17 @@ def apply_math_format(html, base):
 htmltext = apply_math_format(htmltext, p)
 (p/'chapter-02.html').write_text(htmltext,encoding='utf8')
 print({'sections':len(units),'labs':nlab,'examples':nex,'exercises':len(exercises),'quiz':len(quiz)})
+
+
+# Original narrative additions; applied after the existing build.
+import json as _ej, re as _er
+from pathlib import Path as _EP
+_ed = _EP(__file__).parent
+_ef = _ed / "chapter-02.html"
+_eh = _ef.read_text(encoding="utf-8")
+for _id, _addition in _ej.loads((_ed / "editorial-additions.json").read_text(encoding="utf-8")).items():
+    _pattern = r'(<section\b[^>]*id="' + _er.escape(_id) + r'"[^>]*>[\s\S]*?)(</section>)'
+    _eh, _count = _er.subn(_pattern, lambda m: m.group(1) + _addition + m.group(2), _eh)
+    if _count != 1:
+        raise ValueError(f"Unexpected editorial anchor count: {_id}: {_count}")
+_ef.write_text(_eh, encoding="utf-8")
