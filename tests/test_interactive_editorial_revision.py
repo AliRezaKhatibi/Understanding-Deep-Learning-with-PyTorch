@@ -45,6 +45,16 @@ def test_editorial_revision(chapter):
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
     if chapter == 1:
+        restored, studio_blocks = re.subn(
+            r"\n/\* BEGIN CHAPTER 01 PROFESSIONAL STUDIO \*/[\s\S]*?/\* END CHAPTER 01 PROFESSIONAL STUDIO \*/\n",
+            "", restored,
+        )
+        assert studio_blocks == (2 if manifest["version"] == "1.3.0-rc1" else 0)
+        if studio_blocks:
+            for path, entry in entries.items():
+                if path.startswith("professional-studio/"):
+                    raw = (folder / path).read_bytes()
+                    assert len(raw) == entry["bytes"] and digest(raw) == entry["sha256"], path
         for suffix in ('css', 'js'):
             path = f'lab-enhancement.{suffix}'
             raw = (folder / path).read_bytes()

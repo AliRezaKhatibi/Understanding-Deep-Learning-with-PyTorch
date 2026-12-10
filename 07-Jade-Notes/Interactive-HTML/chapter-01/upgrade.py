@@ -70,3 +70,14 @@ current = p.read_text(encoding='utf-8')
 assert current.count('</style>') == 1 and current.count('</script></body></html>') == 1
 current = current.replace('</style>', css_extension + '</style>', 1).replace('</script></body></html>', js_extension + '</script></body></html>', 1)
 p.write_text(current, encoding='utf-8')
+
+# Bundle the professional studio when its trained model artifacts are available.
+trained = P / "professional-studio" / "digit-models.json"
+if trained.is_file():
+    import subprocess
+    import sys
+
+    subprocess.run(
+        [sys.executable, str(trained.with_name("build_studios.py")), "--chapter", str(p), "--out", str(p)],
+        check=True,
+    )

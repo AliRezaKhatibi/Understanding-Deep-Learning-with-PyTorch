@@ -4,6 +4,11 @@ on:
     paths:
       - '07-Jade-Notes/Interactive-HTML/chapter-01/**'
       - '.github/workflows/chapter-01-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/chapter-01/**'
+      - '.github/workflows/chapter-01-browser.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,10 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install playwright beautifulsoup4
+      - run: python -m pip install pillow playwright beautifulsoup4
       - run: python -m playwright install --with-deps chromium
       - name: Validate interactive chapter from file
         run: python 07-Jade-Notes/Interactive-HTML/chapter-01/test_lab_enhancement.py
+      - name: Validate trained studios and offline Python
+        run: |
+          chapter=07-Jade-Notes/Interactive-HTML/chapter-01
+          if test -f "$chapter/professional-studio/intake-report.json"; then
+            python "$chapter/professional-studio/test_studios.py" "$chapter/chapter-01.html" --out "$chapter/validation-latest/professional"
+          fi
       - name: Retain fresh browser evidence
         if: always()
         uses: actions/upload-artifact@v4
