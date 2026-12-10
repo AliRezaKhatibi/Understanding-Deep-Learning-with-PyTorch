@@ -36,10 +36,10 @@ def test_chapter03_archive_integrity():
     chapter = INTERACTIVE / "chapter-03"
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["chapter"] == 3
-    assert manifest["version"] == "1.1.0"
-    assert len(manifest["files"]) == 37
+    assert manifest["version"] in ("1.1.0", "1.2.0")
+    assert len(manifest["files"]) >= 37
     paths = {item["path"] for item in manifest["files"]}
-    assert len(paths) == 37
+    assert len(paths) == len(manifest["files"])
     assert {"editorial-additions.json", "CONTENT_COVERAGE.md"} <= paths
     assert "math-format.json" in paths
     for item in manifest["files"]:

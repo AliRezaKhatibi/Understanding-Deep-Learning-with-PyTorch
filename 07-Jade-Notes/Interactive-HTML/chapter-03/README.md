@@ -23,3 +23,14 @@
 
 ## Scientific/editorial revision (in progress)
 Additions are in `editorial-additions.json` and applied by `build.py`. See `CONTENT_COVERAGE.md`. Previous runtime reports remain historical.
+
+## Professional offline studio
+
+Open the final single-file `chapter-03.html` in a modern Chromium browser. The original 20 sections, 32 labs, 40 exercises, 20 quiz items and four GIFs remain available. The standard-library Python editor now runs offline, including the original workshop editor. PyTorch runs in the existing local scripts and notebooks.
+
+- Edit four ReLU units and observe their hinge locations, active-set changes and piecewise slope. The approximation view uses a constructive linear spline and exposes the maximum error on the plotted grid.
+- On Iris, compare a linear classifier with a six-unit, one-hidden-layer ReLU classifier. The plot separates activation boundaries, activation patterns and decision classes. Feature normalization uses the training set only. Train, validation and test each have their own displayed results.
+- On Fashion-MNIST, compare hidden widths 16 and 64 by validation accuracy, then run the selected network on the official 10,000 held-out images. Each candidate has one hidden layer. The full MNIST and Optdigits test sets reuse the trained Chapter 1 models as companion examples. Images are stored at their native resolution. The worker evaluates every sample without depending on a server.
+- Six photographs, two silent instructional videos with written explanations, editable RGB/masks, an offline Python exercise and an exit problem complement the existing lessons.
+
+To build the studio from the repository version, install NumPy, scikit-learn, scikit-image, Pillow, Matplotlib, FFmpeg with VP9, and Playwright Chromium. Run `python professional-studio/build_chapter03.py` from this directory. It uses the pinned test archives and runtime sources documented by Chapters 1 and 2. Run `python professional-studio/test_studio.py --out /tmp/chapter-03-browser` for offline checks. See `professional-studio/results.json` for measured study results and the exact HTML hash.

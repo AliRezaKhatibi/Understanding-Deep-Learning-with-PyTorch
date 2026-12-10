@@ -1,0 +1,76 @@
+name: Chapter 03 offline studio
+on:
+  pull_request:
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/chapter-03/**'
+      - '.github/workflows/chapter-03-studio.yml'
+  push:
+    branches: [main]
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/chapter-03/**'
+permissions:
+  contents: read
+env:
+  CHAPTER: 07-Jade-Notes/Interactive-HTML/chapter-03
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+jobs:
+  build:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chapter-03-professional-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: generated
+        shell: bash
+        run: |
+          if test -f "$CHAPTER/professional-studio/results.json"; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+          fi
+      - run: python -m pip install playwright beautifulsoup4 pytest
+      - run: python -m playwright install --with-deps chromium
+      - if: steps.generated.outputs.present == 'false'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'numpy==2.2.6' 'scikit-learn==1.7.2' 'scikit-image==0.26.0' 'matplotlib==3.10.7' 'Pillow==12.0.0'
+          python "$CHAPTER/professional-studio/build_chapter03.py"
+      - name: Verify the offline chapter
+        run: |
+          python "$CHAPTER/professional-studio/test_studio.py" --out /tmp/chapter-03-browser
+          python -m pytest -q tests/test_english.py tests/test_interactive_editorial_revision.py tests/test_interactive_integrity.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-03-browser
+          path: |
+            /tmp/chapter-03-browser
+            07-Jade-Notes/Interactive-HTML/chapter-03/professional-studio/results.json
+      - name: Publish the tested bundle on the same-repository PR branch
+        if: steps.generated.outputs.present == 'false'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$CHAPTER/chapter-03.html" "$CHAPTER/manifest.json" "$CHAPTER/professional-studio/results.json"
+          git commit -m 'Publish validated standalone Chapter 03 studio'
+          git push origin HEAD:refs/heads/chapter-03-professional-studio
+  browser:
+    if: github.event_name == 'push' || github.head_ref != 'chapter-03-professional-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python "$CHAPTER/professional-studio/test_studio.py" --out /tmp/chapter-03-browser
