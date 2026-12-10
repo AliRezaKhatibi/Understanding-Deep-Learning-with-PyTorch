@@ -1,0 +1,26 @@
+{
+  "version": "1.2.0-rc1",
+  "status": "static-verified; browser pending",
+  "originalLabs": 23,
+  "addedMathematicalPanels": 23,
+  "addedNumericalMiniExperiments": 21,
+  "specializedStudios": 2,
+  "checks": {
+    "originalHtmlRestoredExactly": true,
+    "embeddedSourceExact": true,
+    "wholeScriptSyntax": true,
+    "numericalParameterCases": 171,
+    "realDigitsTestCount": 450,
+    "originalDigitInputFeatures": 64,
+    "irisRows": 150
+  },
+  "limitations": [
+    "Browser test and full build not executed in current session",
+    "Full reference-book equation-level audit remains open",
+    "Digits 32x32 canvas uses averaging to native 8x8; no retraining",
+    "Mask compares manual selection to threshold, not ground truth",
+    "Original image dimensions refer to selected input file; supplied coffee image is resized"
+  ],
+  "browserTest": "test_lab_enhancement.py",
+  "historicalReport": "test-results.json"
+}

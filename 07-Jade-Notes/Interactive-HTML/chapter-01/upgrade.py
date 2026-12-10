@@ -61,3 +61,12 @@ for anchor, addition in editorial.items():
     if count != 1:
         raise ValueError(f"Expected one editorial anchor: {anchor}, got {count}")
 p.write_text(current, encoding="utf-8")
+
+
+# Additive chapter-01 laboratory enhancement; retain the standalone offline runtime.
+css_extension = '\n/* BEGIN CHAPTER 01 LAB ENHANCEMENT */\n' + (P/'lab-enhancement.css').read_text(encoding='utf-8') + '\n/* END CHAPTER 01 LAB ENHANCEMENT */\n'
+js_extension = '\n/* BEGIN CHAPTER 01 LAB ENHANCEMENT */\n' + (P/'lab-enhancement.js').read_text(encoding='utf-8') + '\n/* END CHAPTER 01 LAB ENHANCEMENT */\n'
+current = p.read_text(encoding='utf-8')
+assert current.count('</style>') == 1 and current.count('</script></body></html>') == 1
+current = current.replace('</style>', css_extension + '</style>', 1).replace('</script></body></html>', js_extension + '</script></body></html>', 1)
+p.write_text(current, encoding='utf-8')

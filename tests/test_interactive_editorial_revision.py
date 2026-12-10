@@ -44,6 +44,15 @@ def test_editorial_revision(chapter):
         assert digest(raw) == entries[path]["sha256"], path
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
+    if chapter == 1:
+        for suffix in ('css', 'js'):
+            path = f'lab-enhancement.{suffix}'
+            raw = (folder / path).read_bytes()
+            assert len(raw) == entries[path]['bytes']
+            assert digest(raw) == entries[path]['sha256']
+            block = '\n/* BEGIN CHAPTER 01 LAB ENHANCEMENT */\n' + raw.decode('utf-8') + '\n/* END CHAPTER 01 LAB ENHANCEMENT */\n'
+            assert restored.count(block) == 1
+            restored = restored.replace(block, '', 1)
     for anchor, addition in additions.items():
         assert restored.count(addition) == 1, anchor
         pattern = r'(<section\b[^>]*id="' + re.escape(anchor) + r'"[^>]*>[\s\S]*?)(</section>)'

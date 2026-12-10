@@ -38,3 +38,11 @@ Complete package imported into [chapter-03/](chapter-03/). See [import report](c
 - Release gate: review coverage matrix, verify derivations and numeric examples, compare assets and interactive IDs, rerun browser and notebook checks where applicable, inspect Persian reading flow and equation layout, report blocked checks explicitly, and merge only reviewed changes. A successful CI run alone is not evidence of full academic coverage. No chapter may be called scientifically final while material coverage or checks remain unverified.
 - Complete the five-chapter revision before starting chapter 06. Track each chapter independently; do not conflate content inventory, editing, verification and merge.
 
+
+
+## Enhanced laboratory standard — Chapter 01 and later revisions
+
+- Every laboratory must have an explicit mathematical model, interpretation, meaningful user-controlled parameters, live numerical results or measurable visual output, a guided experiment and reset where applicable. Add comparison/export and accessible controls; preserve existing experiments.
+- Prefer readable high-resolution interactive canvases; distinguish display enlargement from original sensor/dataset resolution. If a model requires lower-resolution input, specify and implement the preprocessing (e.g. 32×32 digit canvas to the native 8×8 model by block averaging).
+- For image segmentation, where appropriate provide real rights-cleared imagery and optional local input, pointer-based pixel or brush selection, native-input-size binary mask, overlay and PNG download. Report IoU/Dice only against a clearly identified reference and handle undefined cases; distinguish thresholding and manual annotation from trained model output.
+- Include test evidence for the original controls, new parameter extremes, mathematical calculations, native export dimensions, mobile/desktop layout, and offline behavior. A revision must keep the original lab IDs, dataset provenance, and reproduction chain; do not call historical results fresh.

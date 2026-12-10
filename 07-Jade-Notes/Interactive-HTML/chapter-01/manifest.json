@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0-rc1",
   "files": [
     {
       "path": "README.md",
-      "bytes": 4167,
-      "sha256": "d65f33d5889f16b62504dd06cd93d5dc24cf4c47ee865b77017e7506e5f3774f"
+      "bytes": 6812,
+      "sha256": "3d1b0d8da18956a9feefd7b89c62b0224c8e0380117c83a65f4e991f4e814ce0"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 1652432,
-      "sha256": "437e49e3351e1490eb1c763f50a6e9c30c000512bafd764142b6615059cb05de"
+      "bytes": 1687649,
+      "sha256": "f7e76d35e804629c75665c5c62330072ccb588746f5c72700aeda839ed03a45c"
     },
     {
       "path": "chapter01_example.py",
@@ -168,8 +168,8 @@
     },
     {
       "path": "upgrade.py",
-      "bytes": 6736,
-      "sha256": "9c8f02436afa52f380033bcb388abffc684842348c31bbd1a549cd979d984d76"
+      "bytes": 7462,
+      "sha256": "c9225481cb236765be8ec0daea78ec1cc51d88130ec0dbdbba4c8639c0a6efd2"
     },
     {
       "path": "visual-upgrade.css",
@@ -188,8 +188,28 @@
     },
     {
       "path": "CONTENT_COVERAGE.md",
-      "bytes": 1988,
-      "sha256": "22d5b242a9ca684a255290bf50cc586b7a30fae558b72fc724c3bf90bb6d44a2"
+      "bytes": 3078,
+      "sha256": "6b466424c08417945f92c1ee10d21d1597020c76a4c438948a65562c746c9839"
+    },
+    {
+      "path": "lab-enhancement.js",
+      "bytes": 31848,
+      "sha256": "ddc9f39f64523578ddeb87929fabcdca55c30e97a5fb40444942594647e2814c"
+    },
+    {
+      "path": "lab-enhancement.css",
+      "bytes": 3213,
+      "sha256": "a7a2672129ddd5e62dacd8d8b9bde70a792178a352a77c2790f35848bb9ee212"
+    },
+    {
+      "path": "test_lab_enhancement.py",
+      "bytes": 6758,
+      "sha256": "43bf97d11f68f44763400b775b4af95e2df733aa5bf21f213355253aa3a42f19"
+    },
+    {
+      "path": "lab-enhancement-validation.json",
+      "bytes": 922,
+      "sha256": "ec9de56be6d7c5c8332d0612adee4eacbcb3b0bbe16e1f347323fa1596c892f8"
     }
   ]
 }
