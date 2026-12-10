@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "sha256": "71d21fc7191a1ad8a2a3a38a3bb83477576277f5594d805bd15660e9b64203f2",
-    "bytes": 2263
+    "bytes": 2453,
+    "sha256": "d0e3bfd9aabdb9b2fc82c1648dabf513ddecbbfa973efbdfeed498d345777210"
   },
   "assets/astronaut.jpg": {
     "sha256": "3c8ce4bd083e20feccd7dedd753c30ed299ea7836db49ed5a3e72ef657007af6",
@@ -20,12 +20,12 @@
     "bytes": 85306
   },
   "build.py": {
-    "bytes": 56691,
-    "sha256": "fb9e9b45673084b05cfafc669f943434c06d75cd1fed263e830eaeae00e4ddce"
+    "bytes": 57339,
+    "sha256": "42393ade08f8a93a76b9dec24a4d27e729a0c9e7e7d3c3ece14c1b7e94fafb14"
   },
   "chapter-02.html": {
-    "bytes": 640201,
-    "sha256": "a7a2b16b957614e1f160b3393ff401a0220c73286ef4427c2a9190dd1135a867"
+    "bytes": 647376,
+    "sha256": "2400a2025752ce8177cf6462cd5094c045fc530559d84aa9e58bcac676d33f58"
   },
   "chapter02_example.py": {
     "sha256": "11bc0e50c701bec1175f3b96da231a065f63e7b18d78c5d380a2ccbf6d8582b7",
@@ -118,5 +118,13 @@
   "math-format.json": {
     "bytes": 52825,
     "sha256": "a14919e403465cfd87ea76a2ea156806d0938da39ce369c64abb60455a4e8934"
+  },
+  "editorial-additions.json": {
+    "bytes": 7389,
+    "sha256": "c5798e3ac4c225a03df4205aa592f3b95270d68a69cac77d7035a581c18b30b7"
+  },
+  "CONTENT_COVERAGE.md": {
+    "bytes": 693,
+    "sha256": "7178797c6c9755176005a79bbe52847dd0063b3f29149496b393d0ff5420990e"
   }
 }

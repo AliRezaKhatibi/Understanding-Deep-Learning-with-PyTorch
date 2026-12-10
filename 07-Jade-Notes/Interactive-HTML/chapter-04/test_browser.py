@@ -9,7 +9,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  ctx=browser.new_context(viewport={'width':1366,'height':900},accept_downloads=True);ctx.set_offline(True)
  page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.evaluate('Object.defineProperty(window,"localStorage",{value:(()=>{let m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}})()})');page.set_content((P/"chapter-04.html").read_text());page.wait_for_selector('.lab .viz svg')
- check('52 labs rendered',page.locator('.lab .viz svg').count()==52);check('31 native MathML blocks',page.locator('math').count()==31);check('MathML namespace',page.locator('math').first.evaluate('e=>e.namespaceURI')=='http://www.w3.org/1998/Math/MathML')
+ check('52 labs rendered',page.locator('.lab .viz svg').count()==52);check('34 native MathML blocks',page.locator('math').count()==34);check('MathML namespace',page.locator('math').first.evaluate('e=>e.namespaceURI')=='http://www.w3.org/1998/Math/MathML')
  for lab in page.locator('.lab').all():
   id=lab.get_attribute('data-lab');inputs=lab.locator('input[type=range]');before=inputs.evaluate_all('es=>es.map(e=>e.value)')
   for i in range(2):

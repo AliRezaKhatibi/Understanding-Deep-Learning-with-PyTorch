@@ -11,3 +11,6 @@ Browser 80/80 defined checks passed in Chromium using set_content, including 27 
 
 ## Intake
 Upload extracted chapter-02 folder to repo `temp/chapter-02/`; verify manifest before moving to `07-Jade-Notes/Interactive-HTML/chapter-02/` and updating publication links. Do not remove prior chapters. HTML remains independently usable.
+
+## Scientific/editorial revision (in progress)
+Additions are in `editorial-additions.json` and applied by `build.py`. See `CONTENT_COVERAGE.md`. Previous runtime reports remain historical.

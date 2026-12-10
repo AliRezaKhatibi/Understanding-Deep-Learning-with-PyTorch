@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 3868,
-      "sha256": "cb0bdc08ece544283ca789d4eecda53e9347ac810a449d72d9e33bd143691108"
+      "bytes": 4167,
+      "sha256": "d65f33d5889f16b62504dd06cd93d5dc24cf4c47ee865b77017e7506e5f3774f"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 1641976,
-      "sha256": "22ab875af5f4acf63d3b6af8b536c2045a945c032ab1c5dcb973cb3093af55fe"
+      "bytes": 1652432,
+      "sha256": "437e49e3351e1490eb1c763f50a6e9c30c000512bafd764142b6615059cb05de"
     },
     {
       "path": "chapter01_example.py",
@@ -168,8 +168,8 @@
     },
     {
       "path": "upgrade.py",
-      "bytes": 6136,
-      "sha256": "23b26827e924d21ce972df0c14acb68caad49ae3293b4d01ceb36449b10dc1f4"
+      "bytes": 6736,
+      "sha256": "9c8f02436afa52f380033bcb388abffc684842348c31bbd1a549cd979d984d76"
     },
     {
       "path": "visual-upgrade.css",
@@ -180,6 +180,16 @@
       "path": "math-format.json",
       "bytes": 12500,
       "sha256": "3ee292b7c9efb3504b692d17c2cfab930f1967e59965b98a0b7fc9650c92e0f9"
+    },
+    {
+      "path": "editorial-additions.json",
+      "bytes": 10632,
+      "sha256": "0a8207ce61bd244232c232d6e261f81b1583ff8914670532200f44b95b545068"
+    },
+    {
+      "path": "CONTENT_COVERAGE.md",
+      "bytes": 1988,
+      "sha256": "22d5b242a9ca684a255290bf50cc586b7a30fae558b72fc724c3bf90bb6d44a2"
     }
   ]
 }

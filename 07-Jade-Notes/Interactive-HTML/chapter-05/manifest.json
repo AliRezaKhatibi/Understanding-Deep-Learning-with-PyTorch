@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7385,
-      "sha256": "62d2c27cf27af4fb0da5071d925edf366de57f9a2d71f6fe8bfd437297f27e0c"
+      "bytes": 7575,
+      "sha256": "c82d606e07c52f1d1d641bbaa83b7f0299ac9b0184945a0dfeffb8f9ab2eee26"
     },
     {
       "path": "assets/bce.gif",
@@ -154,13 +154,13 @@
     },
     {
       "path": "build.py",
-      "bytes": 16302,
-      "sha256": "7e55ec8170581c3bb4b59e0e34153c14860839553dbc62a4b8c6d5b28350837c"
+      "bytes": 16950,
+      "sha256": "f32f8f4202a776cf75a370f262589210bd1dcec8a2d9e6b6488b3cc3dcf109dd"
     },
     {
       "path": "chapter-05.html",
-      "bytes": 3499985,
-      "sha256": "91d7cc014a4ac933a720f3a47edd211402f7a63731a93754547764ee6a29ad0c"
+      "bytes": 3515072,
+      "sha256": "b5b876ef5454a0fee44ed707879fa96d593ee9817f09efc873685e144c339311"
     },
     {
       "path": "chapter05_example.py",
@@ -301,6 +301,16 @@
       "path": "ui.js",
       "bytes": 6369,
       "sha256": "83a834ddb8045ef3f062b35546286885043c18450099b6f884fb832903c933b7"
+    },
+    {
+      "path": "editorial-additions.json",
+      "bytes": 15409,
+      "sha256": "70cf342ab9c19056bf5913504e4e7ec8cb1df7cf93a1aa25bb3bcc3e79a2afd0"
+    },
+    {
+      "path": "CONTENT_COVERAGE.md",
+      "bytes": 1007,
+      "sha256": "a9f73f75c2c3c191db765f9934cbd4d3e06187a0805ad9921f6de3422ab3b41c"
     }
   ]
 }

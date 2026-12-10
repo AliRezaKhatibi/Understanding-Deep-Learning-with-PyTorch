@@ -20,3 +20,6 @@
 - شبکه‌های scikit-learn و PyTorch مستقل آموزش داده شده‌اند؛ آزمون ثابت طبقه‌بندی‌شده با seed 42. نتیجه Iris با دو ویژگی و تنظیم ثابت متوسط است؛ بر اساس آزمون تنظیم مجدد نشده است. نتایج یک بذر را نباید به کارایی عمومی تعمیم داد.
 - شکل‌ها و GIFها تألیف/تولید مستقل‌اند؛ ویدئوهای بیرونی فقط پیوند دارند. داده‌ها از مجموعه نصب‌شده scikit-learn استخراج شده‌اند؛ حقوق و انتساب منبع اصلی داده پیش از بازنشر عمومی بررسی شود. متن کتاب بازنشر نشده است.
 - `real-data-report.json`، `pytorch-results.json` و `test-results.json` نتایج ثبت‌شده هستند. `manifest.json` هش فایل‌ها را ثبت می‌کند.
+
+## Scientific/editorial revision (in progress)
+Additions are in `editorial-additions.json` and applied by `build.py`. See `CONTENT_COVERAGE.md`. Previous runtime reports remain historical.

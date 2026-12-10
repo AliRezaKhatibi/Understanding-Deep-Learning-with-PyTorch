@@ -51,3 +51,6 @@ python test_browser.py
 
 ## ورود به مخزن
 ZIP کامل در `temp/` قرار داده شود. پس از بررسی manifest و CI، محتوا در `07-Jade-Notes/Interactive-HTML/chapter-05/` ادغام و مسیرهای دسترسی به روز شوند. این بسته هنوز در GitHub بارگذاری یا merge نشده است.
+
+## Scientific/editorial revision (in progress)
+Additions are in `editorial-additions.json` and applied by `build.py`. See `CONTENT_COVERAGE.md`. Previous runtime reports remain historical.

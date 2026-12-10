@@ -28,3 +28,6 @@ python test_browser.py
 
 ## انتقال به GitHub
 پوشه استخراج‌شده `chapter-01` را در `temp/chapter-01/` آپلود کنید. مسیر نهایی: `07-Jade-Notes/Interactive-HTML/chapter-01/`. پیش از جابه‌جایی manifest.json برای کنترل SHA-256 فایل‌ها استفاده شود. نسخه قبلی لازم نیست جداگانه آپلود شود.
+
+## Scientific/editorial revision (in progress)
+`editorial-additions.json` stores nine original narrative additions; `upgrade.py` integrates them after math formatting. See `CONTENT_COVERAGE.md` for the preliminary section-level audit and pending checks. Existing runtime reports remain historical.
