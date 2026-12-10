@@ -44,6 +44,14 @@ def test_editorial_revision(chapter):
         assert digest(raw) == entries[path]["sha256"], path
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
+    if chapter == 2 and "BEGIN CHAPTER 02 PROFESSIONAL STUDIO" in restored:
+        for start, end, expected in (
+            (r"<!-- BEGIN CHAPTER 02 PROFESSIONAL STUDIO -->", r"<!-- END CHAPTER 02 PROFESSIONAL STUDIO -->", 3),
+            (r"/\* BEGIN CHAPTER 02 PROFESSIONAL STUDIO \*/", r"/\* END CHAPTER 02 PROFESSIONAL STUDIO \*/", 2),
+        ):
+            restored, count = re.subn(start + r"[\s\S]*?" + end, "", restored)
+            assert count == expected
+        assert len(html.encode("utf-8")) > 30_000_000
     if chapter == 1:
         gallery_markers = (
             (r"<!-- BEGIN CHAPTER 01 VISUAL GALLERY -->", r"<!-- END CHAPTER 01 VISUAL GALLERY -->"),

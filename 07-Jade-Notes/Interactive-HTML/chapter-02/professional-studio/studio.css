@@ -1,0 +1,19 @@
+.ch2-navigation nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ch2-navigation nav a{border:1px solid #83a89a;border-radius:8px;padding:.3rem .65rem}
+.ch2-studio [id],.ch2-navigation{scroll-margin-top:5rem}
+.ch2-disclosure{margin:1rem 0;border:1px solid #809b9070;border-radius:12px;padding:.7rem .9rem;min-width:0}
+.ch2-disclosure summary{cursor:pointer;font-weight:650}
+.ch2-scroll{overflow:auto;max-width:100%;margin-top:.75rem}
+.ch2-table{border-collapse:collapse;width:100%;font-size:.83rem;white-space:nowrap}
+.ch2-table th,.ch2-table td{border:1px solid #869d9269;padding:.35rem .55rem;text-align:center;color:inherit;background:transparent}
+.pro .ch2-pixel-canvas{width:min(100%, 270px);image-rendering:pixelated}
+.ch2-probability{display:grid;gap:.3rem}
+.ch2-probability progress{width:100%;accent-color:var(--accent)}
+.ch2-probability label{font-variant-numeric:tabular-nums}
+.ch2-digit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,106px),1fr));gap:.55rem;margin-top:1rem}
+.ch2-digit-grid canvas{width:100%;max-width:85px;image-rendering:pixelated}
+.ch2-digit-grid button{font-size:.75rem;white-space:normal}
+#ch2-python textarea{width:100%;font-family:monospace;padding:.7rem;max-width:100%;font-size:.9rem;color:inherit;background:transparent;border:1px solid #869d928e;border-radius:7px}
+.ch2-video{margin:1rem 0;padding:1rem;border:1px solid #869d9269;border-radius:12px}
+.ch2-video video{width:100%;height:auto;display:block;border-radius:8px;background:#102721}
+.ch2-video p{margin:.6rem 0}
