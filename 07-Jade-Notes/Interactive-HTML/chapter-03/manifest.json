@@ -1,6 +1,6 @@
 {
   "chapter": 3,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "CONTENT_COVERAGE.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "chapter-03.html",
-      "bytes": 867729,
-      "sha256": "7cf49c0d13872ef6aadeab22da54df012934d807f571b916e59badf7dcd0d6e2"
+      "bytes": 40327225,
+      "sha256": "09c45cbaaebcbdae354861bccb3dbeda200bcd942a440186f34951d663c587a2"
     },
     {
       "path": "chapter03_example.py",
@@ -166,6 +166,11 @@
       "path": "professional-studio/extension.html",
       "bytes": 2377,
       "sha256": "0cd967b78fb5e168887a06ec12e44828f5687d0fc44ef60a7fb05d707d0f8077"
+    },
+    {
+      "path": "professional-studio/results.json",
+      "bytes": 7084,
+      "sha256": "917a0b80a149de27ae236ea73a04dcf8ee94eb31ce60458a5164757957805f18"
     },
     {
       "path": "professional-studio/studio.css",
