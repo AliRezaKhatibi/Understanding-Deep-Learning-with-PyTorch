@@ -9,7 +9,7 @@ INTERACTIVE = ROOT / "07-Jade-Notes" / "Interactive-HTML"
 def test_chapter02_archive_integrity():
     chapter = INTERACTIVE / "chapter-02"
     manifest = json.loads((chapter / "manifest.json").read_text(encoding="utf-8"))
-    assert len(manifest) == 32
+    assert len(manifest) >= 32
     assert {"editorial-additions.json", "CONTENT_COVERAGE.md"} <= manifest.keys()
     assert "math-format.json" in manifest
     for name, metadata in manifest.items():

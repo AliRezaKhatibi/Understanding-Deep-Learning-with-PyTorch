@@ -1,0 +1,35 @@
+<section class="intro ch2-studio">
+  <h2>استودیوی یادگیری نظارت‌شده</h2>
+  <div id="ch2-regression"></div>
+  <div id="ch2-benchmark"></div>
+  <details class="ch2-disclosure"><summary>شبکه‌های عصبی فصل اول روی ارقام واقعی · معماری، وزن‌ها و قلم</summary><div id="ch2-digits"></div></details>
+  <details class="ch2-disclosure" id="ch2-images"><summary>ورودی و خروجی ساختاریافته · ویرایش RGB و ماسک پیکسلی</summary><div id="ch2-pixels"></div><div id="ch2-mask"></div></details>
+  <section class="pro" id="ch2-python">
+    <h3>کارگاه پایتون آفلاین · برازش و آزمون</h3>
+    <p>شیب و عرض از مبدأ را فقط از دادهٔ آموزش حساب کنید. سپس خطا را روی سه مثال کنارگذاشته‌شده بسنجید.</p>
+    <label for="pyeditor">کد قابل ویرایش</label>
+    <textarea id="pyeditor" spellcheck="false" dir="ltr" rows="16">from statistics import mean
+
+train = [(1, 2), (2, 4), (3, 4), (4, 7)]
+test = [(1.5, 3), (2.5, 5), (3.5, 6)]
+mx = mean(x for x, y in train)
+my = mean(y for x, y in train)
+w = sum((x-mx)*(y-my) for x, y in train) / sum((x-mx)**2 for x, y in train)
+b = my - w*mx
+
+def mse(rows):
+    return mean((y - (b+w*x))**2 for x, y in rows)
+
+print(f"b={b:.3f}, w={w:.3f}")
+print(f"MSE train={mse(train):.3f}, MSE test={mse(test):.3f}")</textarea>
+    <div class="code-tools pro-controls"><button type="button" id="runpy">اجرای پایتون</button></div>
+    <p class="muted" id="ch2-python-note">اجرای کد با کتابخانهٔ استاندارد</p>
+    <pre id="ch2-pyout" aria-live="polite" dir="ltr">آمادهٔ اجرا</pre>
+  </section>
+  <section id="ch2-exit" class="pro">
+    <h3>تمرین خروج · مدل برای دادهٔ تازه</h3>
+    <p>برای پیش‌بینی مصرف برق یک ساختمان از روی دما، برای روزهای گذشته دما و مصرف ثبت شده است. ورودی و هدف را مشخص کنید. با چه ترتیبی مدل را می‌سازید و اگر در ارزیابی خوب نبود، چگونه از آزمون نهایی محافظت می‌کنید؟</p>
+    <details><summary>پاسخ نمونه</summary><p>دما ورودی و مصرف ثبت‌شده هدف پیوسته است. داده‌ها را بر اساس زمان به آموزش، اعتبارسنجی و آزمون تفکیک می‌کنم. پارامترها را با روزهای آموزش یاد می‌گیرم و انتخاب مدل را با اعتبارسنجی انجام می‌دهم. در پایان خطا را روی روزهای تازهٔ مجموعهٔ آزمون حساب و با پیش‌بینی میانگین آموزش مقایسه می‌کنم.</p></details>
+    <p><a href="../chapter-03/chapter-03.html">گام بعدی · شبکه‌های عصبی کم‌عمق</a></p>
+  </section>
+</section>
