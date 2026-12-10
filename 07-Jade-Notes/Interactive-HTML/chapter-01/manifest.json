@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 13590234,
-      "sha256": "e30c6f9b2e50a3f8208f68607c18357f229e26ca9d7dca7d36d9f91a3da869c6"
+      "bytes": 13607437,
+      "sha256": "0f484f19f23f4a4053fc7d91df5815cf05cdc229538c23297aefcc06e6761ad1"
     },
     {
       "path": "chapter01_example.py",
@@ -213,8 +213,8 @@
     },
     {
       "path": "professional-studio/README.md",
-      "bytes": 3034,
-      "sha256": "830e28644b99d442296698f628fd1dc426bc0eb77f8e8bf108379ca9fb2cb930"
+      "bytes": 4045,
+      "sha256": "6667c87411ebf422ce5352147a272435b9b6ab8839133fda35d9294468d4fef6"
     },
     {
       "path": "professional-studio/build_studios.py",
@@ -233,18 +233,18 @@
     },
     {
       "path": "professional-studio/studio.css",
-      "bytes": 4054,
-      "sha256": "b5e3fdfa9086f415c0f95434cbe4bf4b1fec75aad7a723b76c26d15536d582f2"
+      "bytes": 4932,
+      "sha256": "875e203cfa3ecff4772e4da8fe7003a64b9ea72ca820159087719b4e542b1d71"
     },
     {
       "path": "professional-studio/studio.js",
-      "bytes": 36958,
-      "sha256": "924acd248e22d5753cacf1192a5ba417347b58990a055b526ae014cf89b5e47b"
+      "bytes": 53283,
+      "sha256": "9305e7be32c58123eaad8f0c12c7bd272724b769fc29ec7d0f52843147c22be9"
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 12711,
-      "sha256": "98bbcc00708e70bebb711cbb3a3198c2a93ee1ab16ecc4314b861e9bf83def5a"
+      "bytes": 19969,
+      "sha256": "e49babc573886fa99e8d2ef77adb71dd64c5876f15ca35c3d5875071494771b8"
     },
     {
       "path": "professional-studio/train_digits.py",
