@@ -35,3 +35,6 @@ Prince, Understanding Deep Learning, MIT Press 2023: https://udlbook.github.io/u
 
 ## ورود به مخزن
 ZIP کامل در `temp/` قرار داده شود. پس از بررسی manifest و CI، مسیر نهایی `07-Jade-Notes/Interactive-HTML/chapter-04/` است.
+
+## Scientific/editorial revision (in progress)
+Additions are in `editorial-additions.json` and applied by `build.py`. See `CONTENT_COVERAGE.md`. Previous runtime reports remain historical.
