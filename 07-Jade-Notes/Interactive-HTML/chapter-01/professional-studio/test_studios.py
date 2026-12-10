@@ -64,7 +64,7 @@ def main():
                     for bound in ("min", "max"):
                         value = field.get_attribute(bound)
                         field.fill(value)
-                        check(f"{lab} {key} at {bound}", abs(float(token.inner_text()) - float(value)) < 0.00005)
+                        check(f"{lab} {key} at {bound}", abs(float(token.text_content()) - float(value)) < 0.00005)
                         result = panel.locator(".pro-metrics").inner_text()
                         check(f"{lab} {key} finite at {bound}", result and not any(bad in result for bad in ("NaN", "Infinity", "undefined")))
                     panel.get_by_role("button", name="بستن", exact=True).click()
@@ -90,8 +90,15 @@ def main():
                 digit.locator("select").first.select_option(key)
                 canvas = digit.locator("canvas").first
                 check(f"{key} native input dimensions", dimensions(canvas) == [side, side])
+                sample_ms = []
                 for index in (0, 19, 40, 120, 199):
-                    digit.locator('input[type="range"]').first.fill(str(index))
+                    ms = digit.locator('input[type="range"]').first.evaluate("""(input, index) => {
+                      input.value = index;
+                      const start = performance.now();
+                      input.dispatchEvent(new Event("input"));
+                      return performance.now() - start;
+                    }""", index)
+                    sample_ms.append(ms)
                     expected = page.evaluate("""([key, index]) => {
                       const s = PRO_MODELS[key].samples[index];
                       const max = Math.max(...s.logits);
@@ -104,6 +111,8 @@ def main():
                     check(f"{key} {index} original pixels and label", red_pixels(canvas) == expected["pixels"] and int(values[1]) == expected["label"])
                     check(f"{key} {index} PyTorch argmax parity", int(values[2]) == expected["cls"])
                     check(f"{key} {index} PyTorch probabilities", len(probabilities) == 10 and all(abs(float(a) - b) < 0.01 for a, b in zip(probabilities, expected["probabilities"])))
+                timings[f"{key}_inference_and_ui_median_ms"] = round(sorted(sample_ms)[len(sample_ms) // 2], 2)
+                digit.get_by_role("button", name="قلم", exact=True).click()
                 digit.get_by_role("button", name="بوم خالی", exact=True).click()
                 check(f"{key} blank drawing canvas", not any(red_pixels(canvas)))
                 canvas.click(position={"x": 20, "y": 20})

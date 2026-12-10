@@ -80,7 +80,10 @@ def audit_archives(data):
 
 
 def validate_models(models):
+    import numpy as np
+
     settings = {"optdigits": (32, 1741, 193, 1797), "mnist": (28, 54000, 6000, 10000)}
+    parity = {}
     for name, (side, train, validation, test) in settings.items():
         model = models[name]
         check(f"{name} input and network sizes", model["side"] == side and model["architecture"] == [side * side, 64, 32, 10])
@@ -96,6 +99,22 @@ def validate_models(models):
         check(f"{name} native held-out examples", len({s["id"] for s in samples}) == 200 and
               Counter(s["label"] for s in samples) == Counter({i: 20 for i in range(10)}) and
               all(len(s["pixels"]) == side * side and len(s["logits"]) == 10 for s in samples))
+        inputs = np.asarray([s["pixels"] for s in samples], dtype=np.float64) / 255
+        actual = inputs
+        for layer_number, layer in enumerate(model["layers"]):
+            actual = actual @ np.asarray(layer["w"]).T + np.asarray(layer["b"])
+            if layer_number < len(model["layers"]) - 1:
+                actual = np.maximum(0, actual)
+        logits = np.asarray([s["logits"] for s in samples])
+        largest_error = float(np.max(np.abs(actual - logits)))
+        check(f"{name} serialized weights reproduce all 200 PyTorch logits", largest_error < 0.0001)
+        check(f"{name} serialized weights reproduce all 200 predicted classes",
+              np.array_equal(actual.argmax(axis=1), logits.argmax(axis=1)))
+        if name == "optdigits":
+            blocks = inputs.reshape(-1, side // 4, 4, side // 4, 4)
+            check("Optdigits bitmaps contain within-block variation", np.any(np.ptp(blocks, axis=(2, 4)) > 0))
+        parity[name] = {"samples": len(samples), "max_logit_error": largest_error}
+    report["serialized_weight_parity"] = parity
     report["models"] = {
         name: {key: value for key, value in model.items() if key not in {"layers", "samples"}}
         for name, model in models.items()

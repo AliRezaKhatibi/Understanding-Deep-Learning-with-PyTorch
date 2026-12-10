@@ -213,8 +213,8 @@
     },
     {
       "path": "professional-studio/README.md",
-      "bytes": 2863,
-      "sha256": "0b1b91e40a82f85114e635ad80171fdfd1e69d8fc4b7b79a29639ddd2cf0aed3"
+      "bytes": 3034,
+      "sha256": "830e28644b99d442296698f628fd1dc426bc0eb77f8e8bf108379ca9fb2cb930"
     },
     {
       "path": "professional-studio/build_studios.py",
@@ -238,13 +238,13 @@
     },
     {
       "path": "professional-studio/studio.js",
-      "bytes": 36364,
-      "sha256": "29e878964fa9f518f7e6ac3660f9a92689b13350646215287372a1dc910fe11c"
+      "bytes": 36958,
+      "sha256": "924acd248e22d5753cacf1192a5ba417347b58990a055b526ae014cf89b5e47b"
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 12176,
-      "sha256": "24a20858303a92017d860605edbc974c8deff43f72db1ed8000f12099cb92abf"
+      "bytes": 12711,
+      "sha256": "98bbcc00708e70bebb711cbb3a3198c2a93ee1ab16ecc4314b861e9bf83def5a"
     },
     {
       "path": "professional-studio/train_digits.py",
