@@ -28,8 +28,8 @@
     "sha256": "42393ade08f8a93a76b9dec24a4d27e729a0c9e7e7d3c3ece14c1b7e94fafb14"
   },
   "chapter-02.html": {
-    "bytes": 647376,
-    "sha256": "2400a2025752ce8177cf6462cd5094c045fc530559d84aa9e58bcac676d33f58"
+    "bytes": 39465903,
+    "sha256": "47369cb04ee0a238368192faea2d618b1f0a0e38f7dbfdcfb8b223731ff6f068"
   },
   "chapter02_example.py": {
     "bytes": 1099,
@@ -110,6 +110,10 @@
   "professional-studio/extension.html": {
     "bytes": 2996,
     "sha256": "093e49eaece0967ac528cb257b8ba9d284362e925869dee225236838fdd2aa2a"
+  },
+  "professional-studio/results.json": {
+    "bytes": 8050,
+    "sha256": "b981a30e53e6fcae8dac7f88247a27dd8c4f76feb46ce52a09bb944fe1a33c31"
   },
   "professional-studio/studio.css": {
     "bytes": 1544,
