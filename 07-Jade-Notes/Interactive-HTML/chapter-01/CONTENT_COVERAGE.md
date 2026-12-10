@@ -18,3 +18,11 @@ Nine independent narrative additions inserted at existing unit ends; original HT
 ## Laboratory extension (1.2.0-rc1)
 
 All 23 existing laboratory IDs, the old scripts and media, and all nine earlier editorial additions remain byte-identical after removing the two marked appended extension blocks. The extension adds 23 native MathML explanation panels and 21 topic-specific numerical mini experiments; the other two laboratories have specialized editable canvases. Coverage: supervised decisions/regression/classification/segmentation, unsupervised clustering/generative sampling/inpainting/latent variables, reinforcement learning, distribution shift, optimization/network basics, split/generalization, token sampling, depth, real Iris and Digits, RGB, real image segmentation/restoration/lighting. Original image dimensions refer to the embedded or uploaded input file, not an uncropped upstream original. Original 8×8 Digits inputs and classifier weights are retained; editable 32×32 visualization uses block averaging for inference. Numerical micro-experiments are explicitly independent examples. Browser and full source-book coverage remain open release gates.
+
+## Professional studio validation
+
+The revision adds editable MathML and numerical sensitivity plots to all 23 existing labs.
+It keeps the existing lesson bytes, classroom exercises, quiz, and original lab UI.
+New browser acceptance covers native-resolution neural inference, segmentation and exports,
+RGB/Y computations, responsive layouts, and standard-library Python with networking disabled.
+Coverage against every equation in the source book has not been independently audited.

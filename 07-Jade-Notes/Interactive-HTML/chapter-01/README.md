@@ -43,3 +43,13 @@ python test_browser.py
 - برای آزمون تازه: `python -m pip install playwright`، `python -m playwright install chromium`، سپس `python test_lab_enhancement.py`. خروجی تازه در `validation-latest/` ذخیره می‌شود؛ گزارش تاریخی `test-results.json` تغییر نکرده است.
 - وضعیت اعتبارسنجی اولیه: تطابق منبع و HTML و حفظ دقیق خط مبنا، بررسی نحوی اسکریپت و ۱۷۱ حالت محاسباتی مثال‌های جدید موفق. آزمون مرورگر، بازسازی کامل و پوشش کامل منبع علمی هنوز نیازمند تأیید مستقل‌اند؛ این نسخه نامزد انتشار است، نه نسخه نهایی تأییدشده.
 
+
+## Professional Studio v1.3.0-rc1
+
+Open the standalone [Chapter 01 HTML](chapter-01.html) directly in a modern browser.
+All 23 labs have editable MathML and sensitivity plots. Earlier controls are accessible under expandable sections.
+Optdigits and MNIST have separate native-resolution trained networks. Image studios provide native mask PNG,
+four aligned RGB/Y channel matrices, histograms, local image input and full channel CSV exports.
+The standard-library Python editor runs from the embedded Pyodide runtime. The downloadable PyTorch example is available for local execution.
+
+See [training and dataset documentation](professional-studio/README.md) and the [validation report](professional-studio/intake-report.json).

@@ -1,0 +1,182 @@
+"""Acceptance tests for trained, offline Chapter 01 HTML."""
+import argparse
+import csv
+import json
+import os
+import struct
+from pathlib import Path
+from time import perf_counter
+
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("html", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--preview", action="store_true")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    checks, errors, requests, timings = [], [], [], {}
+
+    def check(name, passed):
+        checks.append({"name": name, "passed": bool(passed)})
+        assert passed, name
+
+    def png_size(download):
+        with Path(download.path()).open("rb") as stream:
+            return struct.unpack(">II", stream.read(24)[16:24])
+
+    def dimensions(canvas):
+        return canvas.evaluate("(e) => [e.width, e.height]")
+
+    def red_pixels(canvas):
+        return canvas.evaluate("""e => {
+          const data = e.getContext("2d").getImageData(0, 0, e.width, e.height).data;
+          return Array.from(data).filter((_, i) => i % 4 === 0);
+        }""")
+
+    try:
+        with sync_playwright() as p:
+            executable = {"executable_path": os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}
+            browser = p.chromium.launch(args=["--no-sandbox"], **executable)
+            page = browser.new_page(viewport={"width": 1440, "height": 960}, accept_downloads=True)
+            page.context.set_offline(True)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("request", lambda request: requests.append(request.url) if request.url.startswith(("http:", "https:")) else None)
+            start = perf_counter()
+            page.goto(args.html.resolve().as_uri())
+            page.wait_for_function("document.querySelectorAll('.pro-equation').length === 23")
+            page.wait_for_function("document.querySelector('#real-pixel .pro canvas').width === 600")
+            timings["ready_ms"] = round((perf_counter() - start) * 1000)
+            check("23 editable MathML studios", page.locator(".pro-equation math").count() == 23)
+            check("both course brands", all(brand in page.locator("body").inner_text() for brand in ("XVARNA", "آکادمی رویش AI")))
+
+            for eq in page.locator(".pro-equation").all():
+                panel = eq.locator("..")
+                lab = panel.evaluate("e => e.closest('[id]').id")
+                variables = list(dict.fromkeys(eq.locator("[data-var]").evaluate_all("nodes => nodes.map(e => e.dataset.var)")))
+                for key in variables:
+                    token = eq.locator(f'[data-var="{key}"]').first
+                    token.press("Enter")
+                    field = panel.locator(".pro-pop input")
+                    check(f"{lab} opens {key} with keyboard", field.is_visible())
+                    for bound in ("min", "max"):
+                        value = field.get_attribute(bound)
+                        field.fill(value)
+                        check(f"{lab} {key} at {bound}", abs(float(token.inner_text()) - float(value)) < 0.00005)
+                        result = panel.locator(".pro-metrics").inner_text()
+                        check(f"{lab} {key} finite at {bound}", result and not any(bad in result for bad in ("NaN", "Infinity", "undefined")))
+                    panel.get_by_role("button", name="بستن", exact=True).click()
+                panel.get_by_role("button", name="بازنشانی", exact=True).click()
+
+            regression = page.locator("#lab-reg .pro-root")
+            check("known linear regression output", regression.locator(".pro-metrics strong").all_inner_texts() == ["7", "0", "0"])
+            softmax = page.locator("#real-digits .pro-equation + .pro-pop + .pro-metrics strong")
+            check("three class softmax sums to one", abs(sum(map(float, softmax.all_inner_texts())) - 1) < 0.0002)
+            inertia = regression.locator("canvas")
+            before = inertia.evaluate("e => e.toDataURL()")
+            regression.locator("input[type=range]").first.fill("5")
+            check("editing regression updates results and sensitivity canvas", regression.locator(".pro-metrics strong").first.inner_text() == "16" and inertia.evaluate("e => e.toDataURL()") != before)
+            regression.get_by_role("button", name="ثبت نتیجه", exact=True).click()
+            with page.expect_download() as downloaded:
+                regression.get_by_role("button", name="دریافت JSON", exact=True).click()
+            saved = json.loads(Path(downloaded.value.path()).read_text())
+            check("editable equation export", saved[0]["parameters"]["w"] == 5 and saved[0]["result"][0][1] == 16)
+
+            digit = page.locator('#real-digits [data-studio="digits"]')
+            check("trained digit studio enabled", digit.locator(".pro-warning").count() == 0)
+            for key, side in (("optdigits", 32), ("mnist", 28)):
+                digit.locator("select").first.select_option(key)
+                canvas = digit.locator("canvas").first
+                check(f"{key} native input dimensions", dimensions(canvas) == [side, side])
+                for index in (0, 19, 40, 120, 199):
+                    digit.locator('input[type="range"]').first.fill(str(index))
+                    expected = page.evaluate("""([key, index]) => {
+                      const s = PRO_MODELS[key].samples[index];
+                      const max = Math.max(...s.logits);
+                      return {pixels: s.pixels, label: s.label, cls: s.logits.indexOf(max),
+                        probabilities: s.logits.map(v => 100 * Math.exp(v - max) /
+                          s.logits.reduce((sum, w) => sum + Math.exp(w - max), 0))};
+                    }""", [key, index])
+                    values = digit.locator(".pro-metrics strong").all_inner_texts()
+                    probabilities = digit.locator(".pro-grid").first.locator(".pro-bar span:last-child").all_inner_texts()
+                    check(f"{key} {index} original pixels and label", red_pixels(canvas) == expected["pixels"] and int(values[1]) == expected["label"])
+                    check(f"{key} {index} PyTorch argmax parity", int(values[2]) == expected["cls"])
+                    check(f"{key} {index} PyTorch probabilities", len(probabilities) == 10 and all(abs(float(a) - b) < 0.01 for a, b in zip(probabilities, expected["probabilities"])))
+                digit.get_by_role("button", name="بوم خالی", exact=True).click()
+                check(f"{key} blank drawing canvas", not any(red_pixels(canvas)))
+                canvas.click(position={"x": 20, "y": 20})
+                check(f"{key} paint edits native pixels", sum(red_pixels(canvas)) == 255)
+                digit.get_by_role("button", name="پاک‌کن", exact=True).click()
+                canvas.click(position={"x": 20, "y": 20})
+                check(f"{key} eraser edits native pixels", not any(red_pixels(canvas)))
+                digit.get_by_role("button", name="نمونه اصلی", exact=True).click()
+                with page.expect_download() as downloaded:
+                    digit.get_by_role("button", name="PNG واقعی", exact=True).click()
+                check(f"{key} PNG native dimensions", png_size(downloaded.value) == (side, side))
+
+            mask = page.locator('#lab-mask [data-studio="mask"]')
+            original, output = mask.locator("canvas").nth(0), mask.locator("canvas").nth(1)
+            check("native Coins photo and mask", dimensions(original) == dimensions(output) == [384, 303])
+            original.click(position={"x": 40, "y": 40})
+            check("precise single pixel mask", sum(red_pixels(output)) == 255)
+            with page.expect_download() as downloaded:
+                mask.get_by_role("button", name="PNG ماسک اصلی", exact=True).click()
+            check("mask PNG preserves native dimensions", png_size(downloaded.value) == (384, 303))
+            mask.get_by_role("button", name="واگرد", exact=True).click()
+            check("mask undo restores all pixels", not any(red_pixels(output)))
+            mask.locator(".pro-matrix").last.locator("td").first.press("Enter")
+            check("keyboard matrix cell edits mask", sum(red_pixels(output)) == 255)
+            mask.get_by_role("button", name="واگرد", exact=True).click()
+            check("undo also covers matrix edit", not any(red_pixels(output)))
+            mask.get_by_role("button", name="ماسک آستانه‌ای", exact=True).click()
+            check("threshold selects a nontrivial subset", 0 < sum(red_pixels(output)) < 255 * 384 * 303)
+
+            pixel = page.locator('#real-pixel [data-studio="pixel"]')
+            check("four registered channel matrices", pixel.locator(".pro-matrix table").count() == 4)
+            check("pixel studio has original, channels, ROI and histogram", pixel.locator("canvas").count() == 7)
+            pixel.locator(".pro-matrix td").first.click()
+            check("matrix selection synchronized across channels", pixel.locator(".pro-matrix td.selected").count() == 4)
+            from PIL import Image
+            from io import BytesIO
+            fixture = BytesIO()
+            Image.new("RGB", (17, 11), color=(200, 50, 20)).save(fixture, format="PNG")
+            pixel.locator('input[type="file"]').set_input_files({"name": "rgb.png", "mimeType": "image/png", "buffer": fixture.getvalue()})
+            page.wait_for_function("document.querySelector('#real-pixel .pro canvas').width === 17")
+            check("local upload retains resolution", dimensions(pixel.locator("canvas").first) == [17, 11])
+            check("matrix values match BT.601", pixel.locator(".pro-matrix td.selected").all_inner_texts() == ["200", "50", "20", "91"])
+            with page.expect_download() as downloaded:
+                pixel.get_by_role("button", name="CSV کامل کانال‌ها", exact=True).click()
+            with Path(downloaded.value.path()).open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            check("complete CSV preserves all pixel coordinates and channels",
+                  len(rows) == 17 * 11 and rows[-1] == {"x": "16", "y": "10", "R": "200", "G": "50", "B": "20", "Y": "91"})
+
+            if not args.preview:
+                check("all original lab controls expandable", page.locator(".pro-old").count() == 23)
+                page.locator("#pyeditor").fill("from math import sqrt\nprint('offline:', sqrt(81))")
+                start = perf_counter()
+                page.locator("#runpy").click()
+                page.wait_for_function("document.querySelector('#runpy').disabled === false", timeout=45000)
+                timings["python_wall_ms"] = round((perf_counter() - start) * 1000)
+                check("edited Python with standard-library import runs offline", page.locator("#pyout").inner_text() == "offline: 9.0")
+                digit.locator("canvas").first.screenshot(path=str(args.out / "digit-desktop.png"))
+                mask.locator("canvas").nth(1).screenshot(path=str(args.out / "mask-desktop.png"))
+
+            for width in (390, 768, 1440):
+                page.set_viewport_size({"width": width, "height": 844})
+                check(f"no horizontal page overflow at {width}px", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            page.set_viewport_size({"width": 390, "height": 844})
+            pixel.locator(".pro-matrix").first.screenshot(path=str(args.out / "channel-mobile.png"))
+            check("zero HTTP requests with browser networking offline", not requests)
+            check("zero JavaScript runtime errors", not errors)
+            browser.close()
+    finally:
+        report = {"checks": checks, "errors": errors, "http_requests": requests, "timings_ms": timings}
+        (args.out / "browser-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{len(checks)} browser checks passed; timings: {timings}")
+
+
+if __name__ == "__main__":
+    main()
