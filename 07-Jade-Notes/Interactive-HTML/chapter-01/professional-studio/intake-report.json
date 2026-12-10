@@ -1,0 +1,2716 @@
+{
+  "stage": "validated",
+  "archives": {
+    "Chapter01_Professional_Studio_Development.zip": {
+      "sha256": "ba60cc6e9e34357298e2eab7f7222044e52999a8a0a4087f2c03d670446a507d",
+      "bytes": 575520,
+      "members": [
+        "chapter01_pro/README.md",
+        "chapter01_pro/studio.js",
+        "chapter01_pro/studio.css",
+        "chapter01_pro/train_digits.py",
+        "chapter01_pro/build_studios.py",
+        "chapter01_pro/test_studios.py",
+        "chapter01_pro/apply_to_repo.py",
+        "chapter01_pro/validation.json",
+        "chapter01_pro/preview.html"
+      ]
+    },
+    "mnist-master.zip": {
+      "sha256": "6d2d83c962c8198baee0d2abb35cce1c35088c9ae4540e65fe5b682f69bfc129",
+      "bytes": 11597430,
+      "members": [
+        "mnist-master/",
+        "mnist-master/.gitignore",
+        "mnist-master/Makefile",
+        "mnist-master/README.md",
+        "mnist-master/t10k-images-idx3-ubyte.gz",
+        "mnist-master/t10k-labels-idx1-ubyte.gz",
+        "mnist-master/train-images-idx3-ubyte.gz",
+        "mnist-master/train-labels-idx1-ubyte.gz"
+      ]
+    },
+    "optical+recognition+of+handwritten+digits.zip": {
+      "sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+      "bytes": 591292,
+      "members": [
+        "optdigits-orig.cv.Z",
+        "optdigits-orig.names",
+        "optdigits-orig.tra.Z",
+        "optdigits-orig.wdep.Z",
+        "optdigits-orig.windep.Z",
+        "optdigits.names",
+        "optdigits.tes",
+        "optdigits.tra",
+        "readme.txt"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "Chapter01_Professional_Studio_Development.zip pinned SHA-256",
+      "pass": true
+    },
+    {
+      "name": "Chapter01_Professional_Studio_Development.zip safe unique members",
+      "pass": true
+    },
+    {
+      "name": "Chapter01_Professional_Studio_Development.zip CRC",
+      "pass": true
+    },
+    {
+      "name": "Chapter01_Professional_Studio_Development.zip expected inputs",
+      "pass": true
+    },
+    {
+      "name": "mnist-master.zip pinned SHA-256",
+      "pass": true
+    },
+    {
+      "name": "mnist-master.zip safe unique members",
+      "pass": true
+    },
+    {
+      "name": "mnist-master.zip CRC",
+      "pass": true
+    },
+    {
+      "name": "mnist-master.zip expected inputs",
+      "pass": true
+    },
+    {
+      "name": "optical+recognition+of+handwritten+digits.zip pinned SHA-256",
+      "pass": true
+    },
+    {
+      "name": "optical+recognition+of+handwritten+digits.zip safe unique members",
+      "pass": true
+    },
+    {
+      "name": "optical+recognition+of+handwritten+digits.zip CRC",
+      "pass": true
+    },
+    {
+      "name": "optical+recognition+of+handwritten+digits.zip expected inputs",
+      "pass": true
+    },
+    {
+      "name": "unambiguous existing professional extension",
+      "pass": true
+    },
+    {
+      "name": "optdigits input and network sizes",
+      "pass": true
+    },
+    {
+      "name": "optdigits official and validation split counts",
+      "pass": true
+    },
+    {
+      "name": "optdigits independent test confusion counts",
+      "pass": true
+    },
+    {
+      "name": "optdigits independent accuracy agrees with confusion matrix",
+      "pass": true
+    },
+    {
+      "name": "optdigits 15 epochs with finite recorded metrics",
+      "pass": true
+    },
+    {
+      "name": "optdigits native held-out examples",
+      "pass": true
+    },
+    {
+      "name": "optdigits serialized weights reproduce all 200 PyTorch logits",
+      "pass": true
+    },
+    {
+      "name": "optdigits serialized weights reproduce all 200 predicted classes",
+      "pass": true
+    },
+    {
+      "name": "Optdigits bitmaps contain within-block variation",
+      "pass": true
+    },
+    {
+      "name": "mnist input and network sizes",
+      "pass": true
+    },
+    {
+      "name": "mnist official and validation split counts",
+      "pass": true
+    },
+    {
+      "name": "mnist independent test confusion counts",
+      "pass": true
+    },
+    {
+      "name": "mnist independent accuracy agrees with confusion matrix",
+      "pass": true
+    },
+    {
+      "name": "mnist 15 epochs with finite recorded metrics",
+      "pass": true
+    },
+    {
+      "name": "mnist native held-out examples",
+      "pass": true
+    },
+    {
+      "name": "mnist serialized weights reproduce all 200 PyTorch logits",
+      "pass": true
+    },
+    {
+      "name": "mnist serialized weights reproduce all 200 predicted classes",
+      "pass": true
+    },
+    {
+      "name": "all prior chapter bytes preserved",
+      "pass": true
+    },
+    {
+      "name": "23 original lab IDs",
+      "pass": true
+    },
+    {
+      "name": "byte-for-byte deterministic rebuild",
+      "pass": true
+    }
+  ],
+  "serialized_weight_parity": {
+    "optdigits": {
+      "samples": 200,
+      "max_logit_error": 2.2539637205554186e-06
+    },
+    "mnist": {
+      "samples": 200,
+      "max_logit_error": 7.033948046242244e-06
+    }
+  },
+  "models": {
+    "optdigits": {
+      "name": "UCI Optdigits — native 32×32",
+      "side": 32,
+      "architecture": [
+        1024,
+        64,
+        32,
+        10
+      ],
+      "train_count": 1741,
+      "validation_count": 193,
+      "test_count": 1797,
+      "test_accuracy": 0.9220923781394958,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 2.019896988961835,
+          "val_accuracy": 0.7098445892333984
+        },
+        {
+          "epoch": 2,
+          "loss": 1.2689378742237738,
+          "val_accuracy": 0.8704662919044495
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6965991527030415,
+          "val_accuracy": 0.9067357778549194
+        },
+        {
+          "epoch": 4,
+          "loss": 0.40588654166045784,
+          "val_accuracy": 0.9119170904159546
+        },
+        {
+          "epoch": 5,
+          "loss": 0.27640946714409736,
+          "val_accuracy": 0.9430052042007446
+        },
+        {
+          "epoch": 6,
+          "loss": 0.21061708977138907,
+          "val_accuracy": 0.9481865167617798
+        },
+        {
+          "epoch": 7,
+          "loss": 0.17453820798021838,
+          "val_accuracy": 0.9533678889274597
+        },
+        {
+          "epoch": 8,
+          "loss": 0.14622566799779244,
+          "val_accuracy": 0.9585492014884949
+        },
+        {
+          "epoch": 9,
+          "loss": 0.12870743304987464,
+          "val_accuracy": 0.9792746305465698
+        },
+        {
+          "epoch": 10,
+          "loss": 0.10761283976996787,
+          "val_accuracy": 0.9637305736541748
+        },
+        {
+          "epoch": 11,
+          "loss": 0.09265921938049594,
+          "val_accuracy": 0.9481865167617798
+        },
+        {
+          "epoch": 12,
+          "loss": 0.08068401245362863,
+          "val_accuracy": 0.9585492014884949
+        },
+        {
+          "epoch": 13,
+          "loss": 0.0743450472673796,
+          "val_accuracy": 0.9740932583808899
+        },
+        {
+          "epoch": 14,
+          "loss": 0.06447711936158054,
+          "val_accuracy": 0.9740932583808899
+        },
+        {
+          "epoch": 15,
+          "loss": 0.05843557741563598,
+          "val_accuracy": 0.9792746305465698
+        }
+      ],
+      "confusion": [
+        [
+          176,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          169,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          9,
+          154,
+          12,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          6,
+          169,
+          0,
+          3,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          176,
+          0,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          178,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          177,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          161,
+          2,
+          11
+        ],
+        [
+          0,
+          18,
+          0,
+          1,
+          0,
+          7,
+          2,
+          0,
+          140,
+          6
+        ],
+        [
+          0,
+          2,
+          4,
+          4,
+          4,
+          7,
+          0,
+          0,
+          2,
+          157
+        ]
+      ],
+      "seed": 42,
+      "source_hashes": {
+        "optdigits-orig.tra.Z": "8e0688376b62133bf1db0e93e83570d5a81131a29674accd5e9975220bdebbc6",
+        "optdigits-orig.windep.Z": "2f247a4358d6af91988699a23cd452c8d688d94e6cd0b9d993eb34bba898a8ed"
+      },
+      "torch_version": "2.15.0+cpu"
+    },
+    "mnist": {
+      "name": "MNIST — native 28×28",
+      "side": 28,
+      "architecture": [
+        784,
+        64,
+        32,
+        10
+      ],
+      "train_count": 54000,
+      "validation_count": 6000,
+      "test_count": 10000,
+      "test_accuracy": 0.9714000225067139,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.5461694600604199,
+          "val_accuracy": 0.9196666479110718
+        },
+        {
+          "epoch": 2,
+          "loss": 0.2352305225442957,
+          "val_accuracy": 0.9363333582878113
+        },
+        {
+          "epoch": 3,
+          "loss": 0.1793047557097894,
+          "val_accuracy": 0.9484999775886536
+        },
+        {
+          "epoch": 4,
+          "loss": 0.14381271625448155,
+          "val_accuracy": 0.9586666822433472
+        },
+        {
+          "epoch": 5,
+          "loss": 0.12220601729110435,
+          "val_accuracy": 0.9611666798591614
+        },
+        {
+          "epoch": 6,
+          "loss": 0.10398612208278091,
+          "val_accuracy": 0.9631666541099548
+        },
+        {
+          "epoch": 7,
+          "loss": 0.0903493128253354,
+          "val_accuracy": 0.965666651725769
+        },
+        {
+          "epoch": 8,
+          "loss": 0.07974055486696738,
+          "val_accuracy": 0.9653333425521851
+        },
+        {
+          "epoch": 9,
+          "loss": 0.07005616821900562,
+          "val_accuracy": 0.9670000076293945
+        },
+        {
+          "epoch": 10,
+          "loss": 0.06357821756711712,
+          "val_accuracy": 0.9701666831970215
+        },
+        {
+          "epoch": 11,
+          "loss": 0.05609556404418416,
+          "val_accuracy": 0.9693333506584167
+        },
+        {
+          "epoch": 12,
+          "loss": 0.05027169645936401,
+          "val_accuracy": 0.9729999899864197
+        },
+        {
+          "epoch": 13,
+          "loss": 0.0449421573833183,
+          "val_accuracy": 0.9714999794960022
+        },
+        {
+          "epoch": 14,
+          "loss": 0.040198539868549064,
+          "val_accuracy": 0.9738333225250244
+        },
+        {
+          "epoch": 15,
+          "loss": 0.034889299692930996,
+          "val_accuracy": 0.9710000157356262
+        }
+      ],
+      "confusion": [
+        [
+          967,
+          0,
+          1,
+          2,
+          2,
+          1,
+          1,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          1121,
+          3,
+          2,
+          0,
+          0,
+          3,
+          1,
+          5,
+          0
+        ],
+        [
+          6,
+          2,
+          998,
+          10,
+          1,
+          0,
+          2,
+          8,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          989,
+          0,
+          3,
+          0,
+          5,
+          1,
+          8
+        ],
+        [
+          6,
+          0,
+          6,
+          0,
+          948,
+          1,
+          2,
+          6,
+          0,
+          13
+        ],
+        [
+          6,
+          0,
+          0,
+          18,
+          1,
+          856,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          3,
+          1,
+          2,
+          7,
+          6,
+          926,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          6,
+          9,
+          5,
+          0,
+          1,
+          0,
+          999,
+          1,
+          7
+        ],
+        [
+          9,
+          0,
+          7,
+          7,
+          4,
+          2,
+          2,
+          2,
+          935,
+          6
+        ],
+        [
+          4,
+          5,
+          1,
+          7,
+          8,
+          2,
+          0,
+          6,
+          1,
+          975
+        ]
+      ],
+      "seed": 42,
+      "source_hashes": {
+        "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+        "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+        "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+        "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+      },
+      "torch_version": "2.15.0+cpu"
+    }
+  },
+  "browser": {
+    "checks": [
+      {
+        "name": "23 editable MathML studios",
+        "passed": true
+      },
+      {
+        "name": "both course brands",
+        "passed": true
+      },
+      {
+        "name": "lab-rule opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-rule a at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule a finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule a at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rule a finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rule opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-rule b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rule b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rule opens x with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-rule x at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule x finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rule x at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rule x finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron opens x with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron x at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron x finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron x at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron x finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-neuron b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-network w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network opens d with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-network d at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network d finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network d at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network d finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network opens l with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-network l at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network l finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network l at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network l finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network opens o with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-network o at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network o finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-network o at max",
+        "passed": true
+      },
+      {
+        "name": "lab-network o finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-reg w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg opens x with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-reg x at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg x finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg x at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg x finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-reg b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-reg b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-reg b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gd w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd opens e with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gd e at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd e finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd e at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd e finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd opens k with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gd k at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd k finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gd k at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gd k finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster opens x with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster x at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster x finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster x at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster x finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster a at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster a finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster a at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster a finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cluster b finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-iris opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-iris a at min",
+        "passed": true
+      },
+      {
+        "name": "real-iris a finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-iris a at max",
+        "passed": true
+      },
+      {
+        "name": "real-iris a finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-iris opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-iris b at min",
+        "passed": true
+      },
+      {
+        "name": "real-iris b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-iris b at max",
+        "passed": true
+      },
+      {
+        "name": "real-iris b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cls w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls opens x with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cls x at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls x finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls x at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls x finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cls b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls opens t with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-cls t at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls t finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-cls t at max",
+        "passed": true
+      },
+      {
+        "name": "lab-cls t finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-digits a at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits a finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits a at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits a finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-digits b at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits b at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits b finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits opens c with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-digits c at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits c finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-digits c at max",
+        "passed": true
+      },
+      {
+        "name": "real-digits c finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-mask a at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask a finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask a at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask a finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask opens h with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-mask h at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask h finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask h at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask h finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask opens w with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-mask w at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask w finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-mask w at max",
+        "passed": true
+      },
+      {
+        "name": "lab-mask w finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth opens f with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-depth f at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth f finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth f at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth f finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth opens h with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-depth h at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth h finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth h at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth h finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth opens z with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-depth z at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth z finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-depth z at max",
+        "passed": true
+      },
+      {
+        "name": "lab-depth z finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel opens r with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-pixel r at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel r finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel r at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel r finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel opens g with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-pixel g at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel g finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel g at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel g finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-pixel b at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-pixel b at max",
+        "passed": true
+      },
+      {
+        "name": "real-pixel b finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins opens s with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-coins s at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins s finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins s at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins s finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-coins a at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins a finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins a at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins a finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-coins b at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-coins b at max",
+        "passed": true
+      },
+      {
+        "name": "real-coins b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen opens p with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gen p at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen p finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen p at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen p finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gen a at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen a finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen a at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen a finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-gen b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-gen b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-gen b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint a at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint a finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint a at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint a finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint b at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint b finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint b at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint opens c with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint c at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint c finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint c at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint c finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint opens d with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint d at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint d finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint d at max",
+        "passed": true
+      },
+      {
+        "name": "lab-inpaint d finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-token opens t with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-token t at min",
+        "passed": true
+      },
+      {
+        "name": "lab-token t finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-token t at max",
+        "passed": true
+      },
+      {
+        "name": "lab-token t finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-restore opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-restore a at min",
+        "passed": true
+      },
+      {
+        "name": "real-restore a finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-restore a at max",
+        "passed": true
+      },
+      {
+        "name": "real-restore a finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-restore opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-restore b at min",
+        "passed": true
+      },
+      {
+        "name": "real-restore b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-restore b at max",
+        "passed": true
+      },
+      {
+        "name": "real-restore b finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-latent opens t with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-latent t at min",
+        "passed": true
+      },
+      {
+        "name": "lab-latent t finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-latent t at max",
+        "passed": true
+      },
+      {
+        "name": "lab-latent t finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rl opens g with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-rl g at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rl g finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rl g at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rl g finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rl opens r with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-rl r at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rl r finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-rl r at max",
+        "passed": true
+      },
+      {
+        "name": "lab-rl r finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-shift opens s with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-shift s at min",
+        "passed": true
+      },
+      {
+        "name": "lab-shift s finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-shift s at max",
+        "passed": true
+      },
+      {
+        "name": "lab-shift s finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-shift opens m with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-shift m at min",
+        "passed": true
+      },
+      {
+        "name": "lab-shift m finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-shift m at max",
+        "passed": true
+      },
+      {
+        "name": "lab-shift m finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit opens d with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit d at min",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit d finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit d at max",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit d finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit opens n with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit n at min",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit n finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit n at max",
+        "passed": true
+      },
+      {
+        "name": "lab-overfit n finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split opens n with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-split n at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split n finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split n at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split n finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split opens t with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-split t at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split t finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split t at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split t finite at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split opens v with keyboard",
+        "passed": true
+      },
+      {
+        "name": "lab-split v at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split v finite at min",
+        "passed": true
+      },
+      {
+        "name": "lab-split v at max",
+        "passed": true
+      },
+      {
+        "name": "lab-split v finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-light opens a with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-light a at min",
+        "passed": true
+      },
+      {
+        "name": "real-light a finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-light a at max",
+        "passed": true
+      },
+      {
+        "name": "real-light a finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-light opens i with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-light i at min",
+        "passed": true
+      },
+      {
+        "name": "real-light i finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-light i at max",
+        "passed": true
+      },
+      {
+        "name": "real-light i finite at max",
+        "passed": true
+      },
+      {
+        "name": "real-light opens b with keyboard",
+        "passed": true
+      },
+      {
+        "name": "real-light b at min",
+        "passed": true
+      },
+      {
+        "name": "real-light b finite at min",
+        "passed": true
+      },
+      {
+        "name": "real-light b at max",
+        "passed": true
+      },
+      {
+        "name": "real-light b finite at max",
+        "passed": true
+      },
+      {
+        "name": "known linear regression output",
+        "passed": true
+      },
+      {
+        "name": "three class softmax sums to one",
+        "passed": true
+      },
+      {
+        "name": "editing regression updates results and sensitivity canvas",
+        "passed": true
+      },
+      {
+        "name": "editable equation export",
+        "passed": true
+      },
+      {
+        "name": "trained digit studio enabled",
+        "passed": true
+      },
+      {
+        "name": "optdigits native input dimensions",
+        "passed": true
+      },
+      {
+        "name": "optdigits 0 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "optdigits 0 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "optdigits 0 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "optdigits 19 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "optdigits 19 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "optdigits 19 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "optdigits 40 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "optdigits 40 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "optdigits 40 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "optdigits 120 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "optdigits 120 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "optdigits 120 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "optdigits 199 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "optdigits 199 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "optdigits 199 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "optdigits blank drawing canvas",
+        "passed": true
+      },
+      {
+        "name": "optdigits paint edits native pixels",
+        "passed": true
+      },
+      {
+        "name": "optdigits eraser edits native pixels",
+        "passed": true
+      },
+      {
+        "name": "optdigits PNG native dimensions",
+        "passed": true
+      },
+      {
+        "name": "mnist native input dimensions",
+        "passed": true
+      },
+      {
+        "name": "mnist 0 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "mnist 0 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "mnist 0 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "mnist 19 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "mnist 19 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "mnist 19 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "mnist 40 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "mnist 40 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "mnist 40 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "mnist 120 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "mnist 120 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "mnist 120 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "mnist 199 original pixels and label",
+        "passed": true
+      },
+      {
+        "name": "mnist 199 PyTorch argmax parity",
+        "passed": true
+      },
+      {
+        "name": "mnist 199 PyTorch probabilities",
+        "passed": true
+      },
+      {
+        "name": "mnist blank drawing canvas",
+        "passed": true
+      },
+      {
+        "name": "mnist paint edits native pixels",
+        "passed": true
+      },
+      {
+        "name": "mnist eraser edits native pixels",
+        "passed": true
+      },
+      {
+        "name": "mnist PNG native dimensions",
+        "passed": true
+      },
+      {
+        "name": "native Coins photo and mask",
+        "passed": true
+      },
+      {
+        "name": "precise single pixel mask",
+        "passed": true
+      },
+      {
+        "name": "mask PNG preserves native dimensions",
+        "passed": true
+      },
+      {
+        "name": "mask undo restores all pixels",
+        "passed": true
+      },
+      {
+        "name": "keyboard matrix cell edits mask",
+        "passed": true
+      },
+      {
+        "name": "undo also covers matrix edit",
+        "passed": true
+      },
+      {
+        "name": "threshold selects a nontrivial subset",
+        "passed": true
+      },
+      {
+        "name": "four registered channel matrices",
+        "passed": true
+      },
+      {
+        "name": "pixel studio has original, channels, ROI and histogram",
+        "passed": true
+      },
+      {
+        "name": "matrix selection synchronized across channels",
+        "passed": true
+      },
+      {
+        "name": "local upload retains resolution",
+        "passed": true
+      },
+      {
+        "name": "matrix values match BT.601",
+        "passed": true
+      },
+      {
+        "name": "complete CSV preserves all pixel coordinates and channels",
+        "passed": true
+      },
+      {
+        "name": "all original lab controls expandable",
+        "passed": true
+      },
+      {
+        "name": "edited Python with standard-library import runs offline",
+        "passed": true
+      },
+      {
+        "name": "no horizontal page overflow at 390px",
+        "passed": true
+      },
+      {
+        "name": "no horizontal page overflow at 768px",
+        "passed": true
+      },
+      {
+        "name": "no horizontal page overflow at 1440px",
+        "passed": true
+      },
+      {
+        "name": "zero HTTP requests with browser networking offline",
+        "passed": true
+      },
+      {
+        "name": "zero JavaScript runtime errors",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "http_requests": [],
+    "timings_ms": {
+      "ready_ms": 923,
+      "optdigits_inference_and_ui_median_ms": 2.4,
+      "mnist_inference_and_ui_median_ms": 2.2,
+      "python_wall_ms": 4181
+    }
+  },
+  "legacy": {
+    "checks": [
+      {
+        "name": "23 old labs",
+        "pass": true
+      },
+      {
+        "name": "23 formula panels",
+        "pass": true
+      },
+      {
+        "name": "21 independent numerical examples",
+        "pass": true
+      },
+      {
+        "name": "6 real data labs",
+        "pass": true
+      },
+      {
+        "name": "original quiz retained",
+        "pass": true
+      },
+      {
+        "name": "MathML in all labs",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "finite micro-lab output",
+        "pass": true
+      },
+      {
+        "name": "original regression MSE",
+        "pass": true
+      },
+      {
+        "name": "comparison captures snapshot",
+        "pass": true
+      },
+      {
+        "name": "comparison reset",
+        "pass": true
+      },
+      {
+        "name": "original held-out accuracy",
+        "pass": true
+      },
+      {
+        "name": "editable 32x32 canvas",
+        "pass": true
+      },
+      {
+        "name": "digit studio prediction present",
+        "pass": true
+      },
+      {
+        "name": "blank digit canvas",
+        "pass": true
+      },
+      {
+        "name": "digit paint changes pixels",
+        "pass": true
+      },
+      {
+        "name": "digit export PNG native 32",
+        "pass": true
+      },
+      {
+        "name": "native coin image and mask dimensions",
+        "pass": true
+      },
+      {
+        "name": "single pixel mask",
+        "pass": true
+      },
+      {
+        "name": "undo mask",
+        "pass": true
+      },
+      {
+        "name": "threshold mask nonempty",
+        "pass": true
+      },
+      {
+        "name": "mask PNG preserves native dimensions",
+        "pass": true
+      },
+      {
+        "name": "uploaded image native dimensions",
+        "pass": true
+      },
+      {
+        "name": "dark theme",
+        "pass": true
+      },
+      {
+        "name": "mobile global width",
+        "pass": true
+      },
+      {
+        "name": "no browser errors",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "runtime": "Chromium file://",
+    "limitations": [
+      "Pyodide online runtime and physical printing not tested"
+    ]
+  },
+  "html": {
+    "bytes": 13590234,
+    "sha256": "e30c6f9b2e50a3f8208f68607c18357f229e26ca9d7dca7d36d9f91a3da869c6"
+  }
+}
