@@ -1,0 +1,23 @@
+
+/* XVARNA: additive Chapter 01 lab enhancements, follows inherited theme */
+.lx-panel{margin:1.35rem 0 0;padding:clamp(.9rem,2.4vw,1.6rem);border:1px solid #5b998680;border-radius:20px;background:linear-gradient(145deg,#2c997a0d,#c6a45e13);min-width:0}
+.lx-kicker{font-size:.72rem;letter-spacing:.08em;font-weight:700;color:inherit;opacity:.72}
+.lx-panel h4{font-size:1.13rem;margin:.5rem 0;color:inherit}
+.lx-panel p{line-height:1.95}
+.lx-math{direction:ltr;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.6rem;margin:1rem 0}
+.lx-math math{display:block;max-width:100%;overflow:auto;padding:1rem .5rem;border:1px solid #78948755;border-radius:12px;background:#76998c0b;font-size:1.05rem}
+.lx-tools{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.8rem 0}
+.lx-tools button{border:1px solid #5d8e7c99;border-radius:9px;padding:.55rem .85rem;background:#3c947e1a;color:inherit;cursor:pointer;font:inherit;font-size:.84rem}
+.lx-tools button:hover,.lx-tools button:focus-visible{outline:2px solid #bf9b50;outline-offset:2px}
+.lx-compare{overflow:auto;max-width:100%}.lx-table{width:100%;font-size:.8rem;min-width:420px;border-collapse:collapse}.lx-table td,.lx-table th{border:1px solid #78948755;padding:.6rem;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.lx-panel textarea{width:100%;box-sizing:border-box;min-height:75px;border:1px solid #78948788;border-radius:10px;padding:.6rem;font:inherit;color:inherit;background:transparent}
+.lx-special{margin-top:1.3rem;padding:1rem;border:1px solid #c6a45e88;border-radius:16px;min-width:0}
+.lx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem;direction:ltr}
+.lx-pair figure{margin:0;min-width:0}.lx-pair figcaption{direction:rtl;text-align:center;padding:.5rem;font-size:.85rem}
+.lx-pair canvas{display:block;width:100%;height:auto;max-width:100%;touch-action:none;cursor:crosshair;border:1px solid #78948788;border-radius:8px;box-sizing:border-box}
+.lx-pair canvas.lx-digit{image-rendering:pixelated;max-width:400px;margin:auto;background:#000;aspect-ratio:1}
+.lx-range{display:flex;flex-direction:column;flex:1 1 155px;min-width:0;max-width:100%;font-size:.84rem}.lx-range input{width:100%}.lx-range output{font-variant-numeric:tabular-nums}
+.lx-result{direction:rtl;font-variant-numeric:tabular-nums;padding:.65rem;border-radius:10px;border:1px solid #78948755;overflow-wrap:anywhere}
+.lx-tools input[type=file]{max-width:100%;font:inherit;font-size:.8rem}
+@media(max-width:640px){.lx-pair{grid-template-columns:minmax(0,1fr)}.lx-special{padding:.65rem}.lx-panel{padding:.8rem}.lx-math math{font-size:.94rem}}
+@media print{.lx-tools,.lx-panel textarea{display:none}.lx-panel{break-inside:avoid}}
