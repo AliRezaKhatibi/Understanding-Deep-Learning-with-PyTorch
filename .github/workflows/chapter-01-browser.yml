@@ -1,0 +1,28 @@
+name: Chapter 01 interactive browser
+on:
+  pull_request:
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/chapter-01/**'
+      - '.github/workflows/chapter-01-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - name: Validate interactive chapter from file
+        run: python 07-Jade-Notes/Interactive-HTML/chapter-01/test_lab_enhancement.py
+      - name: Retain fresh browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chapter-01-browser-report
+          path: 07-Jade-Notes/Interactive-HTML/chapter-01/validation-latest/
