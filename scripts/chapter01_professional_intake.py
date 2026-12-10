@@ -30,6 +30,10 @@ DATA_FILES = {
     },
 }
 MARKER = re.compile(rb"\n/\* BEGIN CHAPTER 01 PROFESSIONAL STUDIO \*/[\s\S]*?/\* END CHAPTER 01 PROFESSIONAL STUDIO \*/\n")
+GALLERY_BLOCKS = re.compile(
+    rb"<!-- BEGIN CHAPTER 01 VISUAL GALLERY -->[\s\S]*?<!-- END CHAPTER 01 VISUAL GALLERY -->"
+    rb"|/\* BEGIN CHAPTER 01 VISUAL GALLERY \*/[\s\S]*?/\* END CHAPTER 01 VISUAL GALLERY \*/"
+)
 report = {"stage": "intake", "archives": {}, "checks": []}
 
 
@@ -141,7 +145,7 @@ def main():
     audit_archives(WORK / "data")
     models_path = STUDIO / "digit-models.json"
     html = CHAPTER / "chapter-01.html"
-    baseline, count = MARKER.subn(b"", html.read_bytes())
+    baseline, count = MARKER.subn(b"", GALLERY_BLOCKS.sub(b"", html.read_bytes()))
     check("unambiguous existing professional extension", count in (0, 2))
 
     report["stage"] = "training"
@@ -150,7 +154,7 @@ def main():
     report["stage"] = "browser"
     cache = WORK / "pyodide"
     python(STUDIO / "build_studios.py", "--chapter", html, "--runtime-cache", cache, "--out", html)
-    check("all prior chapter bytes preserved", MARKER.sub(b"", html.read_bytes()) == baseline)
+    check("all prior chapter bytes preserved", MARKER.sub(b"", GALLERY_BLOCKS.sub(b"", html.read_bytes())) == baseline)
     check("23 original lab IDs", len(re.findall(rb'id="(?:lab|real)-[^"]+"', baseline)) == 23)
 
     rebuilt = WORK / "rebuilt.html"

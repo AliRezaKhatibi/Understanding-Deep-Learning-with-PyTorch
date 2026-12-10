@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse, base64, io, json, re, hashlib
 from PIL import Image
 from offline_python import runtime_payload
+from visual_gallery import integrate_gallery
 from skimage import data
 from sklearn.datasets import load_iris
 P=Path(__file__).resolve().parent
@@ -35,9 +36,15 @@ def main():
  ap.add_argument('--models', type=Path, default=P / 'digit-models.json')
  ap.add_argument('--runtime-cache', type=Path, default=Path.home() / '.cache' / 'chapter01-pyodide')
  ap.add_argument('--out', type=Path, default=P / 'preview.html')
+ ap.add_argument('--gallery-only', action='store_true', help='Add or refresh the gallery in a built chapter')
  a = ap.parse_args()
  base = a.chapter.read_text(encoding='utf-8') if a.chapter else preview()
- html = integrate(base, a.models, a.runtime_cache if a.chapter else None)
+ if a.gallery_only and not a.chapter:
+  ap.error('--gallery-only requires --chapter')
+ html = base if a.gallery_only else integrate(base, a.models, a.runtime_cache if a.chapter else None)
+ if a.chapter:
+  models = json.loads(a.models.read_text(encoding='utf-8')) if a.models.exists() else None
+  html = integrate_gallery(html, models)
  a.out.write_text(html, encoding='utf-8')
  print(a.out, len(html.encode()), hashlib.sha256(html.encode()).hexdigest())
 

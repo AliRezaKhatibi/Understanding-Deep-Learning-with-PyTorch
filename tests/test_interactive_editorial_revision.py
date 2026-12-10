@@ -45,6 +45,13 @@ def test_editorial_revision(chapter):
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
     if chapter == 1:
+        gallery_markers = (
+            (r"<!-- BEGIN CHAPTER 01 VISUAL GALLERY -->", r"<!-- END CHAPTER 01 VISUAL GALLERY -->"),
+            (r"/\* BEGIN CHAPTER 01 VISUAL GALLERY \*/", r"/\* END CHAPTER 01 VISUAL GALLERY \*/"),
+        )
+        for (start, end), expected in zip(gallery_markers, (8, 2)):
+            restored, count = re.subn(start + r"[\s\S]*?" + end, "", restored)
+            assert count == expected
         restored, studio_blocks = re.subn(
             r"\n/\* BEGIN CHAPTER 01 PROFESSIONAL STUDIO \*/[\s\S]*?/\* END CHAPTER 01 PROFESSIONAL STUDIO \*/\n",
             "", restored,
