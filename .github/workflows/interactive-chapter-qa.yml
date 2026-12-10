@@ -1,0 +1,76 @@
+name: Interactive Chapter QA
+on:
+  pull_request:
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/**'
+      - 'scripts/validate_interactive_release.py'
+      - '.github/workflows/interactive-chapter-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - '07-Jade-Notes/Interactive-HTML/**'
+      - 'scripts/validate_interactive_release.py'
+      - '.github/workflows/interactive-chapter-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ['01', '02', '03', '04', '05']
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      CHAPTER: ${{ matrix.chapter }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+          python -m pip install playwright beautifulsoup4 scikit-learn scikit-image pillow
+          python -m playwright install --with-deps chromium
+      - name: Rebuild committed standalone HTML
+        run: python scripts/validate_interactive_release.py --chapter "$((10#$CHAPTER))" --mode rebuild --output "qa/$CHAPTER"
+      - name: Browser real file and HTTP origin
+        if: always()
+        run: python scripts/validate_interactive_release.py --chapter "$((10#$CHAPTER))" --mode browser --output "qa/$CHAPTER"
+      - name: Execute teacher notebook and validate student structure
+        if: always()
+        run: |
+          mkdir -p "qa/$CHAPTER"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import nbformat
+          from nbclient import NotebookClient
+          n = os.environ["CHAPTER"]
+          folder = Path("07-Jade-Notes/Interactive-HTML") / f"chapter-{n}"
+          out = Path("qa") / n
+          student = nbformat.read(folder / f"chapter{n}_starter.ipynb", as_version=4)
+          nbformat.validate(student)
+          teacher = nbformat.read(folder / f"chapter{n}_teacher.ipynb", as_version=4)
+          nbformat.validate(teacher)
+          NotebookClient(teacher, timeout=300, kernel_name="python3",
+                         resources={"metadata": {"path": str(folder.resolve())}}).execute()
+          nbformat.write(teacher, out / "teacher-executed.ipynb")
+          print("Teacher executed; starter schema validated (intentional TODOs not executed).")
+          PY
+      - name: Publish new QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interactive-chapter-${{ matrix.chapter }}-qa
+          path: qa/${{ matrix.chapter }}/
+          if-no-files-found: warn
