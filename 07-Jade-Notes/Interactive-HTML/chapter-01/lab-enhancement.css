@@ -21,3 +21,9 @@
 .lx-tools input[type=file]{max-width:100%;font:inherit;font-size:.8rem}
 @media(max-width:640px){.lx-pair{grid-template-columns:minmax(0,1fr)}.lx-special{padding:.65rem}.lx-panel{padding:.8rem}.lx-math math{font-size:.94rem}}
 @media print{.lx-tools,.lx-panel textarea{display:none}.lx-panel{break-inside:avoid}}
+
+.lx-live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;margin:.75rem 0}
+.lx-live>div{border:1px solid #78948766;border-radius:12px;padding:.7rem;display:flex;flex-direction:column;gap:.3rem;min-width:0;background:#26866c0b}
+.lx-live small{font-size:.76rem;opacity:.85}
+.lx-live strong{font-size:1.04rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lx-micro a{display:inline-block;margin:.6rem 0}
