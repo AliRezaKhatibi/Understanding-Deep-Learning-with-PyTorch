@@ -10,7 +10,7 @@ Each chapter has a standalone HTML file and reproducible source under `chapter-0
 
 ## Chapter 01 — Introduction
 
-**Session 01 — v1.1.0.** The complete extracted package is available in [chapter-01/](chapter-01/).
+**Session 01 — v1.2.0-rc1 lab extension (base v1.1.0).** The complete extracted package is available in [chapter-01/](chapter-01/).
 
 [Standalone HTML](chapter-01/chapter-01.html) · [Session README](chapter-01/README.md) · [Student notebook](chapter-01/chapter01_starter.ipynb) · [Teacher notebook](chapter-01/chapter01_teacher.ipynb) · [Manifest](chapter-01/manifest.json) · [Included browser test report](chapter-01/test-results.json).
 
@@ -60,3 +60,6 @@ Temporary intake: `temp/` on the main branch. Upload a complete session ZIP ther
 ## Scientific and editorial revision of chapters 01–05
 
 The incremental narrative and derivation expansion is documented in [revision verification](SCIENTIFIC_EDITORIAL_REVISION_01_05.md). See the individual `CONTENT_COVERAGE.md` reports in chapters 01–05. The permanent [quality standard](QUALITY_STANDARD.md) applies to all later chapters. Scientific completeness and fresh browser validation remain separate release gates; earlier runtime reports are historical.
+
+
+Chapter 01 lab extension: 23 mathematical investigation panels, 21 independent live numerical examples, editable 32×32 digit canvas with native 8×8 inference, real-image native-resolution mask studio. The [chapter README](chapter-01/README.md) records current checks and outstanding release gates.
