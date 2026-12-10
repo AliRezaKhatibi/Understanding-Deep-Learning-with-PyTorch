@@ -84,6 +84,35 @@ def main():
             saved = json.loads(Path(downloaded.value.path()).read_text())
             check("editable equation export", saved[0]["parameters"]["w"] == 5 and saved[0]["result"][0][1] == 16)
 
+            plot = regression.locator(".pro-interactive-plot")
+            chart = plot.locator("..")
+            shape = chart.get_by_label("نمای نمودار", exact=True)
+            zoom = chart.get_by_label("بزرگ‌نمایی محور افقی", exact=True)
+            scale = chart.get_by_label("مقیاس عمودی", exact=True)
+            renders = []
+            for view in ("line", "points", "area"):
+                shape.select_option(view)
+                renders.append(plot.evaluate("canvas => canvas.toDataURL()"))
+            check("line, points and area have different renderings", len(set(renders)) == 3)
+            scale.select_option("symlog")
+            check("symmetric log scale renders signed values", plot.evaluate("canvas => canvas.toDataURL()") != renders[-1])
+            zoom.select_option("4")
+            panning = chart.get_by_label("جابجایی افقی", exact=True)
+            zoomed = plot.evaluate("canvas => canvas.toDataURL()")
+            panning.fill("0")
+            check("zoom enables pan and shifts the chart", panning.is_enabled() and plot.evaluate("canvas => canvas.toDataURL()") != zoomed)
+            chart.get_by_role("button", name="بازنشانی نما", exact=True).click()
+            check("reset restores scale, zoom and pan", zoom.input_value() == "1" and scale.input_value() == "linear" and panning.is_disabled())
+            shape.select_option("line")
+            plot.press("ArrowLeft")
+            check("keyboard inspection gives a sampled numeric pair", "w = 4.9" in chart.locator(".pro-plot-readout").inner_text())
+            plot.press("Escape")
+            check("escape returns to the current numeric pair", "w = 5" in chart.locator(".pro-plot-readout").inner_text())
+
+            cover = page.locator("#lab-mask .pro-equation").locator("..")
+            cover.get_by_label("خروجی محور عمودی", exact=True).select_option("1")
+            check("mask coverage is a chartable percentage", "25" in cover.locator(".pro-plot-readout").inner_text())
+
             digit = page.locator('#real-digits [data-studio="digits"]')
             check("trained digit studio enabled", digit.locator(".pro-warning").count() == 0)
             for key, side in (("optdigits", 32), ("mnist", 28)):
@@ -162,6 +191,67 @@ def main():
             check("complete CSV preserves all pixel coordinates and channels",
                   len(rows) == 17 * 11 and rows[-1] == {"x": "16", "y": "10", "R": "200", "G": "50", "B": "20", "Y": "91"})
 
+            editor = pixel.locator("[data-rgb-editor]")
+            fields = editor.locator('input[type="number"]')
+            apply = editor.get_by_role("button", name="اعمال RGB", exact=True)
+            undo_rgb = editor.get_by_role("button", name="واگرد RGB", exact=True)
+            set_original = editor.get_by_role("button", name="رنگ اصلی پیکسل", exact=True)
+            for field, value in zip(fields.all(), ("0", "120", "255")):
+                field.fill(value)
+            apply.click()
+            check("RGB edit updates all four selected channel matrices",
+                  pixel.locator(".pro-matrix td.selected").all_inner_texts() == ["0", "120", "255", "100"])
+            with page.expect_download() as downloaded:
+                pixel.get_by_role("button", name="CSV کامل کانال‌ها", exact=True).click()
+            with Path(downloaded.value.path()).open(newline="") as stream:
+                edited_rows = list(csv.DictReader(stream))
+            check("only the chosen pixel is edited in the full CSV",
+                  sum(a != b for a, b in zip(rows, edited_rows)) == 1
+                  and edited_rows[5 * 17 + 8] == {"x":"8", "y":"5", "R":"0", "G":"120", "B":"255", "Y":"100"})
+            with page.expect_download() as downloaded:
+                pixel.get_by_role("button", name="PNG نمای فعلی", exact=True).click()
+            with Image.open(downloaded.value.path()) as exported:
+                check("PNG preserves dimensions and the edited RGB triplet",
+                      exported.size == (17, 11) and exported.convert("RGB").getpixel((8, 5)) == (0, 120, 255))
+            gain = pixel.get_by_label("ضریب روشنایی α", exact=True)
+            gain.fill("0.5")
+            check("adjustment is applied to edited source values",
+                  pixel.locator(".pro-matrix td.selected").all_inner_texts()[:3] == ["0", "60", "128"])
+            gain.fill("1")
+            set_original.click()
+            check("restore uses the source pixel", pixel.locator(".pro-matrix td.selected").all_inner_texts()[:3] == ["200", "50", "20"])
+            undo_rgb.click()
+            check("restore is undoable", pixel.locator(".pro-matrix td.selected").all_inner_texts()[:3] == ["0", "120", "255"])
+            undo_rgb.click()
+            check("undo recovers source and clears the edit history", fields.first.input_value() == "200" and undo_rgb.is_disabled())
+            picker = editor.locator('input[type="color"]')
+            picker.fill("#34aa65")
+            apply.click()
+            check("color picker and numeric fields are synchronized",
+                  pixel.locator(".pro-matrix td.selected").all_inner_texts()[:3] == ["52", "170", "101"])
+            fields.first.fill("256")
+            apply.click()
+            check("out-of-range RGB is rejected",
+                  pixel.locator(".pro-matrix td.selected").all_inner_texts()[:3] == ["52", "170", "101"])
+            set_original.click()
+
+            hist = pixel.locator('canvas[aria-label="هیستوگرام RGB و شدت"]')
+            hist_panel = hist.locator("..")
+            hist_shape = hist_panel.get_by_label("نمای نمودار", exact=True)
+            hist_shape.select_option("cdf")
+            hist.press("ArrowLeft")
+            check("cumulative histogram starts at zero for absent pixels",
+                  "R = 0%" in hist_panel.locator(".pro-plot-readout").inner_text())
+            hist.focus()
+            for _ in range(2):
+                hist.press("ArrowRight")
+            blue = hist_panel.get_by_role("checkbox", name="B", exact=True)
+            blue.uncheck()
+            hist.press("ArrowRight")
+            check("histogram channel toggles affect the displayed readings",
+                  "B =" not in hist_panel.locator(".pro-plot-readout").inner_text())
+            blue.check()
+
             if not args.preview:
                 check("all original lab controls expandable", page.locator(".pro-old").count() == 23)
                 page.locator("#pyeditor").fill("from math import sqrt\nprint('offline:', sqrt(81))")
@@ -177,6 +267,27 @@ def main():
                 page.set_viewport_size({"width": width, "height": 844})
                 check(f"no horizontal page overflow at {width}px", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             page.set_viewport_size({"width": 390, "height": 844})
+            shape.select_option("line")
+            ticks = plot.evaluate("""canvas => {
+              const ctx = canvas.getContext('2d');
+              const fillText = ctx.fillText;
+              const ticks = [];
+              ctx.fillText = function(text, x, y, maxWidth) {
+                if (/^-?[0-9]/.test(String(text))) {
+                  const size = ctx.measureText(text).width;
+                  const left = this.textAlign === 'right' ? x - size : x - size / 2;
+                  ticks.push([String(text), left, left + size]);
+                }
+                return maxWidth === undefined ? fillText.call(this, text, x, y) : fillText.call(this, text, x, y, maxWidth);
+              };
+              canvas.closest('.pro-pane').querySelector('select').dispatchEvent(new Event('change'));
+              ctx.fillText = fillText;
+              return {ticks, width: canvas.getBoundingClientRect().width, direction: ctx.direction};
+            }""")
+            check("signed axis ticks fit the mobile canvas in an RTL document",
+                  ticks["direction"] == "ltr" and any(text.startswith("-") for text, _, _ in ticks["ticks"])
+                  and all(left >= 0 and right <= ticks["width"] for _, left, right in ticks["ticks"]))
+            plot.screenshot(path=str(args.out / "sensitivity-mobile.png"))
             pixel.locator(".pro-matrix").first.screenshot(path=str(args.out / "channel-mobile.png"))
             check("zero HTTP requests with browser networking offline", not requests)
             check("zero JavaScript runtime errors", not errors)
