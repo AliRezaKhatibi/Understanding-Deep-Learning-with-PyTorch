@@ -44,12 +44,13 @@ def test_editorial_revision(chapter):
         assert digest(raw) == entries[path]["sha256"], path
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
-    if chapter == 2 and "BEGIN CHAPTER 02 PROFESSIONAL STUDIO" in restored:
+    studio = f"CHAPTER {chapter:02} PROFESSIONAL STUDIO"
+    if chapter in (2, 3) and f"BEGIN {studio}" in restored:
         for start, end, expected in (
-            (r"<!-- BEGIN CHAPTER 02 PROFESSIONAL STUDIO -->", r"<!-- END CHAPTER 02 PROFESSIONAL STUDIO -->", 3),
-            (r"/\* BEGIN CHAPTER 02 PROFESSIONAL STUDIO \*/", r"/\* END CHAPTER 02 PROFESSIONAL STUDIO \*/", 2),
+            (f"<!-- BEGIN {studio} -->", f"<!-- END {studio} -->", 3),
+            (f"/* BEGIN {studio} */", f"/* END {studio} */", 2),
         ):
-            restored, count = re.subn(start + r"[\s\S]*?" + end, "", restored)
+            restored, count = re.subn(re.escape(start) + r"[\s\S]*?" + re.escape(end), "", restored)
             assert count == expected
         assert len(html.encode("utf-8")) > 30_000_000
     if chapter == 1:

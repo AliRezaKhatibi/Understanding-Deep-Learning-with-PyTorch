@@ -1,0 +1,31 @@
+<section class="intro ch3-studio">
+  <h2>استودیوی شبکه‌های عصبی کم‌عمق</h2>
+  <div id="ch3-hinges"></div>
+  <div id="ch3-regions"></div>
+  <div id="ch3-benchmark"></div>
+  <details class="ch2-disclosure"><summary>شبکه‌های ارقام از فصل اول · قلم و مشاهدهٔ فعال‌سازی‌ها</summary><div id="ch3-digits"></div></details>
+  <details class="ch2-disclosure"><summary>ورودی تصویر · ویرایش RGB و ماسک آموزشی</summary><div id="ch3-pixels"></div><div id="ch3-mask"></div></details>
+  <section class="pro" id="ch3-python">
+    <h3>پایتون آفلاین · محاسبهٔ دستی شبکه</h3>
+    <p>وزن خروجیِ واحد دوم را عوض کنید و ببینید شیب کدام بازه تغییر می‌کند.</p>
+    <label for="ch3-pyeditor">کد قابل ویرایش</label>
+    <textarea id="ch3-pyeditor" dir="ltr" rows="11" spellcheck="false">def relu(z):
+    return max(0, z)
+
+def forward(x):
+    h1, h2 = relu(x - 1), relu(x - 3)
+    return 1 + 2*h1 - 3*h2
+
+for x in (0, 1, 2, 3, 4):
+    print(f"x={x} -> output={forward(x)}")</textarea>
+    <div class="code-tools pro-controls"><button id="ch3-runpy" type="button">اجرای پایتون آفلاین</button></div>
+    <p class="muted">این مثال فقط به کتابخانهٔ استاندارد نیاز دارد.</p>
+    <pre dir="ltr" id="ch3-pyout" aria-live="polite">آمادهٔ اجرا</pre>
+  </section>
+  <section class="pro" id="ch3-exit">
+    <h3>تمرین خروج · خواندن یک شبکه از روی وزن‌ها</h3>
+    <p>شبکهٔ <bdi dir="ltr">f(x) = 1 + 2 ReLU(x − 1) − 3 ReLU(x − 3)</bdi> چند نقطهٔ شکست دارد؟ شیب را در سه بازه حساب کنید. سپس ضریب واحد دوم را صفر کنید و بگویید کدام شکست حذف می‌شود.</p>
+    <details><summary>پاسخ نمونه</summary><p>شکست‌ها در ۱ و ۳ رخ می‌دهند و شیب بازه‌ها به‌ترتیب صفر، ۲ و منفی ۱ است. با صفرکردن ضریب واحد دوم، شکست ۳ حذف می‌شود و شیب پس از ۱ برابر ۲ باقی می‌ماند.</p></details>
+    <p><a href="../chapter-04/chapter-04.html">فصل بعد · شبکه‌های عصبی عمیق</a></p>
+  </section>
+</section>

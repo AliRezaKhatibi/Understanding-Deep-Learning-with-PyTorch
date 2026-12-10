@@ -1,11 +1,16 @@
 {
   "chapter": 3,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
+      "path": "CONTENT_COVERAGE.md",
+      "bytes": 1800,
+      "sha256": "07f93b9fe5b0a87042eea2397ab891ba16b5cf2e099cf1ab8183a292ccd5543c"
+    },
+    {
       "path": "README.md",
-      "bytes": 3279,
-      "sha256": "398d594d851b9180ac06090857fb198259d6d90e012da26d2b5346c39f493e2f"
+      "bytes": 5201,
+      "sha256": "b5d4cb2691edc40859f45d312edd66094670c8154067e929bfbf392b02c5f6a7"
     },
     {
       "path": "assets/approximation.gif",
@@ -34,8 +39,8 @@
     },
     {
       "path": "chapter-03.html",
-      "bytes": 867729,
-      "sha256": "7cf49c0d13872ef6aadeab22da54df012934d807f571b916e59badf7dcd0d6e2"
+      "bytes": 40327225,
+      "sha256": "09c45cbaaebcbdae354861bccb3dbeda200bcd942a440186f34951d663c587a2"
     },
     {
       "path": "chapter03_example.py",
@@ -63,6 +68,11 @@
       "sha256": "365effaaca2c20cfe8d9081eb27cd0e1949c22a758a5e7d8a6393fb4fbc72662"
     },
     {
+      "path": "editorial-additions.json",
+      "bytes": 8503,
+      "sha256": "af313fe1c7ee73a634b4735800f1661b9fa2617a37688eb785659bcbef41420b"
+    },
+    {
       "path": "helpers.js",
       "bytes": 12724,
       "sha256": "87df5d7e63886349ace4519b860dff3dd319515a78c154c2f9628da5fa97a0b0"
@@ -76,6 +86,11 @@
       "path": "make_assets.py",
       "bytes": 4063,
       "sha256": "cef72be119014a39f77a9b1eb40c07eb6bedb76a10165832543740f4d2882b16"
+    },
+    {
+      "path": "math-format.json",
+      "bytes": 64629,
+      "sha256": "83e499a1d4cbc70b0b52e4bded145ddd96f14016ea0be42f41a90362ac2e55d8"
     },
     {
       "path": "preview-architecture.png",
@@ -133,6 +148,46 @@
       "sha256": "8faf155bc0624621bc3bbb3fe0cc581d586a51eea919412c53caace11be37019"
     },
     {
+      "path": "professional-studio/build_chapter03.py",
+      "bytes": 9978,
+      "sha256": "b1eaa9706346938f7677d8a9234345a8c6a1304817c14bb3b9b7ecbb778a221c"
+    },
+    {
+      "path": "professional-studio/chapter03.html",
+      "bytes": 793,
+      "sha256": "fdd4f02eef367cf3c09657bb7bda396b71105ea398b7f630dfe1745df8139a7d"
+    },
+    {
+      "path": "professional-studio/chapter03_data.py",
+      "bytes": 5945,
+      "sha256": "b973943123ed51c11f81119b31f7f2f04c2347d7bb3facbe51dbe31e4c2cc67c"
+    },
+    {
+      "path": "professional-studio/extension.html",
+      "bytes": 2377,
+      "sha256": "0cd967b78fb5e168887a06ec12e44828f5687d0fc44ef60a7fb05d707d0f8077"
+    },
+    {
+      "path": "professional-studio/results.json",
+      "bytes": 7084,
+      "sha256": "917a0b80a149de27ae236ea73a04dcf8ee94eb31ce60458a5164757957805f18"
+    },
+    {
+      "path": "professional-studio/studio.css",
+      "bytes": 738,
+      "sha256": "30f861921972f506ba44f72e9c87211ad473c33dee48ceefc85b61a205b7d490"
+    },
+    {
+      "path": "professional-studio/studio.js",
+      "bytes": 12268,
+      "sha256": "1e79f85461e1976dddb7b113559b67e0b82dcb2d3bd97a562059d5c83b03b393"
+    },
+    {
+      "path": "professional-studio/test_studio.py",
+      "bytes": 7491,
+      "sha256": "9edc8199269f2ccbce62a22f9f758bea945ad34e868503a90e2e465bae32d68b"
+    },
+    {
       "path": "python-results.txt",
       "bytes": 61,
       "sha256": "67b41f81d621268ae927567ffcbc6a13253e2aca773711afe5979d12cdd64298"
@@ -171,21 +226,6 @@
       "path": "ui.js",
       "bytes": 4446,
       "sha256": "2b2068199f2d9a173a7d88980fe4d767caae8eef50af2d09424b84a07990f75d"
-    },
-    {
-      "path": "math-format.json",
-      "bytes": 64629,
-      "sha256": "83e499a1d4cbc70b0b52e4bded145ddd96f14016ea0be42f41a90362ac2e55d8"
-    },
-    {
-      "path": "editorial-additions.json",
-      "bytes": 8503,
-      "sha256": "af313fe1c7ee73a634b4735800f1661b9fa2617a37688eb785659bcbef41420b"
-    },
-    {
-      "path": "CONTENT_COVERAGE.md",
-      "bytes": 834,
-      "sha256": "e259c8b19f50f5173e38e0cb074b6c8eefb9582364213afdaee7654ac87c703e"
     }
   ]
 }

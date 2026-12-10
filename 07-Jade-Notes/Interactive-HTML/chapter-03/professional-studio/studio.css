@@ -1,0 +1,9 @@
+.ch3-nav nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ch3-nav nav a{border:1px solid #869d92;border-radius:8px;padding:.3rem .65rem}
+.ch3-studio [id],.ch3-nav{scroll-margin-top:5rem}
+.ch3-unit-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:.55rem}
+.ch3-unit-inputs fieldset{border:1px solid #829a91;border-radius:8px;padding:.55rem;min-width:0}
+.ch3-unit-inputs input{width:100%}
+.pro .ch3-map{width:100%;max-width:600px;touch-action:pan-y;cursor:crosshair}
+.ch3-map + output{display:block;min-height:1.5rem;padding:.35rem 0}
+#ch3-pyeditor{width:100%;font:inherit;font-family:monospace;padding:.7rem;background:transparent;color:inherit;border:1px solid #829a91;border-radius:8px}
