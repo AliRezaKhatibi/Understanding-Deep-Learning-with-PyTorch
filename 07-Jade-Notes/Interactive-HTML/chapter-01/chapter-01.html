@@ -246,6 +246,10 @@
 .lesson-model h4 { direction: ltr; text-align: left; }
 .lesson-model .lesson-flow li { text-align: center; }
 .lesson-model .lesson-flow li b { font-size: 1.15rem; }
+.topic-stage .topic-axis { font-size: 13px; }
+@media (max-width: 480px) {
+  .topic-stage .topic-axis { font-size: 12px; }
+}
 /* END CHAPTER 01 TEACHING VISUALS */</style></head><body><header class="top"><div class="topinner"><div class="logo"><div aria-hidden="true" class="mark">∴</div><div>آکادمی رویش AI<small>DEEP LEARNING · XVARNA</small></div></div><div class="spacer"></div><span class="muted hide-mobile" id="progresstext"></span><button aria-expanded="false" class="mobile-nav" id="mobilemenu">فهرست</button><button id="theme">حالت تاریک</button><button id="present">حالت ارائه</button><button id="print">چاپ / PDF</button></div><div class="progress-track"><div id="progressbar"></div></div></header><div class="layout"><aside aria-label="فهرست فصل" class="sidebar"><h2>فصل ۰۱ · مسیر مطالعه</h2><input aria-label="جستجوی متن فصل" id="search" placeholder="جست‌وجوی فصل…" type="search"/><div class="muted" id="searchstatus"></div><hr/><nav id="toc"></nav><hr/><p class="muted">پیشرفت بر اساس بخش‌هایی است که خودت تکمیل‌شده علامت می‌زنی.</p><p class="muted">نسخه 1.1.0 · XVARNA</p></aside><main><div class="hero"><div><div class="eyebrow">آکادمی رویش AI · فصل ۰۱ · XVARNA</div><h1>یادگیری عمیق<br/>از ایده تا تجربه</h1><p>مقدمه و مفاهیم پایه؛ یک کتاب دیجیتال آزمایش‌محور برای دانشجویان بدون پیش‌نیاز شبکه عصبی.</p><div class="chips"><span class="chip">مدرس: علیرضا خطیبی</span></div><a class="cta" href="#unit-01">شروع مطالعه فصل</a></div><svg aria-label="شبکه عصبی سه لایه، نمایش شماتیک" role="img" viewbox="0 0 420 300"><g stroke="#85c5b0" stroke-opacity=".48" stroke-width="1.6"><path d="M45 75L145 40"></path><path d="M45 75L145 110"></path><path d="M45 75L145 180"></path><path d="M45 75L145 250"></path><path d="M45 150L145 40"></path><path d="M45 150L145 110"></path><path d="M45 150L145 180"></path><path d="M45 150L145 250"></path><path d="M45 225L145 40"></path><path d="M45 225L145 110"></path><path d="M45 225L145 180"></path><path d="M45 225L145 250"></path><path d="M145 40L275 70"></path><path d="M145 40L275 150"></path><path d="M145 40L275 230"></path><path d="M145 110L275 70"></path><path d="M145 110L275 150"></path><path d="M145 110L275 230"></path><path d="M145 180L275 70"></path><path d="M145 180L275 150"></path><path d="M145 180L275 230"></path><path d="M145 250L275 70"></path><path d="M145 250L275 150"></path><path d="M145 250L275 230"></path><path d="M275 70L375 110"></path><path d="M275 70L375 190"></path><path d="M275 150L375 110"></path><path d="M275 150L375 190"></path><path d="M275 230L375 110"></path><path d="M275 230L375 190"></path></g><circle cx="45" cy="75" fill="#1b7b65" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="45" cy="150" fill="#1b7b65" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="45" cy="225" fill="#1b7b65" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="145" cy="40" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="145" cy="110" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="145" cy="180" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="145" cy="250" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="275" cy="70" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="275" cy="150" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="275" cy="230" fill="#2c9b82" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="375" cy="110" fill="#ccab60" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><circle cx="375" cy="190" fill="#ccab60" r="13" stroke="#f1d98c" stroke-width="1.4"></circle><g fill="#d9e8dd" font-family="Arial" font-size="11" text-anchor="middle"><text x="45" y="289">INPUT</text><text x="210" y="289">REPRESENTATION</text><text x="375" y="289">OUTPUT</text></g></svg></div><div class="stats"><div class="stat"><strong>۲۳</strong><small>آزمایشگاه تعاملی</small></div><div class="stat"><strong>۱۹</strong><small>مثال حل‌شده</small></div><div class="stat"><strong>۲۵</strong><small>تمرین با راهنما و پاسخ</small></div><div class="stat"><strong>۱۲</strong><small>سؤال آزمون تعاملی</small></div></div><section class="intro"><h2>پیش از شروع: مسیر یادگیری</h2><p>در این فصل، با مشاهده مثال‌های واقعی و آزمایش مستقیم مدل‌ها، از داده و نمایش عددی تا پیش‌بینی، تولید و تصمیم‌گیری پیش می‌رویم. مثال‌های مصنوعی برای فهم مفهوم و داده‌های واقعی برای تجربه عملی به‌کار می‌روند.</p><div class="grid2"><div class="mini"><strong>پیش‌نیاز</strong><p>حساب ساده، مفهوم تابع، آشنایی ابتدایی با مختصات. هیچ پیش‌نیاز شبکه عصبی لازم نیست.</p></div><div class="mini"><strong>اهداف آموزشی</strong><p>تشخیص نوع مسئله، تعریف ورودی و هدف، تفاوت آموزش و استنتاج، درک مدل مولد و تقویتی، ارزیابی تعمیم.</p></div><div class="mini"><strong>مسیر پیشنهادی کلاس</strong><p>۱۵ دقیقه مقدمه؛ ۳۰ دقیقه داده و پیش‌بینی؛ ۲۵ دقیقه مدل مولد و نهفته؛ ۲۰ دقیقه تقویتی؛ ۲۰ دقیقه ارزیابی؛ ۱۰ دقیقه آزمون.</p></div><div class="mini"><strong>نحوه مطالعه</strong><p>بخوان ← پیش‌بینی کن ← پارامتر را تغییر بده ← نتیجه را توضیح بده. کارگاه و تمرین پژوهشی خارج از زمان کلاس هم قابل انجام است.</p></div></div><div class="roadmap"><a href="#unit-01"><b>01 · CONCEPT</b>فهم مسئله</a><a href="#real-iris"><b>02 · DATA</b>داده واقعی</a><a href="#real-digits"><b>03 · MODEL</b>مدل آموزش‌دیده</a><a href="#unit-14"><b>04 · REVIEW</b>ارزیابی و مرور</a></div></section><section class="chapter" data-unit="" id="unit-01"><h2><span class="num">01</span> از یک پرسش ساده شروع کنیم</h2><!-- BEGIN CHAPTER 01 TEACHING VISUALS --><figure class="lesson-figure"><ol class="lesson-flow"><li>سه نوع یادگیری</li><li>نظارت‌شده</li><li>بدون نظارت</li><li>تقویتی</li></ol><figcaption>تفاوت اصلی در اطلاعاتی است که هنگام یادگیری به سامانه می‌رسد. پاسخ مرجع، ساختار درونی داده یا پیامد عمل را در سه مسیر دنبال کنید.</figcaption></figure><!-- END CHAPTER 01 TEACHING VISUALS --><!-- BEGIN CHAPTER 01 VISUAL GALLERY --><p class="vg-context"><a href="#visual-gallery">مرور تصویری فصل اول</a></p><!-- END CHAPTER 01 VISUAL GALLERY -->
 <p>فرض کنید می‌خواهیم برنامه‌ای بسازیم که با دیدن عکس یک میوه بگوید «سیب
 است یا پرتقال؟» یا با دانستن متراژ یک خانه، قیمت تقریبی آن را حدس بزند.
@@ -2187,8 +2191,8 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
         return element;
     }
 
-    function rootSVG(stage, height) {
-        return shape(stage, 'svg', {viewBox: '0 0 460 ' + height, 'aria-hidden': 'true', direction: 'ltr'});
+    function rootSVG(stage, width, height) {
+        return shape(stage, 'svg', {viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', direction: 'ltr'});
     }
 
     function legend(stage, groups) {
@@ -2200,9 +2204,9 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
         }
     }
 
-    function chart(stage, spec) {
-        const svg = rootSVG(stage, 230);
-        const box = {left: 52, right: 436, top: 28, bottom: 181};
+    function chart(stage, spec, width) {
+        const svg = rootSVG(stage, width, 230);
+        const box = {left: 46, right: width - 18, top: 28, bottom: 181};
         const points = spec.groups.flatMap(group => group.points);
         const bounds = (given, i) => {
             if (given) return given;
@@ -2219,12 +2223,16 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
             shape(svg, 'line', {x1: box.left, x2: box.right, y1: py(y), y2: py(y), class: 'topic-grid'});
             text(box.left - 6, py(y) + 4, digits(y), 'end');
         }
-        for (const x of spec.xticks || range(xa, xb, 5)) {
+        const allTicks = spec.xticks || range(xa, xb, 5);
+        const ticks = width < 330 && allTicks.length > 4
+            ? [allTicks[0], allTicks[Math.floor(allTicks.length / 2)], allTicks.at(-1)]
+            : allTicks;
+        for (const x of ticks) {
             shape(svg, 'line', {x1: px(x), x2: px(x), y1: box.top, y2: box.bottom, class: 'topic-grid'});
             text(px(x), box.bottom + 18, digits(x));
         }
-        text(55, 17, spec.y, 'start');
-        text(244, 224, spec.x);
+        text(box.left, 17, spec.y, 'start');
+        text((box.left + box.right) / 2, 224, spec.x);
         for (const group of spec.groups) {
             if (group.kind !== 'dots') {
                 shape(svg, 'polyline', {
@@ -2243,20 +2251,22 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
         legend(stage, spec.groups.filter(group => group.label));
     }
 
-    function barChart(stage, spec) {
+    function barChart(stage, spec, width) {
         const {labels, values, min, unit} = spec;
         const max = spec.max ?? Math.max(min + 1, ...values);
-        const svg = rootSVG(stage, labels.length * 38 + 32);
-        const px = value => 110 + (value - min) / (max - min) * 272;
+        const svg = rootSVG(stage, width, labels.length * 38 + 19);
+        const left = Math.min(110, width * .32);
+        const right = width - Math.min(74, width * .22);
+        const px = value => left + (value - min) / (max - min) * (right - left);
         const baseline = px(Math.min(max, Math.max(min, 0)));
         shape(svg, 'line', {class:'topic-grid', x1:baseline, x2:baseline, y1:6, y2:labels.length * 38});
         labels.forEach((label, index) => {
             const y = 10 + index * 38, value = values[index];
             const color = spec.colors?.[index] ?? palette[index % palette.length];
-            shape(svg, 'rect', {x: 110, y, width: 272, height: 23, rx: 5, fill: '#adc8be15'});
+            shape(svg, 'rect', {x: left, y, width: right - left, height: 23, rx: 5, fill: '#adc8be15'});
             shape(svg, 'rect', {x: Math.min(baseline, px(value)), y, width: Math.abs(px(value) - baseline), height: 23, rx: 5, fill: color});
-            shape(svg, 'text', {x: 103, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, label);
-            shape(svg, 'text', {x: 448, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, digits(value) + unit);
+            shape(svg, 'text', {x: left - 6, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, label);
+            shape(svg, 'text', {x: width - 5, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, digits(value) + unit);
         });
     }
 
@@ -2389,7 +2399,7 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
         ],{xlim:[0,255],xticks:[0,64,128,192,255]}),
     };
 
-    function draw(stage, spec) {
+    function draw(stage, spec, width) {
         stage.replaceChildren();
         if (spec.message) {
             node(stage, 'p', spec.message);
@@ -2402,8 +2412,8 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
             swatch.style.cssText = 'background:rgb(' + spec.swatch.join(',') + ');padding:.6rem;text-align:center;border-radius:6px;color:' +
                 (.299*spec.swatch[0]+.587*spec.swatch[1]+.114*spec.swatch[2] > 145 ? '#12221c' : '#fff');
         }
-        if (spec.groups || spec.plot) chart(stage, spec.plot || spec);
-        if (spec.values || spec.bars) barChart(stage, spec.bars || spec);
+        if (spec.groups || spec.plot) chart(stage, spec.plot || spec, width);
+        if (spec.values || spec.bars) barChart(stage, spec.bars || spec, width);
     }
 
     async function copy(code, label) {
@@ -2465,8 +2475,17 @@ window.CHAPTER01_TEACHING = {labs: {"lab-rule": {"title": "مرز تصمیم ر�
             node(caption, 'small', ' برای آزمایش روی تصویر، از استودیوی پیکسلی همین بخش استفاده کنید.');
         }
         const updateCode = pythonEditor(parent, id, lesson);
+        let spec, lastWidth = 0;
+        function redraw(force = false) {
+            const width = Math.min(460, Math.max(168, Math.floor(stage.clientWidth - 14)));
+            if (!spec || (!force && width === lastWidth)) return;
+            lastWidth = width;
+            draw(stage, spec, width);
+        }
+        new ResizeObserver(() => redraw()).observe(stage);
         return (values, result) => {
-            draw(stage, views[id](values, result));
+            spec = views[id](values, result);
+            redraw(true);
             updateCode(values);
         };
     }

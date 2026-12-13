@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 15950160,
-      "sha256": "9890a134da93ef48daa0c39e605d8498ff401e65a69b9ffa7dc8b0c75f02d40c"
+      "bytes": 15951111,
+      "sha256": "dcef57d8544048d8d3481a508a51ea74edf8ab70e1866b150f3a021090356dde"
     },
     {
       "path": "chapter01_example.py",
@@ -243,8 +243,8 @@
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 28179,
-      "sha256": "f43a698bc946c2375fb577cd7428d4738edcfbc68b5428a9bf0eed02f0fd5a81"
+      "bytes": 28571,
+      "sha256": "c9b6f1aea1502f1aa3dc40eb4affa50663dcfba002f216dd1a1e292bbd8a04e2"
     },
     {
       "path": "professional-studio/train_digits.py",
@@ -288,13 +288,13 @@
     },
     {
       "path": "professional-studio/teaching.css",
-      "bytes": 3275,
-      "sha256": "7944ba363785ad0ec7087bcffd0a42af9ade3bf8e5c0a827a9177d3506647145"
+      "bytes": 3399,
+      "sha256": "d28a29c3350b5f4326b4c8c5ff63e1067fc7a57eeea41b9d8e268ce46a1cb489"
     },
     {
       "path": "professional-studio/teaching.js",
-      "bytes": 17823,
-      "sha256": "f26a5e401bcb68fbbaaef9dc076bdd9f56d72f9ca84e80338f3559400ae10ebb"
+      "bytes": 18650,
+      "sha256": "07aa3455a6783c341b7c8e4a0b181ab2b698704c2f1e2bacf680f5a599bc6d36"
     },
     {
       "path": "professional-studio/teaching-labs.json",
