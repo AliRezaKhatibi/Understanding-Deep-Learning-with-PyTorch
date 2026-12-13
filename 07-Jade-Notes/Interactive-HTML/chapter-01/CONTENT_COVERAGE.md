@@ -26,3 +26,7 @@ It keeps the existing lesson bytes, classroom exercises, quiz, and original lab 
 New browser acceptance covers native-resolution neural inference, segmentation and exports,
 RGB/Y computations, responsive layouts, and standard-library Python with networking disabled.
 Coverage against every equation in the source book has not been independently audited.
+
+## Chapter 01 teaching visuals (1.4.0)
+
+The progression follows the introduction in Prince: supervised tasks and structured outputs, unsupervised and generative learning, latent representations, reinforcement learning, and ethics, then the book roadmap and study guidance. The chapter figures are course-authored visuals or derived from the credited datasets and gallery photographs; publisher illustrations are not reproduced. The diagrams mark analytical, illustrative, classical, and trained-model outputs where that distinction matters. Existing source sections and laboratory identifiers remain auditable with the baseline fingerprint.

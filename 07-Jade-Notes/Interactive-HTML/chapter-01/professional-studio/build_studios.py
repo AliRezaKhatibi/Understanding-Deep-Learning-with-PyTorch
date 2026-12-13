@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse, base64, io, json, re, hashlib
 from PIL import Image
+from build_teaching import integrate_teaching
 from offline_python import runtime_payload
 from visual_gallery import integrate_gallery
 from skimage import data
@@ -45,6 +46,8 @@ def main():
  if a.chapter:
   models = json.loads(a.models.read_text(encoding='utf-8')) if a.models.exists() else None
   html = integrate_gallery(html, models)
+  if models:
+   html = integrate_teaching(html, models)
  a.out.write_text(html, encoding='utf-8')
  print(a.out, len(html.encode()), hashlib.sha256(html.encode()).hexdigest())
 
