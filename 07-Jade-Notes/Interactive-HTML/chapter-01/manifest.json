@@ -243,8 +243,8 @@
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 28168,
-      "sha256": "b5550232db0ab62ef8a7ba828bd6c8156b0e47f01202e655d3a4593fe7ca62a3"
+      "bytes": 28179,
+      "sha256": "f43a698bc946c2375fb577cd7428d4738edcfbc68b5428a9bf0eed02f0fd5a81"
     },
     {
       "path": "professional-studio/train_digits.py",

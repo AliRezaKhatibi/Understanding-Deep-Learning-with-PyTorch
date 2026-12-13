@@ -76,7 +76,7 @@ def main():
             if teaching:
                 check("all 72 lesson headings have adjacent figures", page.evaluate("""() => {
                     const headings = [...document.querySelectorAll('section[data-unit] h2, section[data-unit] h3')]
-                        .filter(heading => !heading.closest('.lab-body'));
+                        .filter(heading => !heading.closest('.lab-body, .lab-head'));
                     return headings.length === 72 && headings.every(heading =>
                         heading.nextElementSibling?.classList.contains('lesson-figure'));
                 }"""))
