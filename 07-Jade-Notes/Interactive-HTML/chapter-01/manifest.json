@@ -1,10 +1,10 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "files": [
     {
       "path": "README.md",
-      "bytes": 9741,
-      "sha256": "4dc62d5962704ce6c6a792313c012ed975a83c64b32f055311da3d03cf3e15ee"
+      "bytes": 12112,
+      "sha256": "0b72386336ff66c00427e3764da4c53efec69fbab693b40d1aab08079431703e"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 15951111,
-      "sha256": "dcef57d8544048d8d3481a508a51ea74edf8ab70e1866b150f3a021090356dde"
+      "bytes": 16934373,
+      "sha256": "d3d86fef34be6303eb4cfb10c3f24bab63e22a806e84ec3882bd51a199696c40"
     },
     {
       "path": "chapter01_example.py",
@@ -188,8 +188,8 @@
     },
     {
       "path": "CONTENT_COVERAGE.md",
-      "bytes": 4204,
-      "sha256": "1087fe5035e5f271596f6bc36ac39bd8891ec849f222c5a6afafb39ca7219d7e"
+      "bytes": 4846,
+      "sha256": "121d86cac32cc8fc090d7dd42a34ee805e40ed045cf0d7bb3086ac4cc689e8c7"
     },
     {
       "path": "lab-enhancement.js",
@@ -223,8 +223,8 @@
     },
     {
       "path": "professional-studio/offline-python.js",
-      "bytes": 3370,
-      "sha256": "f9474db798deedb343d31ced195fb123f695a8f17839b7e87865f3eebeed5506"
+      "bytes": 3627,
+      "sha256": "646bd3b7fa1ec55af15e25e70613a3641e4e6b9186ffbb6312b5fd5518a50a7e"
     },
     {
       "path": "professional-studio/offline_python.py",
@@ -305,6 +305,61 @@
       "path": "professional-studio/teaching-lessons.txt",
       "bytes": 19844,
       "sha256": "2d884b4fdacc179490aef3568bcb5c53af7bc803bcab19dcd75a502536db4753"
+    },
+    {
+      "path": "chapter01_neural_workshop.ipynb",
+      "bytes": 11527,
+      "sha256": "111450c2e4fee91fa5ec7d268fe27d01b3b8053f4e0ad7537ad9a6bef738dda7"
+    },
+    {
+      "path": "neural-workshop/build.py",
+      "bytes": 7494,
+      "sha256": "a5d6400a229487891a592e9d99543a2a35c8bb155ed1beecdf1e011905fff674"
+    },
+    {
+      "path": "neural-workshop/assets.py",
+      "bytes": 6941,
+      "sha256": "74709c7d6907c4f42a8b60efffac27468e81a2f352a7c10864efba9a6af04692"
+    },
+    {
+      "path": "neural-workshop/architectures.py",
+      "bytes": 5947,
+      "sha256": "3617976b2dd6b114bd656f71e57f5a20ee70dc1744092813a0341335d5ac183e"
+    },
+    {
+      "path": "neural-workshop/workshop.css",
+      "bytes": 7422,
+      "sha256": "c6d8896e114f0168a060e62a043972c78c8b91cc595c01246b9a91b50867f911"
+    },
+    {
+      "path": "neural-workshop/core.js",
+      "bytes": 3450,
+      "sha256": "8b3f4452fb344646eae1549178dbeaf27bb7a6c4c2fcf3236457ade419f0247f"
+    },
+    {
+      "path": "neural-workshop/ui.js",
+      "bytes": 9933,
+      "sha256": "aeb629528bdebd0ed68e278073f3fb4d99644bcacaca50a771137b68d5c91fb7"
+    },
+    {
+      "path": "neural-workshop/notebook.js",
+      "bytes": 5652,
+      "sha256": "b800c4ac1e76b7806dba9860429fedc8ad2eba07456d7c9b73522cc4f63a16f5"
+    },
+    {
+      "path": "neural-workshop/labs.js",
+      "bytes": 18455,
+      "sha256": "b2a556fcfb18a88564ee2da666b555067a3cfd8ad7957721ca3abd74e7fdb553"
+    },
+    {
+      "path": "neural-workshop/entry.js",
+      "bytes": 3263,
+      "sha256": "fa19efc2265f9256143723cf03d46808304408037f3aad10366b77e144a08cc0"
+    },
+    {
+      "path": "neural-workshop/test_workshop.py",
+      "bytes": 7998,
+      "sha256": "87784c9aab28af5227b68cfe74bf20a339d27ee77961a050be05920231c4b69d"
     }
   ]
 }

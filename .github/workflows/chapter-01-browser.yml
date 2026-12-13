@@ -31,6 +31,12 @@ jobs:
           if test -f "$chapter/professional-studio/intake-report.json"; then
             python "$chapter/professional-studio/test_studios.py" "$chapter/chapter-01.html" --out "$chapter/validation-latest/professional"
           fi
+      - name: Verify the offline neural workshop and notebook
+        run: |
+          chapter=07-Jade-Notes/Interactive-HTML/chapter-01
+          if test -f "$chapter/neural-workshop/test_workshop.py"; then
+            NW_SCREENSHOTS="$chapter/validation-latest/workshop" python "$chapter/neural-workshop/test_workshop.py"
+          fi
       - name: Retain fresh browser evidence
         if: always()
         uses: actions/upload-artifact@v4

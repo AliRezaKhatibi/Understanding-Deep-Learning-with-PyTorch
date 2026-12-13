@@ -30,3 +30,7 @@ Coverage against every equation in the source book has not been independently au
 ## Chapter 01 teaching visuals (1.4.0)
 
 The progression follows the introduction in Prince: supervised tasks and structured outputs, unsupervised and generative learning, latent representations, reinforcement learning, and ethics, then the book roadmap and study guidance. The chapter figures are course-authored visuals or derived from the credited datasets and gallery photographs; publisher illustrations are not reproduced. The diagrams mark analytical, illustrative, classical, and trained-model outputs where that distinction matters. Existing source sections and laboratory identifiers remain auditable with the baseline fingerprint.
+
+## Optional neural workshop (1.5.0)
+
+The eight experiments extend the first-chapter overview with approachable forward computations, geometry, feature extraction and small-scale gradient tracing before the detailed treatment in later chapters. The digit intervention uses existing trained weights and held-out examples. Sample displays show the source and native resolution where relevant, and model diagrams identify measured configurations or explicitly simplified illustrations. The workshop is supplemental to Prince's introduction. The numbered core units, earlier mathematical labs and the established offline editor remain available.
