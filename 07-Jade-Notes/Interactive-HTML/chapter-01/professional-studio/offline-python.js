@@ -39,36 +39,46 @@
     }
   };
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const button = document.querySelector("#runpy");
-    if (!button) return;
-    const output = document.querySelector("#pyout");
-    const note = button.closest(".code-tools").nextElementSibling;
-    note.textContent = "پایتون و کتابخانهٔ استاندارد در همین فایل اجرا می‌شوند. نمونهٔ PyTorch را می‌توانید جداگانه دریافت و در محیط پایتون اجرا کنید.";
-    button.onclick = () => {
-      button.disabled = true;
-      output.textContent = "در حال آماده‌سازی پایتون آفلاین…";
-      const url = URL.createObjectURL(new Blob(
-        ["self.onmessage = " + workerSource.toString()], { type: "text/javascript" }
-      ));
-      let worker;
-      let timeout;
-      const finish = message => {
+  function run(code) {
+    const url = URL.createObjectURL(new Blob(
+      ["self.onmessage = " + workerSource.toString()], { type: "text/javascript" }
+    ));
+    let worker;
+    let timeout;
+    let finish;
+    const promise = new Promise((resolve) => {
+      finish = (message) => {
         clearTimeout(timeout);
         worker?.terminate();
         URL.revokeObjectURL(url);
-        output.textContent = message;
-        button.disabled = false;
+        resolve(message);
       };
       try {
         worker = new Worker(url);
         worker.onmessage = event => finish(event.data);
         worker.onerror = event => finish(event.message || "اجرای پایتون آفلاین ممکن نبود.");
         timeout = setTimeout(() => finish("مهلت اجرای پایتون پایان یافت."), 45000);
-        worker.postMessage({ files, code: document.querySelector("#pyeditor").value });
+        worker.postMessage({ files, code });
       } catch (error) {
         finish(String(error));
       }
+    });
+    return {promise, cancel: () => finish("اجرا متوقف شد.")};
+  }
+
+  window.Chapter01Python = { run };
+  window.addEventListener("DOMContentLoaded", () => {
+    const button = document.querySelector("#runpy");
+    if (!button) return;
+    const output = document.querySelector("#pyout");
+    const note = button.closest(".code-tools").nextElementSibling;
+    note.textContent = "پایتون و کتابخانهٔ استاندارد در همین فایل اجرا می‌شوند. نمونهٔ PyTorch را می‌توانید جداگانه دریافت و در محیط پایتون اجرا کنید.";
+    button.onclick = async () => {
+      button.disabled = true;
+      output.textContent = "در حال آماده‌سازی پایتون آفلاین…";
+      const task = run(document.querySelector("#pyeditor").value);
+      output.textContent = await task.promise;
+      button.disabled = false;
     };
   });
 })();
