@@ -84,7 +84,15 @@ def integrate_workshop(html, cache):
 <option value="sand">کاغذی</option><option value="violet">بنفش شب</option>
 <option value="contrast">کنتراست بالا</option>
 </select>'''))
-    result=add_after(result,r'<section\b[^>]*id="unit-02"[^>]*>\s*<h2\b[^>]*>.*?</h2>',
+    result=add_after(base,r'<button id="theme">[^<]+</button>',html_mark('''
+<select id="nw-palette" aria-label="رنگ‌بندی جزوه">
+<option value="jade">یشمی اصلی</option><option value="ocean">اقیانوسی</option>
+<option value="sand">کاغذی</option><option value="violet">بنفش شب</option>
+<option value="contrast">کنتراست بالا</option>
+</select>'''))
+    result=add_after(result,
+        r'<section\b[^>]*id="unit-02"[^>]*>\s*<h2\b[^>]*>.*?</h2>'
+        r'<!-- BEGIN CHAPTER 01 TEACHING VISUALS -->.*?<!-- END CHAPTER 01 TEACHING VISUALS -->',
         html_mark('<p class="nw-nav"><a href="#neural-workshop">رفتن به کارگاه نورون‌ها، معماری و نوت‌بوک زنده</a></p>'))
     gallery=result.index('<!-- BEGIN CHAPTER 01 VISUAL GALLERY --><section')
     result=result[:gallery]+html_mark(render_workshop(fashion_license))+result[gallery:]
