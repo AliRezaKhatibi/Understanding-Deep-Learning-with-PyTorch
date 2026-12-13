@@ -55,7 +55,18 @@ def test_editorial_revision(chapter):
             assert count == expected
         assert len(html.encode("utf-8")) > 30_000_000
     if chapter == 1:
-        if manifest["version"] == "1.5.0":
+        if manifest["version"] == "1.6.0":
+            for pair, expected in ((("<!--", "-->"), 21), (("/*", "*/"), 2)):
+                opening, closing = pair
+                start = f"{opening} BEGIN CHAPTER 01 VISUAL CLASSROOM {closing}"
+                end = f"{opening} END CHAPTER 01 VISUAL CLASSROOM {closing}"
+                restored, count = re.subn(re.escape(start) + r"[\s\S]*?" + re.escape(end), "", restored)
+                assert count == expected
+            for path, entry in entries.items():
+                if path.startswith("visual-classroom/") or path == "chapter01_visual_classroom.ipynb":
+                    raw = (folder / path).read_bytes()
+                    assert len(raw) == entry["bytes"] and digest(raw) == entry["sha256"], path
+        if manifest["version"] in {"1.5.0", "1.6.0"}:
             for pair, expected in ((("<!--", "-->"), 3), (("/*", "*/"), 2)):
                 opening, closing = pair
                 start = f"{opening} BEGIN CHAPTER 01 NEURAL WORKSHOP {closing}"
@@ -66,7 +77,7 @@ def test_editorial_revision(chapter):
                 if path.startswith("neural-workshop/") or path == "chapter01_neural_workshop.ipynb":
                     raw = (folder / path).read_bytes()
                     assert len(raw) == entry["bytes"] and digest(raw) == entry["sha256"], path
-        if manifest["version"] in {"1.4.0", "1.5.0"}:
+        if manifest["version"] in {"1.4.0", "1.5.0", "1.6.0"}:
             for pair, expected in ((("<!--", "-->"), 72), (("/*", "*/"), 2)):
                 opening, closing = pair
                 start = f"{opening} BEGIN CHAPTER 01 TEACHING VISUALS {closing}"
@@ -85,7 +96,7 @@ def test_editorial_revision(chapter):
             r"\n/\* BEGIN CHAPTER 01 PROFESSIONAL STUDIO \*/[\s\S]*?/\* END CHAPTER 01 PROFESSIONAL STUDIO \*/\n",
             "", restored,
         )
-        assert studio_blocks == (2 if manifest["version"] in {"1.3.0-rc1", "1.4.0", "1.5.0"} else 0)
+        assert studio_blocks == (2 if manifest["version"] in {"1.3.0-rc1", "1.4.0", "1.5.0", "1.6.0"} else 0)
         if studio_blocks:
             for path, entry in entries.items():
                 if path.startswith("professional-studio/"):
