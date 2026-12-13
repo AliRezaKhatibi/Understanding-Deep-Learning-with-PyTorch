@@ -49,3 +49,7 @@
 .lesson-model h4 { direction: ltr; text-align: left; }
 .lesson-model .lesson-flow li { text-align: center; }
 .lesson-model .lesson-flow li b { font-size: 1.15rem; }
+.topic-stage .topic-axis { font-size: 13px; }
+@media (max-width: 480px) {
+  .topic-stage .topic-axis { font-size: 12px; }
+}

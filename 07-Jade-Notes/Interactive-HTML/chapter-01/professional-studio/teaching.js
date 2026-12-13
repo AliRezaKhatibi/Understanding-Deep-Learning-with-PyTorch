@@ -30,8 +30,8 @@
         return element;
     }
 
-    function rootSVG(stage, height) {
-        return shape(stage, 'svg', {viewBox: '0 0 460 ' + height, 'aria-hidden': 'true', direction: 'ltr'});
+    function rootSVG(stage, width, height) {
+        return shape(stage, 'svg', {viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', direction: 'ltr'});
     }
 
     function legend(stage, groups) {
@@ -43,9 +43,9 @@
         }
     }
 
-    function chart(stage, spec) {
-        const svg = rootSVG(stage, 230);
-        const box = {left: 52, right: 436, top: 28, bottom: 181};
+    function chart(stage, spec, width) {
+        const svg = rootSVG(stage, width, 230);
+        const box = {left: 46, right: width - 18, top: 28, bottom: 181};
         const points = spec.groups.flatMap(group => group.points);
         const bounds = (given, i) => {
             if (given) return given;
@@ -62,12 +62,16 @@
             shape(svg, 'line', {x1: box.left, x2: box.right, y1: py(y), y2: py(y), class: 'topic-grid'});
             text(box.left - 6, py(y) + 4, digits(y), 'end');
         }
-        for (const x of spec.xticks || range(xa, xb, 5)) {
+        const allTicks = spec.xticks || range(xa, xb, 5);
+        const ticks = width < 330 && allTicks.length > 4
+            ? [allTicks[0], allTicks[Math.floor(allTicks.length / 2)], allTicks.at(-1)]
+            : allTicks;
+        for (const x of ticks) {
             shape(svg, 'line', {x1: px(x), x2: px(x), y1: box.top, y2: box.bottom, class: 'topic-grid'});
             text(px(x), box.bottom + 18, digits(x));
         }
-        text(55, 17, spec.y, 'start');
-        text(244, 224, spec.x);
+        text(box.left, 17, spec.y, 'start');
+        text((box.left + box.right) / 2, 224, spec.x);
         for (const group of spec.groups) {
             if (group.kind !== 'dots') {
                 shape(svg, 'polyline', {
@@ -86,20 +90,22 @@
         legend(stage, spec.groups.filter(group => group.label));
     }
 
-    function barChart(stage, spec) {
+    function barChart(stage, spec, width) {
         const {labels, values, min, unit} = spec;
         const max = spec.max ?? Math.max(min + 1, ...values);
-        const svg = rootSVG(stage, labels.length * 38 + 32);
-        const px = value => 110 + (value - min) / (max - min) * 272;
+        const svg = rootSVG(stage, width, labels.length * 38 + 19);
+        const left = Math.min(110, width * .32);
+        const right = width - Math.min(74, width * .22);
+        const px = value => left + (value - min) / (max - min) * (right - left);
         const baseline = px(Math.min(max, Math.max(min, 0)));
         shape(svg, 'line', {class:'topic-grid', x1:baseline, x2:baseline, y1:6, y2:labels.length * 38});
         labels.forEach((label, index) => {
             const y = 10 + index * 38, value = values[index];
             const color = spec.colors?.[index] ?? palette[index % palette.length];
-            shape(svg, 'rect', {x: 110, y, width: 272, height: 23, rx: 5, fill: '#adc8be15'});
+            shape(svg, 'rect', {x: left, y, width: right - left, height: 23, rx: 5, fill: '#adc8be15'});
             shape(svg, 'rect', {x: Math.min(baseline, px(value)), y, width: Math.abs(px(value) - baseline), height: 23, rx: 5, fill: color});
-            shape(svg, 'text', {x: 103, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, label);
-            shape(svg, 'text', {x: 448, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, digits(value) + unit);
+            shape(svg, 'text', {x: left - 6, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, label);
+            shape(svg, 'text', {x: width - 5, y: y + 16, 'text-anchor':'end', class:'topic-axis'}, digits(value) + unit);
         });
     }
 
@@ -232,7 +238,7 @@
         ],{xlim:[0,255],xticks:[0,64,128,192,255]}),
     };
 
-    function draw(stage, spec) {
+    function draw(stage, spec, width) {
         stage.replaceChildren();
         if (spec.message) {
             node(stage, 'p', spec.message);
@@ -245,8 +251,8 @@
             swatch.style.cssText = 'background:rgb(' + spec.swatch.join(',') + ');padding:.6rem;text-align:center;border-radius:6px;color:' +
                 (.299*spec.swatch[0]+.587*spec.swatch[1]+.114*spec.swatch[2] > 145 ? '#12221c' : '#fff');
         }
-        if (spec.groups || spec.plot) chart(stage, spec.plot || spec);
-        if (spec.values || spec.bars) barChart(stage, spec.bars || spec);
+        if (spec.groups || spec.plot) chart(stage, spec.plot || spec, width);
+        if (spec.values || spec.bars) barChart(stage, spec.bars || spec, width);
     }
 
     async function copy(code, label) {
@@ -308,8 +314,17 @@
             node(caption, 'small', ' برای آزمایش روی تصویر، از استودیوی پیکسلی همین بخش استفاده کنید.');
         }
         const updateCode = pythonEditor(parent, id, lesson);
+        let spec, lastWidth = 0;
+        function redraw(force = false) {
+            const width = Math.min(460, Math.max(168, Math.floor(stage.clientWidth - 14)));
+            if (!spec || (!force && width === lastWidth)) return;
+            lastWidth = width;
+            draw(stage, spec, width);
+        }
+        new ResizeObserver(() => redraw()).observe(stage);
         return (values, result) => {
-            draw(stage, views[id](values, result));
+            spec = views[id](values, result);
+            redraw(true);
             updateCode(values);
         };
     }

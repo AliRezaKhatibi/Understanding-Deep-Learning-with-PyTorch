@@ -396,6 +396,12 @@ def main():
                   and all(left >= 0 and right <= ticks["width"] for _, left, right in ticks["ticks"]))
             plot.screenshot(path=str(args.out / "sensitivity-mobile.png"))
             if teaching:
+                page.wait_for_function("""() => {
+                    const svg = document.querySelector('#lab-network .topic-visual svg');
+                    return svg.viewBox.baseVal.width < 300;
+                }""")
+                check("topic chart labels stay readable on mobile",
+                      network.locator(".topic-visual svg text").first.bounding_box()["height"] >= 11)
                 network.locator(".topic-visual").screenshot(path=str(args.out / "network-topic-mobile.png"))
             pixel.locator(".pro-matrix").first.screenshot(path=str(args.out / "channel-mobile.png"))
             check("zero HTTP requests with browser networking offline", not requests)
