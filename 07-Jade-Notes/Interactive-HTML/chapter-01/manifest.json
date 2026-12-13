@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0-rc1",
+  "version": "1.4.0",
   "files": [
     {
       "path": "README.md",
-      "bytes": 8258,
-      "sha256": "43a359b797276f33a786a53f19be4e5e7b33310ce43011d56aa98b2a551e8d7b"
+      "bytes": 9741,
+      "sha256": "4dc62d5962704ce6c6a792313c012ed975a83c64b32f055311da3d03cf3e15ee"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 15007086,
-      "sha256": "4b8a526ae933a6ef7ecb4e7cb860a4b692a23d73065f6ec0ab314e1d42aeff8e"
+      "bytes": 15950160,
+      "sha256": "9890a134da93ef48daa0c39e605d8498ff401e65a69b9ffa7dc8b0c75f02d40c"
     },
     {
       "path": "chapter01_example.py",
@@ -188,8 +188,8 @@
     },
     {
       "path": "CONTENT_COVERAGE.md",
-      "bytes": 3562,
-      "sha256": "f974905362c7420c4cfda1c41e4115ba2a0f9da375a32b1ce46f351c0c5fce04"
+      "bytes": 4204,
+      "sha256": "1087fe5035e5f271596f6bc36ac39bd8891ec849f222c5a6afafb39ca7219d7e"
     },
     {
       "path": "lab-enhancement.js",
@@ -218,8 +218,8 @@
     },
     {
       "path": "professional-studio/build_studios.py",
-      "bytes": 4835,
-      "sha256": "b1e80236c3d9376b94526c4ecafd9bec02a1a4a8118fbb259104befff14e0e23"
+      "bytes": 4937,
+      "sha256": "af24cfa04277b876b0cd71f16dbbcba3cb5855b3b3930c6efbb8cb7c7dfe96b3"
     },
     {
       "path": "professional-studio/offline-python.js",
@@ -238,13 +238,13 @@
     },
     {
       "path": "professional-studio/studio.js",
-      "bytes": 53283,
-      "sha256": "9305e7be32c58123eaad8f0c12c7bd272724b769fc29ec7d0f52843147c22be9"
+      "bytes": 53741,
+      "sha256": "7b8c47c1972d24200b78cc93de62ad027c917b7a57da32c14c2bbfcc768a008a"
     },
     {
       "path": "professional-studio/test_studios.py",
-      "bytes": 24424,
-      "sha256": "fa46ae8d2285ca0ff35f316e4ecc8161a960e7f4113b40c31b89b54665e54f28"
+      "bytes": 28168,
+      "sha256": "b5550232db0ab62ef8a7ba828bd6c8156b0e47f01202e655d3a4593fe7ca62a3"
     },
     {
       "path": "professional-studio/train_digits.py",
@@ -280,6 +280,31 @@
       "path": "professional-studio/visual-gallery.js",
       "bytes": 1499,
       "sha256": "b23b69ce7693c59c193cd127029e4ca8793a8c0e32cd564892ba4da2a974d12f"
+    },
+    {
+      "path": "professional-studio/build_teaching.py",
+      "bytes": 11962,
+      "sha256": "d0830f682b40a09ae0b1035eb48543be745275f8e785e4bfc4b28f998e0a5b03"
+    },
+    {
+      "path": "professional-studio/teaching.css",
+      "bytes": 3275,
+      "sha256": "7944ba363785ad0ec7087bcffd0a42af9ade3bf8e5c0a827a9177d3506647145"
+    },
+    {
+      "path": "professional-studio/teaching.js",
+      "bytes": 17823,
+      "sha256": "f26a5e401bcb68fbbaaef9dc076bdd9f56d72f9ca84e80338f3559400ae10ebb"
+    },
+    {
+      "path": "professional-studio/teaching-labs.json",
+      "bytes": 18372,
+      "sha256": "a1938e93408be64d2947d6b1a2e3d358cf8dda45023f2ddb76af504dff3acc75"
+    },
+    {
+      "path": "professional-studio/teaching-lessons.txt",
+      "bytes": 19844,
+      "sha256": "2d884b4fdacc179490aef3568bcb5c53af7bc803bcab19dcd75a502536db4753"
     }
   ]
 }
