@@ -171,7 +171,12 @@ function interactivePlot(panel, controls, label, {bars = false, cumulative = fal
         const right = width - 16, top = 23, bottom = height - 33;
         const px = x => left + (x - minX) / spanX * (right - left);
         const py = y => bottom - (transform(y) - lo) / (hi - lo) * (bottom - top);
-        const xTicks = width < 360 ? 3 : 5;
+        const tickCount = width < 360 ? 3 : 5;
+        const xTicks = data.integerX
+            ? [...new Set(Array.from({length: tickCount}, (_, i) =>
+                Math.round(Math.ceil(minX) + (Math.floor(maxX) - Math.ceil(minX)) * i / (tickCount - 1))))]
+                .filter(x => x >= minX && x <= maxX)
+            : Array.from({length: tickCount}, (_, i) => minX + spanX * i / (tickCount - 1));
         layout = {left, right, px, curves, minX, maxX};
         ctx.textAlign = 'right';
         for (const tick of yTicks) {
@@ -185,8 +190,7 @@ function interactivePlot(panel, controls, label, {bars = false, cumulative = fal
             ctx.fillText(chartNumber(y), left - 6, yy);
         }
         ctx.textAlign = 'center';
-        for (let i = 0; i < xTicks; i++) {
-            const x = minX + spanX * i / (xTicks - 1);
+        for (const x of xTicks) {
             const text = chartNumber(x);
             const half = ctx.measureText(text).width / 2;
             ctx.fillText(text, clamp(px(x), half + 4, width - half - 4), bottom + 12);
@@ -325,6 +329,7 @@ function sensitivityData(config, values, key, output, label, current) {
     return {
         domain: [spec.min, spec.max],
         xLabel: key,
+        integerX: Number.isInteger(spec.step) && Number.isInteger(spec.min),
         yLabel: label,
         current: [values[key], sensitivityValue(current)],
         series: [{
@@ -337,7 +342,7 @@ function sensitivityData(config, values, key, output, label, current) {
     };
 }
 
-function equation(p,c,id){const a=panel(p,c.title,c.desc),hint=el(a,'p','pro-source','روی هر پارامتر رنگی در خود معادله کلیک کنید؛ مقدار، رابطه و نتیجه هم‌زمان تغییر می‌کنند. این یک مثال مستقل از آزمایش قبلی است.');let vals=Object.fromEntries(c.vars.map(v=>[v.name,v.initial]));const e=el(a,'div','pro-equation'),pop=el(a,'div','pro-pop');pop.hidden=true;const m=el(a,'div','pro-metrics'),ctrl=el(a,'div','pro-controls'),saved=el(a,'div','pro-status');let ins={},records=[],chartKey=c.vars[0].name,chartOut=0;const plot=el(a,'div','pro-pane');el(plot,'h4','','نمودار حساسیت خروجی به پارامتر');const plotCtrl=el(plot,'div','pro-controls');select(plotCtrl,'پارامتر محور افقی',c.vars.map(v=>[v.name,v.label]),v=>{chartKey=v;update()});
+function equation(p,c,id){const a=panel(p,c.title,c.desc),hint=el(a,'p','pro-source','روی هر پارامتر رنگی در خود معادله کلیک کنید؛ مقدار، رابطه و نتیجه هم‌زمان تغییر می‌کنند. این یک مثال مستقل از آزمایش قبلی است.');let vals=Object.fromEntries(c.vars.map(v=>[v.name,v.initial]));const e=el(a,'div','pro-equation'),pop=el(a,'div','pro-pop');pop.hidden=true;const m=el(a,'div','pro-metrics'),ctrl=el(a,'div','pro-controls'),saved=el(a,'div','pro-status');let ins={},records=[],chartKey=c.vars[0].name,chartOut=0;const showTopic = window.CHAPTER01_TEACHING?.mount(a,id);const plot=el(a,'div','pro-pane');el(plot,'h4','','نمودار حساسیت خروجی به پارامتر');const plotCtrl=el(plot,'div','pro-controls');select(plotCtrl,'پارامتر محور افقی',c.vars.map(v=>[v.name,v.label]),v=>{chartKey=v;update()});
 const initial = c.calc(vals);
 const numeric = initial.flatMap(([label, value], i) => isNumber(sensitivityValue(value)) ? [[String(i), label]] : []);
 if (numeric.length) {
@@ -347,6 +352,7 @@ if (numeric.length) {
 const chart = interactivePlot(plot, plotCtrl, 'نمودار حساسیت محاسبه');
 const ns='http://www.w3.org/1998/Math/MathML';function update(){e.replaceChildren();let math=document.createElementNS(ns,'math');math.setAttribute('display','block');math.setAttribute('dir','ltr');let row=document.createElementNS(ns,'mrow');math.append(row);row.innerHTML=T[id];for(let t of row.querySelectorAll('[data-pro-param]')){let k=t.dataset.proParam;t.textContent=fmt(vals[k]);t.dataset.var=k;t.setAttribute('tabindex','0');t.setAttribute('role','button');t.setAttribute('aria-label',c.vars.find(v=>v.name===k).label+' '+fmt(vals[k]));t.onclick=()=>open(k);t.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(k)}}}e.append(math);const result = c.calc(vals);
 metrics(m, result);
+showTopic?.(vals,result);
 const [label, value] = initial[chartOut];
 const axis = typeof value === 'string' && value.endsWith('%') ? label + ' (%)' : label;
 chart.update(sensitivityData(c, vals, chartKey, chartOut, axis, result[chartOut]?.[1]));}

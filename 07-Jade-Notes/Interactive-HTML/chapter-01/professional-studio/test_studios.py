@@ -4,6 +4,8 @@ import csv
 import json
 import os
 import struct
+import subprocess
+import sys
 from pathlib import Path
 from time import perf_counter
 
@@ -69,6 +71,54 @@ def main():
                         check(f"{lab} {key} finite at {bound}", result and not any(bad in result for bad in ("NaN", "Infinity", "undefined")))
                     panel.get_by_role("button", name="بستن", exact=True).click()
                 panel.get_by_role("button", name="بازنشانی", exact=True).click()
+
+            teaching = "CHAPTER 01 TEACHING VISUALS" in args.html.read_text(encoding="utf-8")
+            if teaching:
+                check("all 72 lesson headings have adjacent figures", page.evaluate("""() => {
+                    const headings = [...document.querySelectorAll('section[data-unit] h2, section[data-unit] h3')]
+                        .filter(heading => !heading.closest('.lab-body'));
+                    return headings.length === 72 && headings.every(heading =>
+                        heading.nextElementSibling?.classList.contains('lesson-figure'));
+                }"""))
+                check("trained models have real native test examples and matching architectures",
+                      page.locator("#teaching-trained-models .lesson-model img").count() == 6 and
+                      "92.21%" in page.locator("#teaching-trained-models").inner_text() and
+                      "97.14%" in page.locator("#teaching-trained-models").inner_text())
+                check("23 live topic visuals have graphics", page.locator(".topic-visual svg").count() == 23)
+                code_samples = page.locator(".lab-python code").all_text_contents()
+                check("23 copyable lab programs", len(code_samples) == 23)
+                for index, code in enumerate(code_samples):
+                    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=10)
+                    check(f"teaching Python example {index + 1} executes", run.returncode == 0 and bool(run.stdout))
+
+                network = page.locator("#lab-network .pro-root")
+                graphic = network.locator(".topic-visual")
+                check("network visual uses layer budgets 12, 20 and 5", {"12", "20", "5"} <= set(
+                    graphic.locator("svg text").all_text_contents()))
+                graphic.screenshot(path=str(args.out / "network-topic-desktop.png"))
+                network.get_by_label("ورودی · d", exact=True).fill("3")
+                check("network topic and Python capture changed architecture",
+                      "16" in graphic.locator("svg text").all_text_contents() and
+                      "d = 3" in network.locator(".lab-python code").text_content())
+                network.locator(".lab-python summary").click()
+                with page.expect_download() as downloaded:
+                    network.get_by_role("button", name="دریافت فایل .py", exact=True).click()
+                check("downloaded Python equals the current code", Path(downloaded.value.path()).read_text() ==
+                      network.locator(".lab-python code").text_content())
+                integer_ticks = network.locator(".pro-interactive-plot").evaluate("""canvas => {
+                    const ctx = canvas.getContext('2d'), draw = ctx.fillText, ticks = [];
+                    const height = canvas.getBoundingClientRect().height;
+                    ctx.fillText = function(text, x, y, ...extra) {
+                        if (Math.abs(y - (height - 21)) < 1) ticks.push(text);
+                        return draw.call(this, text, x, y, ...extra);
+                    };
+                    canvas.closest('.pro-pane').querySelector('select').dispatchEvent(new Event('change'));
+                    ctx.fillText = draw;
+                    return ticks;
+                }""")
+                check("network input ticks are whole numbers", len(integer_ticks) == 5 and
+                      all(tick.isdecimal() for tick in integer_ticks))
+                network.locator(".lab-python summary").click()
 
             regression = page.locator("#lab-reg .pro-root")
             check("known linear regression output", regression.locator(".pro-metrics strong").all_inner_texts() == ["7", "0", "0"])
@@ -345,6 +395,8 @@ def main():
                   ticks["direction"] == "ltr" and any(text.startswith("-") for text, _, _ in ticks["ticks"])
                   and all(left >= 0 and right <= ticks["width"] for _, left, right in ticks["ticks"]))
             plot.screenshot(path=str(args.out / "sensitivity-mobile.png"))
+            if teaching:
+                network.locator(".topic-visual").screenshot(path=str(args.out / "network-topic-mobile.png"))
             pixel.locator(".pro-matrix").first.screenshot(path=str(args.out / "channel-mobile.png"))
             check("zero HTTP requests with browser networking offline", not requests)
             check("zero JavaScript runtime errors", not errors)

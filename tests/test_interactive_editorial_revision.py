@@ -44,6 +44,7 @@ def test_editorial_revision(chapter):
         assert digest(raw) == entries[path]["sha256"], path
     compile((folder / builder).read_text(encoding="utf-8"), builder, "exec")
     restored = html
+    unit_markup = html
     studio = f"CHAPTER {chapter:02} PROFESSIONAL STUDIO"
     if chapter in (2, 3) and f"BEGIN {studio}" in restored:
         for start, end, expected in (
@@ -54,6 +55,14 @@ def test_editorial_revision(chapter):
             assert count == expected
         assert len(html.encode("utf-8")) > 30_000_000
     if chapter == 1:
+        if manifest["version"] == "1.4.0":
+            for pair, expected in ((("<!--", "-->"), 72), (("/*", "*/"), 2)):
+                opening, closing = pair
+                start = f"{opening} BEGIN CHAPTER 01 TEACHING VISUALS {closing}"
+                end = f"{opening} END CHAPTER 01 TEACHING VISUALS {closing}"
+                restored, count = re.subn(re.escape(start) + r"[\s\S]*?" + re.escape(end), "", restored)
+                assert count == expected
+            unit_markup = restored
         gallery_markers = (
             (r"<!-- BEGIN CHAPTER 01 VISUAL GALLERY -->", r"<!-- END CHAPTER 01 VISUAL GALLERY -->"),
             (r"/\* BEGIN CHAPTER 01 VISUAL GALLERY \*/", r"/\* END CHAPTER 01 VISUAL GALLERY \*/"),
@@ -65,7 +74,7 @@ def test_editorial_revision(chapter):
             r"\n/\* BEGIN CHAPTER 01 PROFESSIONAL STUDIO \*/[\s\S]*?/\* END CHAPTER 01 PROFESSIONAL STUDIO \*/\n",
             "", restored,
         )
-        assert studio_blocks == (2 if manifest["version"] == "1.3.0-rc1" else 0)
+        assert studio_blocks == (2 if manifest["version"] in {"1.3.0-rc1", "1.4.0"} else 0)
         if studio_blocks:
             for path, entry in entries.items():
                 if path.startswith("professional-studio/"):
@@ -82,7 +91,7 @@ def test_editorial_revision(chapter):
     for anchor, addition in additions.items():
         assert restored.count(addition) == 1, anchor
         pattern = r'(<section\b[^>]*id="' + re.escape(anchor) + r'"[^>]*>[\s\S]*?)(</section>)'
-        match = re.search(pattern, html)
+        match = re.search(pattern, unit_markup)
         assert match and addition in match.group(1), anchor
         restored = restored.replace(addition, "", 1)
         for math in re.findall(r"<math\b[^>]*>[\s\S]*?</math>", addition):

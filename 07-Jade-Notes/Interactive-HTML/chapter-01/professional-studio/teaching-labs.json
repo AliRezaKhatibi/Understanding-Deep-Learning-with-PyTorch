@@ -1,0 +1,140 @@
+{
+  "lab-rule": {
+    "title": "مرز تصمیم روی خط اعداد",
+    "read": "نشان‌ها بیشینهٔ گروه A، کمینهٔ گروه B و نمونهٔ آزمون‌اند. ارتفاع نشان‌ها فقط برای خوانایی است. مرز میانی زمانی هر دو گروه آموزشی را جدا می‌کند که بیشینهٔ A از کمینهٔ B کوچک‌تر باشد.",
+    "try": "بازه‌های دو گروه را هم‌پوشان کنید و ببینید چرا ساختن مرز هنوز ممکن است ولی جداسازی کامل از بین می‌رود.",
+    "python": "boundary = (a + b) / 2\nprint(\"boundary:\", boundary, \"separated:\", a < b)\nfor value in (x - 1, x, x + 1):\n    print(value, \"B\" if value >= boundary else \"A\")"
+  },
+  "lab-reg": {
+    "title": "خط برازش و فاصله تا پاسخ‌های واقعی",
+    "read": "فاصلهٔ عمودی هر نمونه تا خط، قدر مطلق باقی‌مانده است. MSE به خطاهای بزرگ‌تر وزن بیشتری می‌دهد. خط و نمونه‌ها در این آزمایش آموزشی‌اند.",
+    "try": "وزن یا بایاس را تغییر دهید و ببینید MAE و MSE چگونه هم‌زمان عوض می‌شوند.",
+    "python": "from statistics import mean\n\nsamples = [(1, 3), (2, 5), (3, 7), (4, 9)]\nresiduals = [target - (w * value + b) for value, target in samples]\nprint(\"prediction:\", w * x + b)\nprint(\"residuals:\", residuals)\nprint(\"MAE:\", mean(map(abs, residuals)))\nprint(\"MSE:\", mean(error**2 for error in residuals))"
+  },
+  "lab-cls": {
+    "title": "احتمال کلاس و آستانهٔ تصمیم",
+    "read": "تقاطع سیگموید و آستانه، در صورت وجود در دامنهٔ نمایش، مرز تصمیم را تعیین می‌کند. عبور آستانه از احتمال فعلی برچسب را عوض می‌کند و مقدار احتمال ثابت می‌ماند.",
+    "try": "آستانه را از ۰٫۵ به ۰٫۹ تغییر دهید و تعداد تصمیم‌های مثبت را مقایسه کنید.",
+    "python": "from math import exp, log\n\ndef probability(value):\n    return 1 / (1 + exp(-(w * value + b)))\n\np = probability(x)\nprint(\"probability:\", p, \"class:\", int(p >= t))\nprint(\"binary cross-entropy for y=1:\", -log(p))\nprint(\"positive decisions on probe grid:\", sum(probability(i/10) >= t for i in range(-50, 51)))"
+  },
+  "lab-cluster": {
+    "title": "فاصله تا دو مرکز",
+    "read": "هر ستون فاصلهٔ همان نمونه تا یک مرکز را نشان می‌دهد. با جابه‌جایی نمونه از مرکز یک گروه به سمت گروه دیگر، نقطهٔ تساوی را پیدا کنید.",
+    "try": "دو مرکز را عوض کنید و انتساب یک دسته از نمونه‌ها را یکجا ببینید.",
+    "python": "for value in (x - 1, x, x + 1):\n    da, db = abs(value - a), abs(value - b)\n    group = \"tie\" if da == db else (\"A\" if da < db else \"B\")\n    print(value, da, db, group)"
+  },
+  "lab-mask": {
+    "title": "پوشش ناحیهٔ انتخاب‌شده",
+    "read": "تعداد پیکسل‌های انتخابی و پس‌زمینه، کل تصویر را می‌سازند. درصد پوشش مساحت نسبی را نشان می‌دهد. برای سنجش صحت، به ماسک مرجع نیاز داریم.",
+    "try": "همان تعداد پیکسل را در ابعاد بزرگ‌تر قرار دهید و درصد پوشش را مقایسه کنید.",
+    "python": "for height, width in ((h, w), (h * 2, w)):\n    total = height * width\n    if a > total:\n        print(\"invalid mask size\")\n    else:\n        print(height, width, f\"{100 * a / total:.2f}%\", \"background:\", total - a)"
+  },
+  "lab-gen": {
+    "title": "چگالی مخلوط و سهم هر مؤلفه",
+    "read": "منحنی مخلوط جمع دو چگالی وزن‌دار است. وزن مخلوط، احتمال انتخاب مؤلفه در زمان نمونه‌گیری است. مساحت زیر منحنیِ کل برابر یک است.",
+    "try": "مقدار وزن یا فاصلهٔ میانگین‌ها را تغییر دهید و میانگین نمونه‌ای را با میانگین نظری مقایسه کنید.",
+    "python": "from random import Random\nfrom statistics import mean, pvariance\n\nrng = Random(42)\nsamples = [rng.gauss(a if rng.random() < p else b, 1) for _ in range(5000)]\nprint(\"theoretical mean:\", p * a + (1 - p) * b)\nprint(\"theoretical variance:\", 1 + p * (1 - p) * (a - b)**2)\nprint(\"sample mean and variance:\", mean(samples), pvariance(samples))"
+  },
+  "lab-inpaint": {
+    "title": "همسایه‌ها و پیکسل ترمیم‌شده",
+    "read": "رنگ خانهٔ ترمیم‌شده از میانگین چهار همسایه به دست می‌آید. روی لبهٔ تیز، همسایه‌ها می‌توانند به دو ناحیه تعلق داشته باشند و میانگینْ لبه را محو کند.",
+    "try": "یک همسایه را خیلی روشن کنید و حساسیت میانگین و میانه را مقایسه کنید.",
+    "python": "from statistics import mean, median\nneighbors = [a, b, c, d]\nprint(\"mean:\", mean(neighbors), \"median:\", median(neighbors))\nprint(\"spread:\", max(neighbors) - min(neighbors))"
+  },
+  "lab-latent": {
+    "title": "مسیر در فضای دوبعدی",
+    "read": "دو محور، مؤلفه‌های بردار نهفته‌اند. نقطهٔ طلایی ترکیب خطی A و B است. طبیعی بودن خروجی در امتداد مسیر به مدلِ تبدیل بردار به داده بستگی دارد.",
+    "try": "مختصات دو سر مسیر را تغییر دهید و فاصله‌ها را دوباره حساب کنید.",
+    "python": "from math import dist\n\nstart, end = (0, 2), (4, 6)\nfor mixing in (0, t, 1):\n    z = tuple((1-mixing)*a + mixing*b for a, b in zip(start, end))\n    print(mixing, z, \"distance from A:\", dist(start, z))"
+  },
+  "lab-rl": {
+    "title": "پاداش‌های وزن‌دار و مقایسهٔ دو مسیر",
+    "read": "خانه‌های بالا سهم هر پاداش برای مسیر سه‌گامی‌اند. هرچه پاداش دیرتر برسد، برای γ کوچک‌تر اثر کمتری روی بازده دارد.",
+    "try": "یک مسیر دیگر به فهرست اضافه کنید و بهترین مسیر را برای چند مقدار γ پیدا کنید.",
+    "python": "paths = [[-1, -1, r], [-1, -1, -1, r]]\nfor gamma in (0, g, 1):\n    returns = [sum(gamma**k * reward for k, reward in enumerate(path)) for path in paths]\n    print(gamma, returns)"
+  },
+  "lab-shift": {
+    "title": "توزیع ویژگی در آموزش و محیط جدید",
+    "read": "جابه‌جایی منحنی یعنی تغییر میانگین. پهن یا باریک شدن منحنی یعنی تغییر پراکندگی. KL در این پنل از توزیع آموزش به توزیع جدید محاسبه می‌شود.",
+    "try": "انحراف معیار جدید را تغییر دهید و ببینید عوض کردن جهت KL چه اثری دارد.",
+    "python": "from math import log\n\ndef kl(mu1, sd1, mu2, sd2):\n    return log(sd2 / sd1) + (sd1**2 + (mu1 - mu2)**2) / (2 * sd2**2) - 0.5\n\nprint(\"train -> deploy:\", kl(0, 1, m, s))\nprint(\"deploy -> train:\", kl(m, s, 0, 1))"
+  },
+  "lab-neuron": {
+    "title": "دو تابع فعال‌سازی روی یک ورودی",
+    "read": "وزن و بایاس ابتدا z را می‌سازند. ReLU و سیگموید همان z را به دو شکل متفاوت تبدیل می‌کنند. برای مقایسهٔ اشباع سیگموید، به مقدار و مشتق آن نگاه کنید.",
+    "try": "پیش‌فعال‌سازی‌های مثبت و منفی بزرگ‌تر را امتحان و شیب سیگموید را مقایسه کنید.",
+    "python": "from math import exp\n\nz = w*x+b\nfor value in (-10, z, 10):\n    p = 1/(1+exp(-value))\n    print(\"z:\", value, \"ReLU:\", max(0, value), \"sigmoid:\", p, \"slope:\", p*(1-p))"
+  },
+  "lab-gd": {
+    "title": "مسیر کاهش یا افزایش زیان",
+    "read": "هر نشان یک گام واقعی از محاسبه است. وقتی زیان از ۱۰۰۰ بگذرد، ارتفاع با log₁₀(1+L) نمایش داده می‌شود. در این مثال، نرخ ۱ می‌تواند وزن را میان دو مقدار به نوسان بیندازد و زیان ثابت بماند.",
+    "try": "نرخ‌های ۰٫۱، ۰٫۹ و ۱٫۱ را با یک نقطهٔ آغاز مقایسه کنید.",
+    "python": "for rate in (e, 0.1, 0.9, 1.1):\n    weight = w\n    losses = [(weight - 2)**2]\n    for _ in range(k):\n        weight -= rate * 2 * (weight - 2)\n        losses.append((weight - 2)**2)\n    print(rate, \"final weight:\", weight, \"loss trace:\", losses)"
+  },
+  "lab-split": {
+    "title": "اندازهٔ سه بخش داده",
+    "read": "تعدادهای آموزش و اعتبارسنجی به پایین گرد می‌شوند. نمونه‌های باقی‌مانده به آزمون می‌رسند. میلهٔ خالی یعنی این انتخاب سهمی برای آزمون باقی نگذاشته است.",
+    "try": "نسبت آموزش و اعتبارسنجی را تغییر دهید و بررسی کنید هیچ شناسه‌ای در دو بخش تکرار نشود.",
+    "python": "from random import Random\n\nids = list(range(n))\nRandom(42).shuffle(ids)\nn_train, n_val = n * t // 100, n * v // 100\ntrain, val, test = ids[:n_train], ids[n_train:n_train+n_val], ids[n_train+n_val:]\nassert len(set(train + val + test)) == n\nprint(\"counts:\", len(train), len(val), len(test))"
+  },
+  "lab-overfit": {
+    "title": "مقایسهٔ تعداد ضرایب و نمونه‌ها",
+    "read": "نسبت تعداد ضرایب به نمونه‌ها فقط دربارهٔ ظرفیت و امکان شناسایی مدل سرنخ می‌دهد. خطای آزمون باید روی نمونه‌های مستقل اندازه‌گیری شود.",
+    "try": "اندازهٔ داده را تغییر دهید و نخستین درجهٔ کم‌تعیین را پیدا کنید.",
+    "python": "print(\"coefficients:\", d + 1, \"samples:\", n, \"ratio:\", (d + 1) / n)\nprint(\"underdetermined:\", d + 1 > n)\nfor degree in range(max(1, n - 2), n + 2):\n    print(degree, degree + 1, \"underdetermined\" if degree + 1 > n else \"check design rank\")"
+  },
+  "lab-token": {
+    "title": "احتمال توکن‌ها بعد از تغییر دما",
+    "read": "همهٔ احتمال‌ها جمعاً یک می‌شوند. دمای پایین جرم احتمال را بیشتر روی گزینه‌های پرامتیاز می‌گذارد و دمای بالا توزیع را هموارتر می‌کند.",
+    "try": "دمای یک و دو را مقایسه کنید و فراوانی انتخاب هر توکن را با احتمال نظری بسنجید.",
+    "python": "from collections import Counter\nfrom math import log\nfrom random import Random\n\nq = [0.5, 0.3, 0.2]\nrng = Random(42)\nfor temperature in (t, 1, 2):\n    weights = [p**(1/temperature) for p in q]\n    probs = [p/sum(weights) for p in weights]\n    counts = Counter(rng.choices(range(len(q)), weights=probs, k=1000))\n    print(temperature, probs, dict(counts), \"entropy:\", -sum(p*log(p) for p in probs))"
+  },
+  "lab-network": {
+    "title": "معماری و بودجهٔ پارامترها",
+    "read": "کارت‌ها از ورودی به خروجی می‌روند. در هر اتصال کاملاً متصل، هر واحد مقصد به همهٔ واحدهای مبدأ وزن می‌دهد و یک بایاس دارد. میلهٔ میانی جمع پارامترهای اتصال‌های بین لایه‌های پنهان را نشان می‌دهد.",
+    "try": "عرض و عمق را جداگانه عوض کنید و ببینید کدام انتخاب بار پارامتری بیشتری ایجاد می‌کند.",
+    "python": "def parameter_count(sizes):\n    return [(inputs + 1) * outputs for inputs, outputs in zip(sizes, sizes[1:])]\n\nfor sizes in ([d] + [w] * l + [o], [d] + [w + 1] * l + [o], [d] + [w] * (l + 1) + [o]):\n    counts = parameter_count(sizes)\n    print(\"architecture:\", sizes, \"per layer:\", counts, \"total:\", sum(counts))"
+  },
+  "lab-depth": {
+    "title": "ارتفاع پیکسلی در عمق‌های مختلف",
+    "read": "با اندازهٔ جسم و فاصلهٔ کانونی ثابت، دورتر شدن جسم اندازهٔ تصویرش را کم می‌کند. بدون دانستن اندازهٔ واقعی جسم، ارتفاع پیکسلی به‌تنهایی عمق یکتا تعیین نمی‌کند.",
+    "try": "ارتفاع جسم و فاصله را با یک ضریب مشترک تغییر دهید و خروجی را مقایسه کنید.",
+    "python": "for scale in (0.5, 1, 2):\n    height, depth = h * scale, z * scale\n    print(\"real height:\", height, \"depth:\", depth, \"pixel height:\", f * height / depth)"
+  },
+  "real-iris": {
+    "title": "پراکندگی ویژگی‌های گل زنبق",
+    "read": "هر نشان یک مشاهدهٔ واقعی است و رنگ‌ها گونهٔ ثبت‌شده را نشان می‌دهند. ابر نقاط را همراه با ضریب پیرسون بخوانید؛ همبستگیِ کل با همبستگی درون هر گونه می‌تواند فرق کند.",
+    "try": "محورهای طول و عرض گلبرگ و کاسبرگ را عوض و همبستگی کل و هر گونه را مقایسه کنید.",
+    "python": "from statistics import correlation\n\ndef pearson(samples):\n    x, y = zip(*[(row[a], row[b]) for row in samples])\n    return correlation(x, y)\n\nprint(\"all observations:\", pearson(rows))\nfor k, name in enumerate((\"setosa\", \"versicolor\", \"virginica\")):\n    print(name, pearson(rows[k*50:(k+1)*50]))"
+  },
+  "real-digits": {
+    "title": "از نمره‌های خام تا احتمال سه کلاس",
+    "read": "میله‌ها مثال سه‌کلاسهٔ کنار فرمول را نشان می‌دهند. در استودیوی ارقام بالاتر، نمونه‌های واقعی MNIST و Optdigits هرکدام با مدل ده‌کلاسهٔ مربوط به خود پردازش می‌شوند.",
+    "try": "به هر سه نمره عدد ثابتی اضافه کنید. بررسی کنید احتمال‌ها برابر بمانند.",
+    "python": "from math import exp\n\ndef softmax(logits):\n    top = max(logits)\n    weights = [exp(value - top) for value in logits]\n    return [value / sum(weights) for value in weights]\n\nprint(\"original:\", softmax([a, b, c]))\nprint(\"shifted:\", softmax([a + 100, b + 100, c + 100]))"
+  },
+  "real-pixel": {
+    "title": "پیکسل منتخب و سهم کانال‌ها",
+    "read": "خانهٔ رنگی از سه کانال RGB ساخته می‌شود. ستون Y′ تخمین شدت کدگذاری‌شده با ضرایب تقریبی BT.601 است و درخشندگی فیزیکی را اندازه نمی‌گیرد.",
+    "try": "کانال‌های تک‌رنگ و پیکسل فعلی را با هم مقایسه کنید.",
+    "python": "def yprime(rgb):\n    return sum(weight * channel for weight, channel in zip((.299, .587, .114), rgb))\n\nfor pixel in ((r, g, b), (255, 0, 0), (0, 255, 0), (0, 0, 255)):\n    print(pixel, \"Y prime:\", yprime(pixel), \"normalized:\", [x/255 for x in pixel])"
+  },
+  "real-coins": {
+    "title": "اشتراک، اختلاف و کیفیت تطابق دو ماسک",
+    "read": "ناحیهٔ اشتراک در هر دو ماسک وجود دارد. IoU نسبت اشتراک به اجتماع است. بدون مرجع معتبر، هر دو عدد فقط میزان توافق دو ماسک را نشان می‌دهند.",
+    "try": "اندازهٔ دو ماسک را ثابت بگذارید و اثر بزرگ‌تر شدن اشتراک را دنبال کنید.",
+    "python": "lower, upper = max(0, a+b-100), min(a,b)\nfor overlap in dict.fromkeys((lower, s, upper)):\n    if not lower <= overlap <= upper:\n        print(overlap, \"invalid\")\n    elif a+b:\n        print(overlap, \"IoU:\", overlap/(a+b-overlap), \"Dice:\", 2*overlap/(a+b))\n    else:\n        print(\"empty masks: undefined\")"
+  },
+  "real-restore": {
+    "title": "اختلاف مقدار مرجع و بازسازی",
+    "read": "دو میله شدت همان پیکسل را نشان می‌دهند. در ارزیابی تصویر، خطا را روی ناحیه‌ای گزارش کنید که مدل واقعاً باید ترمیم کند.",
+    "try": "فهرست پیکسل‌های ناحیهٔ ترمیم را گسترش دهید و MAE را روی آن‌ها محاسبه کنید.",
+    "python": "from statistics import mean\nreference, restored = [a, 90, 130], [b, 100, 120]\nerrors = [target - prediction for target, prediction in zip(reference, restored)]\nprint(\"single-pixel absolute error:\", abs(errors[0]))\nprint(\"masked-region MAE:\", mean(map(abs, errors)))\nprint(\"masked-region MSE:\", mean(error**2 for error in errors))"
+  },
+  "real-light": {
+    "title": "تغییر روشنایی و ناحیهٔ اشباع",
+    "read": "خط قبل از محدودسازی تبدیل اولیه است. منحنی بعد از محدودسازی در شدت‌های خارج از دامنه به ۰ یا ۲۵۵ می‌رسد و در آن بازه تفاوت شدت‌های اصلی از دست می‌رود.",
+    "try": "با افزایش ضریب نور، تعداد شدت‌های اشباع‌شده را روی طیف ورودی ۸ بیتی بشمارید.",
+    "python": "def transform(value):\n    raw = a * value + b\n    return raw, min(255, max(0, raw))\n\nprint(\"current raw and clipped:\", transform(i))\nraw = [transform(value)[0] for value in range(256)]\nprint(\"clipped low:\", sum(value < 0 for value in raw))\nprint(\"clipped high:\", sum(value > 255 for value in raw))"
+  }
+}

@@ -1,0 +1,36 @@
+name: Build Chapter 01 teaching visuals
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/chapter-01-teaching-build.yml'
+      - '07-Jade-Notes/Interactive-HTML/chapter-01/**'
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chapter-01-teaching-visuals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      CHAPTER: 07-Jade-Notes/Interactive-HTML/chapter-01
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python "$CHAPTER/professional-studio/build_teaching.py" --refresh-manifest
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_english.py tests/test_interactive_editorial_revision.py tests/test_interactive_integrity.py
+      - name: Publish rebuilt HTML on the teaching branch
+        run: |
+          git add "$CHAPTER/chapter-01.html" "$CHAPTER/manifest.json"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Publish standalone Chapter 01 teaching visuals'
+            git push origin HEAD:refs/heads/chapter-01-teaching-visuals
+          fi
