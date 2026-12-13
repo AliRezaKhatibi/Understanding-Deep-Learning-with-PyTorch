@@ -37,6 +37,12 @@ jobs:
           if test -f "$chapter/neural-workshop/test_workshop.py"; then
             NW_SCREENSHOTS="$chapter/validation-latest/workshop" python "$chapter/neural-workshop/test_workshop.py"
           fi
+      - name: Verify the interactive figures and visual classroom
+        run: |
+          chapter=07-Jade-Notes/Interactive-HTML/chapter-01
+          if test -f "$chapter/visual-classroom/test_classroom.py" && grep -q 'BEGIN CHAPTER 01 VISUAL CLASSROOM' "$chapter/chapter-01.html"; then
+            VC_SCREENSHOTS="$chapter/validation-latest/visual-classroom" python "$chapter/visual-classroom/test_classroom.py"
+          fi
       - name: Retain fresh browser evidence
         if: always()
         uses: actions/upload-artifact@v4

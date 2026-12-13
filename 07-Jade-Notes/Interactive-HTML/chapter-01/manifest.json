@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "files": [
     {
       "path": "README.md",
-      "bytes": 12112,
-      "sha256": "0b72386336ff66c00427e3764da4c53efec69fbab693b40d1aab08079431703e"
+      "bytes": 13918,
+      "sha256": "bde4d8c6e9761b57594b28de3ffedde0230f2266cce51633752d2d1d431db246"
     },
     {
       "path": "assets/coffee.jpg",
@@ -53,8 +53,8 @@
     },
     {
       "path": "chapter-01.html",
-      "bytes": 16934373,
-      "sha256": "d3d86fef34be6303eb4cfb10c3f24bab63e22a806e84ec3882bd51a199696c40"
+      "bytes": 17019549,
+      "sha256": "2f362401a35659c7c584d78f12937cd78003997710f9a251b22695233e0c9213"
     },
     {
       "path": "chapter01_example.py",
@@ -188,8 +188,8 @@
     },
     {
       "path": "CONTENT_COVERAGE.md",
-      "bytes": 4846,
-      "sha256": "121d86cac32cc8fc090d7dd42a34ee805e40ed045cf0d7bb3086ac4cc689e8c7"
+      "bytes": 5453,
+      "sha256": "744d68d0fe033c4af44ab0ce1f2d6a29beae7ca2cc92b8366e81a37e378e1756"
     },
     {
       "path": "lab-enhancement.js",
@@ -360,6 +360,56 @@
       "path": "neural-workshop/test_workshop.py",
       "bytes": 7998,
       "sha256": "87784c9aab28af5227b68cfe74bf20a339d27ee77961a050be05920231c4b69d"
+    },
+    {
+      "path": "chapter01_visual_classroom.ipynb",
+      "bytes": 10417,
+      "sha256": "73c4a2e6fbcd2f4747116b6b53ff66a78361ca43cd12092ba6a5828b25e0643e"
+    },
+    {
+      "path": "visual-classroom/build.py",
+      "bytes": 7511,
+      "sha256": "0e1d04adab9784866c6242850b01e6e7f38bbcb643c5b4c07628b068ec053f79"
+    },
+    {
+      "path": "visual-classroom/create_notebook.py",
+      "bytes": 6561,
+      "sha256": "960c4bfb595863ff3dd3c8d018abda890d8faec923f67be0dfeb0a427adeff3b"
+    },
+    {
+      "path": "visual-classroom/classroom.css",
+      "bytes": 7683,
+      "sha256": "21810a02d2afa7164f41d8d79d134b5e7e2cdaea6938a88f31d9a49ac5f831f5"
+    },
+    {
+      "path": "visual-classroom/viewer.js",
+      "bytes": 8561,
+      "sha256": "b00cdc8b1843020e6d34877b973cac23544b1baa1d598080c9a70de64d5261ca"
+    },
+    {
+      "path": "visual-classroom/examples.js",
+      "bytes": 14761,
+      "sha256": "f4dead3c339efe79c8f9c062a54a8f3dbec7480b6c06f7428b7eeb6d951b386e"
+    },
+    {
+      "path": "visual-classroom/digits.js",
+      "bytes": 14610,
+      "sha256": "6a98d4f847fad503468bc588354eb295a0dd4be9baf9db8215f5e92e01550c69"
+    },
+    {
+      "path": "visual-classroom/activities.js",
+      "bytes": 13924,
+      "sha256": "a67e8e5eb2b9d65276893f89daf1615fd1fc4b03dee9f53074c4c2f2610ad5ea"
+    },
+    {
+      "path": "visual-classroom/classroom.js",
+      "bytes": 7783,
+      "sha256": "7f23ff5737c673e3c2bfe46fe0ac7179ee046e068b4fd0f1d2b19d8d76f7aae0"
+    },
+    {
+      "path": "visual-classroom/test_classroom.py",
+      "bytes": 8479,
+      "sha256": "54c80f069b442a3cce10343408fcb2c9e909d03c1e2a9193eca5755681df6450"
     }
   ]
 }

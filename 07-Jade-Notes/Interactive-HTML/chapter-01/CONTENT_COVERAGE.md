@@ -34,3 +34,7 @@ The progression follows the introduction in Prince: supervised tasks and structu
 ## Optional neural workshop (1.5.0)
 
 The eight experiments extend the first-chapter overview with approachable forward computations, geometry, feature extraction and small-scale gradient tracing before the detailed treatment in later chapters. The digit intervention uses existing trained weights and held-out examples. Sample displays show the source and native resolution where relevant, and model diagrams identify measured configurations or explicitly simplified illustrations. The workshop is supplemental to Prince's introduction. The numbered core units, earlier mathematical labs and the established offline editor remain available.
+
+## Visual classroom extension (1.6.0)
+
+The extension gives each of the 19 original worked examples an adjacent interactive figure and links the 72 lesson figures to their sections and related demonstrations. The digit walkthrough and error gallery reuse actual held-out samples and existing model weights. Diagrams distinguish a trained model, published architectures, and a simplified U-Net configuration. The official book website and GitHub repository, the publisher, and the course repository are linked in the handout. The added lab exercises and notebook are supplemental to the numbered core units.
