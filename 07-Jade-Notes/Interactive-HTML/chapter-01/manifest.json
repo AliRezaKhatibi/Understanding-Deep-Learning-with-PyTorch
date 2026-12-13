@@ -54,7 +54,7 @@
     {
       "path": "chapter-01.html",
       "bytes": 16934373,
-      "sha256": "75a1d8f87ce93f218642e4d1ef5e23fa7f9574f16115def76a57d7e9d5bc93e5"
+      "sha256": "d3d86fef34be6303eb4cfb10c3f24bab63e22a806e84ec3882bd51a199696c40"
     },
     {
       "path": "chapter01_example.py",
@@ -313,8 +313,8 @@
     },
     {
       "path": "neural-workshop/build.py",
-      "bytes": 6992,
-      "sha256": "a216d0ccd84a5c4d74706fcd692267fd9b6136ffe469798ae23e2837ad55465c"
+      "bytes": 7494,
+      "sha256": "a5d6400a229487891a592e9d99543a2a35c8bb155ed1beecdf1e011905fff674"
     },
     {
       "path": "neural-workshop/assets.py",
